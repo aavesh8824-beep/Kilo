@@ -359,3 +359,55 @@ async def test_access_token_cannot_be_used_as_refresh_token(client: TestClient, 
     )
 
     assert response.status_code == 401
+
+
+@pytest.mark.asyncio
+async def test_logout_invalidates_access_token(
+    client: TestClient,
+    db: AsyncSession,
+):
+    org = Organization(
+        name="Access Revocation Org",
+        slug="access-revocation-org",
+        plan="standard",
+    )
+    db.add(org)
+    await db.commit()
+    await db.refresh(org)
+
+    user = User(
+        email="access-revocation@example.com",
+        hashed_password=hash_password("password123"),
+        full_name="Access Revocation User",
+        role="admin",
+        org_id=org.id,
+        is_verified=True,
+    )
+    db.add(user)
+    await db.commit()
+
+    login = client.post(
+        "/api/auth/login",
+        json={
+            "email": "access-revocation@example.com",
+            "password": "password123",
+        },
+    )
+
+    assert login.status_code == 200
+    tokens = login.json()
+    access_token = tokens["access_token"]
+    refresh_token = tokens["refresh_token"]
+
+    logout = client.post(
+        "/api/auth/logout",
+        json={"refresh_token": refresh_token},
+    )
+    assert logout.status_code == 204
+
+    response = client.get(
+        "/api/auth/me",
+        headers={"Authorization": f"Bearer {access_token}"},
+    )
+
+    assert response.status_code == 401

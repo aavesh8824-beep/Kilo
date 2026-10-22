@@ -134,10 +134,6 @@ async def login(
             detail="Inactive organization",
         )
 
-    access_token = create_access_token(
-        data={"sub": user.id, "org_id": user.org_id}
-    )
-
     refresh_token = create_refresh_token(
         data={"sub": user.id, "org_id": user.org_id}
     )
@@ -154,6 +150,10 @@ async def login(
         )
 
     session_id = refresh_payload["jti"]
+
+    access_token = create_access_token(
+        data={"sub": user.id, "org_id": user.org_id, "sid": session_id}
+    )
 
     db.add(
         AuthSession(
@@ -298,7 +298,7 @@ async def refresh_token(
     )
 
     access_token = create_access_token(
-        data={"sub": user.id, "org_id": user.org_id}
+        data={"sub": user.id, "org_id": user.org_id, "sid": new_session_id}
     )
 
     await db.commit()
