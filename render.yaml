@@ -1,0 +1,52 @@
+services:
+  - type: web
+    name: growthai-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: AI_PROVIDER
+        value: vllm
+      - key: VLLM_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: VLLM_MODEL
+        value: nvidia/nemotron-3.5-lightning:free
+      - key: AI_FALLBACK_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: AI_FALLBACK_MODEL
+        value: qwen/qwen3.8-27b
+      - key: AUTH_SECRET
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: CELERY_BROKER_URL
+        sync: false
+      - key: CELERY_RESULT_BACKEND
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: VLLM_API_KEY
+        sync: false
+      - key: AI_FALLBACK_API_KEY
+        sync: false
+      - key: OWNER_EMAIL
+        sync: false
+      - key: OWNER_PASSWORD
+        sync: false
+      - key: SMTP_HOST
+        value: smtp-relay.brevo.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false

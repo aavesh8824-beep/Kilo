@@ -9,18 +9,20 @@ const PLANS = [
   {
     id: "standard",
     name: "Standard",
-    monthly: "$1,999",
-    annual: "$25,000",
-    perAgent: "$500 / agent",
+    monthly: 1999,
+    promoMonthly: 1599,
+    annual: 25000,
+    perAgent: "$400 / agent (promo)",
     agents: 4,
     features: ["4 AI Agents", "CRM & Lead Scoring", "Email Automation", "7-Day Trial & Support"],
   },
   {
     id: "premium",
     name: "Premium",
-    monthly: "$2,999",
-    annual: "$35,000",
-    perAgent: "$428 / agent",
+    monthly: 2999,
+    promoMonthly: 2399,
+    annual: 35000,
+    perAgent: "$343 / agent (promo)",
     agents: 7,
     badge: "Most Popular",
     popular: true,
@@ -29,18 +31,20 @@ const PLANS = [
   {
     id: "enterprise",
     name: "Enterprise",
-    monthly: "$3,999",
-    annual: "$45,000",
-    perAgent: "$308 / agent",
+    monthly: 3999,
+    promoMonthly: 3199,
+    annual: 45000,
+    perAgent: "$246 / agent (promo)",
     agents: 13,
     features: ["13 AI Agents", "Full Workforce Suite", "Dedicated Support", "Custom Integrations"],
   },
   {
     id: "autonomous",
     name: "Autonomous",
-    monthly: "$5,999",
-    annual: "$59,999",
-    perAgent: "$300 / agent",
+    monthly: 5999,
+    promoMonthly: 4799,
+    annual: 59999,
+    perAgent: "$240 / agent (promo)",
     agents: 20,
     badge: "Best Value",
     features: ["All 20 AI Agents", "Full Autonomy", "White Label", "Dedicated Infrastructure"],
@@ -56,7 +60,7 @@ export function Pricing() {
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-center mb-4">
           <span className="text-xs font-semibold uppercase tracking-wider px-4 py-1.5 rounded-full bg-cyan/15 text-cyan border border-cyan/30">
-            {t.launchBanner}
+            20% OFF for First 2 Months • {t.launchBanner}
           </span>
         </div>
         <h2 className="text-4xl font-bold text-center mb-4">{t.pricingTitle}</h2>
@@ -71,7 +75,7 @@ export function Pricing() {
                 cycle === "monthly" ? "bg-electric text-white" : "text-gray-400 hover:text-white"
               }`}
             >
-              {t.monthly}
+              {t.monthly} (20% Off 2 Mo)
             </button>
             <button
               type="button"
@@ -103,14 +107,33 @@ export function Pricing() {
                 </div>
               )}
               <h3 className="text-2xl font-bold mb-2">{plan.name}</h3>
-              <div className="text-4xl font-bold mb-1">
-                {cycle === "monthly" ? plan.monthly : plan.annual}
-                <span className="text-sm text-gray-400"> {cycle === "monthly" ? "/mo" : "/yr"}</span>
-              </div>
-              <p className="text-cyan text-xs font-medium mb-1">
+              {cycle === "monthly" ? (
+                <>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-4xl font-bold">${plan.promoMonthly.toLocaleString("en-US")}</span>
+                    <span className="text-sm text-gray-400">/mo</span>
+                  </div>
+                  <div className="text-xs text-cyan mt-1">
+                    20% off first 2 months • then <span className="text-gray-300 font-medium">${plan.monthly.toLocaleString("en-US")}/mo</span>
+                  </div>
+                  <div className="text-xs text-gray-400 mt-1">
+                    or <strong className="text-white">${plan.annual.toLocaleString("en-US")}/yr</strong> annual plan
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-4xl font-bold">${plan.annual.toLocaleString("en-US")}</span>
+                    <span className="text-sm text-gray-400">/yr</span>
+                  </div>
+                  <div className="text-xs text-gray-400 mt-1">
+                    Monthly promo: ${plan.promoMonthly.toLocaleString("en-US")}/mo (2 mo), then ${plan.monthly.toLocaleString("en-US")}/mo
+                  </div>
+                </>
+              )}
+              <p className="text-cyan text-xs font-medium mt-3 mb-5">
                 {plan.agents} of 20 AI agents • {plan.perAgent}
               </p>
-              <p className="text-gray-500 text-xs mb-6">Billed in USD ($)</p>
               <ul className="space-y-3 mb-8 text-left flex-1">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2 text-gray-300 text-sm">

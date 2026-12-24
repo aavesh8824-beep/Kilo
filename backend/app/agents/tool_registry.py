@@ -8,8 +8,21 @@ from sqlalchemy import select
 from app.agents.contracts import AGENT_CONTRACTS
 from app.database import async_session_factory
 from app.integrations.email import EmailIntegration
-from app.models import Appointment, Contact, Lead, User, Workflow
+from app.integrations.voice import VoiceIntegration
+from app.integrations.whatsapp import WhatsAppIntegration
+from app.models import (
+    Appointment,
+    Campaign,
+    Contact,
+    Customer,
+    Deal,
+    Lead,
+    Task,
+    User,
+    Workflow,
+)
 from app.services.audit_service import AuditService
+from sqlalchemy import func
 
 
 ToolHandler = Callable[[Dict[str, Any]], Awaitable[Dict[str, Any]]]
@@ -721,10 +734,349 @@ async def _workflow_tool(params: Dict[str, Any]) -> Dict[str, Any]:
         }
 
 
+async def _analytics_tool(params: Dict[str, Any]) -> Dict[str, Any]:
+    context = params.get("_execution_context") or {}
+    org_id = context.get("org_id")
+    if not isinstance(org_id, str) or not org_id:
+        return {
+            "success": False,
+            "status": "invalid_execution_context",
+            "tool": "analytics",
+            "error": "org_id is required in execution context",
+        }
+
+    from app.services.analytics_service import AnalyticsService
+
+    metric = params.get("metric")
+    if isinstance(metric, str) and metric.strip():
+        latest = await AnalyticsService.get_latest_metric(
+            org_id=org_id,
+            metric=metric.strip(),
+        )
+        return {
+            "success": True,
+            "status": "executed",
+            "tool": "analytics",
+            "data": latest,
+        }
+
+    stats = await AnalyticsService.get_dashboard_stats(org_id=org_id)
+    return {
+        "success": True,
+        "status": "executed",
+        "tool": "analytics",
+        "data": stats,
+    }
+
+
+async def _leads_tool(params: Dict[str, Any]) -> Dict[str, Any]:
+    context = params.get("_execution_context") or {}
+    org_id = context.get("org_id")
+    if not isinstance(org_id, str) or not org_id:
+        return {
+            "success": False,
+            "status": "invalid_execution_context",
+            "tool": "leads",
+            "error": "org_id is required in execution context",
+        }
+
+    action = params.get("action", "list_leads")
+    if action == "score_lead":
+        lead_id = params.get("lead_id")
+        if not isinstance(lead_id, str) or not lead_id.strip():
+            return {
+                "success": False,
+                "status": "invalid_parameters",
+                "tool": "leads",
+                "error": "lead_id is required for score_lead",
+            }
+        async with async_session_factory() as db:
+            result = await db.execute(
+                select(Lead).where(
+                    Lead.id == lead_id.strip(),
+                    Lead.org_id == org_id,
+                )
+            )
+            lead = result.scalar_one_or_none()
+            if lead is None:
+                return {
+                    "success": False,
+                    "status": "not_found",
+                    "tool": "leads",
+                    "error": "Lead not found",
+                }
+            score = 0
+            if lead.email:
+                score += 20
+            if lead.phone:
+                score += 20
+            if lead.company:
+                score += 25
+            if lead.source:
+                score += 15
+            if lead.notes:
+                score += 10
+            if lead.status in {"qualified", "contacted"}:
+                score += 10
+            lead.score = min(score, 100)
+            await db.commit()
+            return {
+                "success": True,
+                "status": "executed",
+                "tool": "leads",
+                "action": "score_lead",
+                "lead_id": lead.id,
+                "score": lead.score,
+            }
+
+    return await _crm_lead_tool(params)
+
+
+async def _deals_tool(params: Dict[str, Any]) -> Dict[str, Any]:
+    context = params.get("_execution_context") or {}
+    org_id = context.get("org_id")
+    if not isinstance(org_id, str) or not org_id:
+        return {
+            "success": False,
+            "status": "invalid_execution_context",
+            "tool": "deals",
+            "error": "org_id is required in execution context",
+        }
+
+    async with async_session_factory() as db:
+        result = await db.execute(
+            select(Deal)
+            .where(Deal.org_id == org_id)
+            .order_by(Deal.created_at.desc())
+            .limit(50)
+        )
+        deals = result.scalars().all()
+        total_value = sum(float(d.value or 0) for d in deals)
+        won_value = sum(
+            float(d.value or 0) for d in deals if d.stage in {"closed_won", "won"}
+        )
+        return {
+            "success": True,
+            "status": "executed",
+            "tool": "deals",
+            "count": len(deals),
+            "total_pipeline_usd": round(total_value, 2),
+            "won_revenue_usd": round(won_value, 2),
+            "deals": [
+                {
+                    "id": d.id,
+                    "title": d.title,
+                    "value": float(d.value or 0),
+                    "stage": d.stage,
+                    "probability": d.probability,
+                }
+                for d in deals
+            ],
+        }
+
+
+async def _reports_tool(params: Dict[str, Any]) -> Dict[str, Any]:
+    context = params.get("_execution_context") or {}
+    org_id = context.get("org_id")
+    if not isinstance(org_id, str) or not org_id:
+        return {
+            "success": False,
+            "status": "invalid_execution_context",
+            "tool": "reports",
+            "error": "org_id is required in execution context",
+        }
+
+    from app.services.analytics_service import AnalyticsService
+
+    stats = await AnalyticsService.get_dashboard_stats(org_id=org_id)
+    deals_summary = await _deals_tool(params)
+    return {
+        "success": True,
+        "status": "executed",
+        "tool": "reports",
+        "report": {
+            "org_id": org_id,
+            "metrics": stats,
+            "pipeline_summary": {
+                "total_deals": deals_summary.get("count", 0),
+                "total_pipeline_usd": deals_summary.get("total_pipeline_usd", 0.0),
+                "won_revenue_usd": deals_summary.get("won_revenue_usd", 0.0),
+            },
+        },
+    }
+
+
+async def _database_tool(params: Dict[str, Any]) -> Dict[str, Any]:
+    """Read-only tenant-scoped record counts. Never executes raw SQL."""
+    context = params.get("_execution_context") or {}
+    org_id = context.get("org_id")
+    if not isinstance(org_id, str) or not org_id:
+        return {
+            "success": False,
+            "status": "invalid_execution_context",
+            "tool": "database",
+            "error": "org_id is required in execution context",
+        }
+
+    models = {
+        "leads": Lead,
+        "contacts": Contact,
+        "customers": Customer,
+        "deals": Deal,
+        "tasks": Task,
+        "appointments": Appointment,
+        "workflows": Workflow,
+        "campaigns": Campaign,
+    }
+    counts: Dict[str, int] = {}
+    async with async_session_factory() as db:
+        for name, model in models.items():
+            value = (
+                await db.execute(
+                    select(func.count()).select_from(model).where(model.org_id == org_id)
+                )
+            ).scalar_one()
+            counts[name] = int(value)
+
+    return {
+        "success": True,
+        "status": "executed",
+        "tool": "database",
+        "counts": counts,
+    }
+
+
+async def _agents_tool(params: Dict[str, Any]) -> Dict[str, Any]:
+    context = params.get("_execution_context") or {}
+    org_id = context.get("org_id")
+    if not isinstance(org_id, str) or not org_id:
+        return {
+            "success": False,
+            "status": "invalid_execution_context",
+            "tool": "agents",
+            "error": "org_id is required in execution context",
+        }
+
+    items = [
+        {
+            "id": contract.id,
+            "name": contract.name,
+            "capabilities": list(contract.capabilities),
+            "allowed_tools": list(contract.allowed_tools),
+            "required_permissions": list(contract.required_permissions),
+        }
+        for contract in AGENT_CONTRACTS.values()
+    ]
+    return {
+        "success": True,
+        "status": "executed",
+        "tool": "agents",
+        "count": len(items),
+        "agents": items,
+    }
+
+
+async def _whatsapp_tool(params: Dict[str, Any]) -> Dict[str, Any]:
+    context = params.get("_execution_context") or {}
+    org_id = context.get("org_id")
+    if not isinstance(org_id, str) or not org_id:
+        return {
+            "success": False,
+            "status": "invalid_execution_context",
+            "tool": "whatsapp",
+            "error": "org_id is required in execution context",
+        }
+
+    to = params.get("to")
+    message = params.get("message")
+    if not isinstance(to, str) or not to.strip():
+        return {
+            "success": False,
+            "status": "invalid_parameters",
+            "tool": "whatsapp",
+            "error": "to is required",
+        }
+    if not isinstance(message, str) or not message.strip():
+        return {
+            "success": False,
+            "status": "invalid_parameters",
+            "tool": "whatsapp",
+            "error": "message is required",
+        }
+
+    result = await WhatsAppIntegration().send_message(
+        to=to.strip(),
+        message=message.strip(),
+    )
+    if not result.success:
+        return {
+            "success": False,
+            "status": "whatsapp_send_failed",
+            "tool": "whatsapp",
+            "error": result.error or "WhatsApp send failed",
+        }
+
+    return {
+        "success": True,
+        "status": "executed",
+        "tool": "whatsapp",
+        "data": result.data or {},
+    }
+
+
+async def _voice_tool(params: Dict[str, Any]) -> Dict[str, Any]:
+    context = params.get("_execution_context") or {}
+    org_id = context.get("org_id")
+    if not isinstance(org_id, str) or not org_id:
+        return {
+            "success": False,
+            "status": "invalid_execution_context",
+            "tool": "voice",
+            "error": "org_id is required in execution context",
+        }
+
+    text = params.get("text")
+    if not isinstance(text, str) or not text.strip():
+        return {
+            "success": False,
+            "status": "invalid_parameters",
+            "tool": "voice",
+            "error": "text is required",
+        }
+
+    voice = params.get("voice")
+    result = await VoiceIntegration().synthesize(
+        text=text.strip(),
+        voice=voice if isinstance(voice, str) else None,
+    )
+    if not result.success:
+        return {
+            "success": False,
+            "status": "voice_synthesis_failed",
+            "tool": "voice",
+            "error": result.error or "Voice synthesis failed",
+        }
+
+    return {
+        "success": True,
+        "status": "executed",
+        "tool": "voice",
+        "data": result.data or {},
+    }
+
+
 tool_registry = ToolRegistry()
 
-# Built-in production tools.
+# Built-in production tools covering all 20 AI agent contracts.
 tool_registry.register("crm", _crm_lead_tool)
 tool_registry.register("email", _email_tool)
 tool_registry.register("calendar", _calendar_tool)
 tool_registry.register("workflow", _workflow_tool)
+tool_registry.register("analytics", _analytics_tool)
+tool_registry.register("leads", _leads_tool)
+tool_registry.register("deals", _deals_tool)
+tool_registry.register("reports", _reports_tool)
+tool_registry.register("database", _database_tool)
+tool_registry.register("agents", _agents_tool)
+tool_registry.register("whatsapp", _whatsapp_tool)
+tool_registry.register("voice", _voice_tool)

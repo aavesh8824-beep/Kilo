@@ -4,7 +4,6 @@ from typing import Any, Dict, List, Optional
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.agents.tool_registry import tool_registry
 from app.database import async_session_factory
 from app.models import Outcome
 from app.services.audit_service import AuditService
@@ -197,6 +196,8 @@ class ActionEngine:
             }
 
         steps.append(ActionStatus.TOOL_SELECTION.value)
+        from app.agents.tool_registry import tool_registry
+
         tool_name = ActionEngine._resolve_tool(plan)
         if not tool_name or not tool_registry.has_tool(tool_name):
             result = {

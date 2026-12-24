@@ -41,7 +41,7 @@ async def test_action_execution_runs_tool_and_verifies_outcome():
     fake_execute = AsyncMock(return_value={"success": True, "status": "executed", "tool": "email"})
     fake_persist = AsyncMock(return_value="outcome-1")
 
-    with patch("app.services.action_service.tool_registry.execute", fake_execute), patch.object(
+    with patch("app.agents.tool_registry.tool_registry.execute", fake_execute), patch.object(
         ActionEngine, "_persist_outcome", fake_persist
     ):
         result = await engine.execute_plan(plan, context)

@@ -112,11 +112,24 @@ export default function BillingPage() {
                   </div>
                   <h2 className="text-2xl font-bold mt-1">{plan.name}</h2>
                   <div className="text-3xl font-bold mt-2">
-                    ${amount.toLocaleString("en-US")}
+                    $
+                    {(cycle === "monthly"
+                      ? Math.round(amount * 0.8)
+                      : amount
+                    ).toLocaleString("en-US")}
                     <span className="text-sm text-gray-400">
                       {" "}USD / {cycle === "monthly" ? "mo" : "yr"}
                     </span>
                   </div>
+                  {cycle === "monthly" ? (
+                    <p className="text-xs text-cyan mt-1">
+                      20% off first 2 mo • then ${plan.price_monthly.toLocaleString("en-US")}/mo • or ${plan.price_annual.toLocaleString("en-US")}/yr
+                    </p>
+                  ) : (
+                    <p className="text-xs text-gray-400 mt-1">
+                      Annual USD billing (Monthly: ${plan.price_monthly.toLocaleString("en-US")}/mo)
+                    </p>
+                  )}
                   <p className="text-xs text-gray-400 mt-1">
                     Up to {plan.agent_limit} AI agents
                   </p>
