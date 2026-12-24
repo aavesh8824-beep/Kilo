@@ -36,15 +36,40 @@ class AIGateway:
             f"Unsupported AI_PROVIDER: {settings.AI_PROVIDER}"
         )
 
+    def _fallback_provider(self) -> Optional[VLLMProvider]:
+        if (
+            settings.AI_FALLBACK_BASE_URL.strip()
+            and settings.AI_FALLBACK_MODEL.strip()
+        ):
+            return VLLMProvider(
+                base_url=settings.AI_FALLBACK_BASE_URL.strip(),
+                api_key=settings.AI_FALLBACK_API_KEY.strip(),
+            )
+        return None
+
     async def generate(self, prompt: str, model: Optional[str] = None, max_tokens: int = 1024, temperature: float = 0.7, context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         resolved_model = self._resolve_model(model)
-        return await self.provider.generate(
+        result = await self.provider.generate(
             prompt,
             resolved_model,
             max_tokens,
             temperature,
             context,
         )
+        if isinstance(result, dict) and result.get("error"):
+            fallback = self._fallback_provider()
+            if fallback is not None:
+                fallback_result = await fallback.generate(
+                    prompt,
+                    settings.AI_FALLBACK_MODEL.strip(),
+                    max_tokens,
+                    temperature,
+                    context,
+                )
+                if isinstance(fallback_result, dict) and not fallback_result.get("error"):
+                    fallback_result["provider"] = "fallback"
+                    return fallback_result
+        return result
 
     async def stream(self, prompt: str, model: Optional[str] = None, max_tokens: int = 1024, temperature: float = 0.7, context: Optional[Dict[str, Any]] = None) -> AsyncIterator[str]:
         resolved_model = self._resolve_model(model)

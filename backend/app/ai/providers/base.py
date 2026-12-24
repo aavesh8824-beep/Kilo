@@ -145,7 +145,7 @@ class VLLMProvider(BaseProvider):
         usage = data.get("usage") or {}
 
         return {
-            "text": message.get("content", ""),
+            "text": message.get("content") or "",
             "model": data.get("model", model),
             "tokens_used": usage.get("total_tokens"),
             "finish_reason": choices[0].get("finish_reason"),

@@ -1,0 +1,159 @@
+"use client"
+
+import { useEffect, useState } from "react"
+import Link from "next/link"
+import { Navigation } from "@/components/navigation"
+import { ApiError, dashboardApi, PlanInfo } from "@/lib/api"
+import { useI18n } from "@/lib/i18n"
+
+export default function BillingPage() {
+  const { t } = useI18n()
+  const [plans, setPlans] = useState<PlanInfo[]>([])
+  const [cycle, setCycle] = useState<"monthly" | "annual">("monthly")
+  const [feedback, setFeedback] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [busyPlan, setBusyPlan] = useState<string | null>(null)
+
+  useEffect(() => {
+    dashboardApi
+      .plans()
+      .then(setPlans)
+      .catch(() => setError("Could not load live plans from backend API."))
+  }, [])
+
+  async function handleCheckout(planId: string, provider: "paypal" | "razorpay") {
+    setFeedback(null)
+    setError(null)
+    setBusyPlan(`${planId}-${provider}`)
+    try {
+      if (provider === "paypal") {
+        const res = await dashboardApi.createPayPalOrder(planId, cycle)
+        if (res.approve_url) {
+          window.location.href = res.approve_url
+          return
+        }
+        setFeedback(`PayPal USD order created: ${res.order_id}`)
+      } else {
+        const res = await dashboardApi.createRazorpayOrder(planId, cycle)
+        setFeedback(
+          `Razorpay USD order created: ${res.order_id} ($${(res.amount_cents / 100).toFixed(2)} USD)`
+        )
+      }
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        setError("Please sign in first to start USD checkout.")
+      } else {
+        setError(
+          err instanceof ApiError
+            ? err.message
+            : "Payment provider is not configured yet."
+        )
+      }
+    } finally {
+      setBusyPlan(null)
+    }
+  }
+
+  return (
+    <main className="min-h-screen bg-obsidian text-white">
+      <Navigation />
+      <div className="max-w-7xl mx-auto px-6 pt-28 pb-16 space-y-8">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="text-4xl font-bold">{t.billingTitle}</h1>
+            <p className="text-gray-400 text-sm mt-2">
+              Every plan is billed strictly in USD ($). Connect PayPal or Razorpay keys anytime in Settings or your backend .env file.
+            </p>
+          </div>
+          <div className="glass inline-flex rounded-xl p-1 gap-1">
+            <button
+              type="button"
+              onClick={() => setCycle("monthly")}
+              className={`px-4 py-2 rounded-lg text-sm font-medium ${
+                cycle === "monthly" ? "bg-electric text-white" : "text-gray-400"
+              }`}
+            >
+              {t.monthly}
+            </button>
+            <button
+              type="button"
+              onClick={() => setCycle("annual")}
+              className={`px-4 py-2 rounded-lg text-sm font-medium ${
+                cycle === "annual" ? "bg-electric text-white" : "text-gray-400"
+              }`}
+            >
+              {t.annual}
+            </button>
+          </div>
+        </div>
+
+        {feedback && (
+          <div className="rounded-xl border border-green-500/40 bg-green-500/10 p-4 text-sm text-green-200">
+            {feedback}
+          </div>
+        )}
+        {error && (
+          <div className="rounded-xl border border-yellow-500/40 bg-yellow-500/10 p-4 text-sm text-yellow-200 flex items-center justify-between gap-4">
+            <span>{error}</span>
+            <Link href="/login" className="text-cyan hover:underline shrink-0">
+              Sign In →
+            </Link>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {plans.map((plan) => {
+            const amount = cycle === "monthly" ? plan.price_monthly : plan.price_annual
+            return (
+              <div key={plan.id} className="glass rounded-2xl p-6 flex flex-col gap-4">
+                <div>
+                  <div className="text-xs uppercase tracking-wider text-cyan">
+                    {plan.trial_days}-day trial • USD
+                  </div>
+                  <h2 className="text-2xl font-bold mt-1">{plan.name}</h2>
+                  <div className="text-3xl font-bold mt-2">
+                    ${amount.toLocaleString("en-US")}
+                    <span className="text-sm text-gray-400">
+                      {" "}USD / {cycle === "monthly" ? "mo" : "yr"}
+                    </span>
+                  </div>
+                  <p className="text-xs text-gray-400 mt-1">
+                    Up to {plan.agent_limit} AI agents
+                  </p>
+                </div>
+
+                <ul className="space-y-2 flex-1 text-sm text-gray-300">
+                  {plan.features.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2">
+                      <span className="text-electric">✓</span>
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    disabled={busyPlan !== null}
+                    onClick={() => handleCheckout(plan.id, "paypal")}
+                    className="py-2.5 rounded-lg bg-electric text-white text-xs font-semibold hover:bg-electric/80 transition disabled:opacity-50"
+                  >
+                    PayPal (USD)
+                  </button>
+                  <button
+                    type="button"
+                    disabled={busyPlan !== null}
+                    onClick={() => handleCheckout(plan.id, "razorpay")}
+                    className="py-2.5 rounded-lg bg-cyan/20 border border-cyan/40 text-cyan text-xs font-semibold hover:bg-cyan/30 transition disabled:opacity-50"
+                  >
+                    Razorpay (USD)
+                  </button>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    </main>
+  )
+}

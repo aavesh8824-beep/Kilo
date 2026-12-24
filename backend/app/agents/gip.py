@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Dict, Any, Optional, List, Callable
 from .base import BaseAgent
 from .contracts import AGENT_CONTRACTS, AgentContract
@@ -10,7 +10,7 @@ class GIPEvent:
         self.agent_id = agent_id
         self.task_id = task_id
         self.payload = payload
-        self.timestamp = datetime.utcnow().isoformat()
+        self.timestamp = datetime.now(timezone.utc).isoformat()
 
     def to_dict(self) -> Dict[str, Any]:
         return {

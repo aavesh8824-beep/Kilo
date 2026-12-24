@@ -38,6 +38,10 @@ async def get_db():
 
 
 async def init_db():
+    if settings.APP_ENV.strip().lower() in {"production", "prod"}:
+        raise RuntimeError(
+            "init_db() is disabled in production; run Alembic migrations instead."
+        )
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 

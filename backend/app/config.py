@@ -28,17 +28,31 @@ class Settings(BaseSettings):
     RATE_LIMIT_MAX_REQUESTS: int = 100
     RATE_LIMIT_WINDOW: int = 60
 
-    # AI / vLLM
+    # AI / vLLM (primary OpenAI-compatible endpoint: Groq / OpenRouter / Gemini / vLLM)
     AI_PROVIDER: str = "vllm"
     VLLM_BASE_URL: str = "http://localhost:8000/v1"
     VLLM_API_KEY: str = ""
     VLLM_MODEL: str = ""
+
+    # Optional AI Fallback (e.g., if Groq hits 429 rate limit, fall back to OpenRouter)
+    AI_FALLBACK_BASE_URL: str = ""
+    AI_FALLBACK_API_KEY: str = ""
+    AI_FALLBACK_MODEL: str = ""
 
     # PayPal
     PAYPAL_CLIENT_ID: str = ""
     PAYPAL_CLIENT_SECRET: str = ""
     PAYPAL_WEBHOOK_ID: str = ""
     PAYPAL_BASE_URL: str = "https://api-m.sandbox.paypal.com"
+
+    # Razorpay (USD international orders & future UPI payouts)
+    RAZORPAY_KEY_ID: str = ""
+    RAZORPAY_KEY_SECRET: str = ""
+    RAZORPAY_WEBHOOK_SECRET: str = ""
+
+    # Owner bootstrap (strictly loaded from env; never hardcode in source)
+    OWNER_EMAIL: str = ""
+    OWNER_PASSWORD: str = ""
 
     # Google OAuth / Calendar
     GOOGLE_CLIENT_ID: str = ""
@@ -63,6 +77,14 @@ class Settings(BaseSettings):
     # Voice
     VOICE_API_KEY: str = ""
     VOICE_ACCOUNT_SID: str = ""
+    VOICE_API_BASE_URL: str = "https://api.openai.com/v1"
+    VOICE_STT_MODEL: str = "whisper-1"
+    VOICE_TTS_MODEL: str = "tts-1"
+    VOICE_TTS_VOICE: str = "alloy"
+
+    # Google Calendar
+    GOOGLE_CALENDAR_ACCESS_TOKEN: str = ""
+    GOOGLE_CALENDAR_ID: str = "primary"
 
     # Celery
     CELERY_BROKER_URL: str = "redis://localhost:6379/1"
