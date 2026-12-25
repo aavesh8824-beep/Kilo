@@ -14,7 +14,9 @@
 - [x] `backend/.env` में **`OWNER_EMAIL`** और **`OWNER_PASSWORD`** सेव
 - [x] **Neon PostgreSQL (`twilight-salad-56313772`)** लिंक + `alembic upgrade head` + **Owner अकाउंट (`aaweshkarni8@gmail.com`) लाइव DB में बन गया**
 - [x] **Upstash Redis (`excited-moose-239110.upstash.io`)** सेव और लाइव **`PING = True`** वेरिफ़ाइड
-- [x] **GitHub Fork + PR #1** बनाया गया (`https://github.com/aaveshkhan882411-gif/Kilo/pull/1`)
+- [x] **Google OAuth & Calendar (`Client ID + Secret`)** सेव और वेरिफ़ाइड
+- [x] **PayPal Sandbox USD (`Client ID + Secret`)** सेव और लाइव **`OAuth 200 OK Bearer`** वेरिफ़ाइड
+- [x] **GitHub Fork + PR #1** अपडेटेड (`f4448bb`, https://github.com/aaveshkhan882411-gif/Kilo/pull/1)
 
 ## 2. अभी बाक़ी है (Before Public Launch)
 - [ ] **Render / Hugging Face Spaces** (Backend) और **Vercel** (Frontend) डिप्लॉय करना

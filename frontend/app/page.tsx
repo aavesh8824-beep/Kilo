@@ -1,3 +1,4 @@
+import { CinematicAIBg } from "@/components/cinematic-ai-bg"
 import { Navigation } from "@/components/navigation"
 import { Hero } from "@/components/hero"
 import { AIWorkforce } from "@/components/ai-workforce"
@@ -20,26 +21,29 @@ import { Footer } from "@/components/footer"
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-obsidian">
-      <Navigation />
-      <Hero />
-      <AIWorkforce />
-      <Problems />
-      <Solution />
-      <AgentsGrid />
-      <HowItWorks />
-      <WebsiteIntelligence />
-      <BusinessBrain />
-      <AgentFactory />
-      <ActionEngine />
-      <OutcomeEngine />
-      <Integrations />
-      <Pricing />
-      <ROICalculator />
-      <Security />
-      <Control />
-      <Evolution />
-      <Footer />
+    <main className="relative min-h-screen bg-obsidian text-white">
+      <CinematicAIBg />
+      <div className="relative z-10">
+        <Navigation />
+        <Hero />
+        <AIWorkforce />
+        <Problems />
+        <Solution />
+        <AgentsGrid />
+        <HowItWorks />
+        <WebsiteIntelligence />
+        <BusinessBrain />
+        <AgentFactory />
+        <ActionEngine />
+        <OutcomeEngine />
+        <Integrations />
+        <Pricing />
+        <ROICalculator />
+        <Security />
+        <Control />
+        <Evolution />
+        <Footer />
+      </div>
     </main>
   )
 }
