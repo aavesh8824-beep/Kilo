@@ -35,14 +35,14 @@ export function AgentsGrid() {
   const list = selected === "All" ? AGENTS : AGENTS.filter((a) => a.category === selected)
 
   return (
-    <section id="workforce" className="px-5 py-20 scroll-mt-20 border-t border-white/5">
-      <div className="max-w-6xl mx-auto">
+    <section id="workforce" className="px-5 py-20 scroll-mt-20 bg-[#FAF5FF]">
+      <div className="max-w-5xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#6D28D9] mb-1.5">
               20 AI Agents
             </p>
-            <h2 className="text-3xl font-bold text-white">One team. Hire in 1 click.</h2>
+            <h2 className="text-3xl font-bold text-[#1E0A5E]">Hire your team in 1 click.</h2>
           </div>
 
           <div className="flex flex-wrap gap-1.5">
@@ -51,10 +51,10 @@ export function AgentsGrid() {
                 key={cat}
                 type="button"
                 onClick={() => setSelected(cat)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
                   selected === cat
-                    ? "bg-sky-400 text-[#07090f]"
-                    : "bg-white/5 text-slate-300 border border-white/10 hover:text-white"
+                    ? "bg-[#0A0A0A] text-white"
+                    : "bg-white text-[#374151] border border-[#EDE9FE] hover:border-[#C4B5FD]"
                 }`}
               >
                 {cat === "All" ? "All (20)" : cat}
@@ -65,17 +65,19 @@ export function AgentsGrid() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {list.map((agent) => (
-            <div key={agent.id} className="card-modern rounded-xl p-4 flex flex-col gap-2">
+            <div key={agent.id} className="card-modern rounded-2xl p-4 flex flex-col gap-2">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-sm font-semibold text-white">{agent.name}</h3>
-                <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0" title="Active" />
+                <h3 className="text-sm font-bold text-[#1E0A5E]">{agent.name}</h3>
+                <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" title="Live" />
               </div>
-              <p className="text-xs text-slate-400 leading-relaxed flex-1">{agent.desc}</p>
-              <div className="flex items-center justify-between pt-2 border-t border-white/5">
-                <span className="text-[11px] uppercase tracking-wide text-slate-400">{agent.tool}</span>
+              <p className="text-xs text-[#6B7280] leading-relaxed flex-1">{agent.desc}</p>
+              <div className="flex items-center justify-between pt-2 border-t border-purple-50">
+                <span className="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full bg-[#F5F3FF] text-[#6D28D9]">
+                  {agent.tool}
+                </span>
                 <Link
                   href={`/billing?agent=${encodeURIComponent(agent.id)}`}
-                  className="text-xs font-semibold text-sky-400 hover:text-sky-300"
+                  className="text-xs font-semibold text-[#6D28D9] hover:text-[#1E0A5E]"
                 >
                   Hire →
                 </Link>

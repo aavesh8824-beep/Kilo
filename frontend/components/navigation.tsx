@@ -10,69 +10,69 @@ export function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#07090f]/95">
-      <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+    <div className="w-full px-4 sm:px-6 pt-4 pb-2 relative z-50">
+      <header className="max-w-5xl mx-auto rounded-full bg-white text-[#111827] shadow-[0_10px_35px_rgba(15,3,40,0.22)] border border-white/80 px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
         <Link href="/" className="shrink-0">
-          <GrowthLogo size={30} />
+          <GrowthLogo size={26} darkText />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-6 text-sm text-slate-300">
-          <Link href="/#workforce" className="hover:text-white transition">{t.workforce}</Link>
-          <Link href="/#pricing" className="hover:text-white transition">{t.pricing}</Link>
-          <Link href="/analyze" className="hover:text-white transition">Analyze</Link>
-          <Link href="/settings" className="hover:text-white transition">{t.settings}</Link>
+        <nav className="hidden md:flex items-center gap-6 text-[13px] font-medium text-[#374151]">
+          <Link href="/#workforce" className="hover:text-[#6D28D9] transition">{t.workforce}</Link>
+          <Link href="/#pricing" className="hover:text-[#6D28D9] transition">{t.pricing}</Link>
+          <Link href="/analyze" className="hover:text-[#6D28D9] transition">Analyze</Link>
+          <Link href="/settings" className="hover:text-[#6D28D9] transition">{t.settings}</Link>
           <select
             aria-label="Select language"
             value={lang}
             onChange={(e) => setLang(e.target.value as LanguageCode)}
-            className="rounded-lg bg-white/5 border border-white/10 px-2 py-1 text-xs text-slate-200 focus:outline-none"
+            className="rounded-full bg-[#F3F4F6] border border-[#E5E7EB] px-2.5 py-1 text-[11px] text-[#111827] focus:outline-none"
           >
             {LANGUAGES.map((item) => (
-              <option key={item.code} value={item.code} className="bg-[#0e121c]">
+              <option key={item.code} value={item.code}>
                 {item.label}
               </option>
             ))}
           </select>
-          <Link href="/login" className="hover:text-white transition">{t.signIn}</Link>
-          <Link href="/dashboard" className="px-4 py-2 rounded-lg btn-primary text-sm font-semibold">
-            {t.dashboard}
-          </Link>
         </nav>
+
+        <div className="hidden md:flex items-center gap-3 shrink-0">
+          <Link href="/login" className="text-[13px] font-medium text-[#374151] hover:text-[#111827]">
+            {t.signIn}
+          </Link>
+          <Link
+            href="/signup"
+            className="px-4 py-2 rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-[12px] font-semibold transition shadow-sm"
+          >
+            Try For Free
+          </Link>
+        </div>
 
         <button
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
-          className="md:hidden px-3 py-1.5 rounded-lg border border-white/15 text-xs text-slate-200"
+          className="md:hidden px-3 py-1.5 rounded-full bg-[#F3F4F6] text-xs font-semibold text-[#111827]"
         >
           {menuOpen ? "Close" : "Menu"}
         </button>
-      </div>
+      </header>
 
       {menuOpen && (
-        <div className="md:hidden border-t border-white/10 bg-[#0b0e16] px-5 py-4 flex flex-col gap-3 text-sm text-slate-200">
+        <div className="md:hidden max-w-5xl mx-auto mt-2 rounded-2xl bg-white text-[#111827] shadow-xl border border-[#EDE9FE] p-4 flex flex-col gap-3 text-sm font-medium">
           <Link href="/#workforce" onClick={() => setMenuOpen(false)}>{t.workforce}</Link>
           <Link href="/#pricing" onClick={() => setMenuOpen(false)}>{t.pricing}</Link>
           <Link href="/analyze" onClick={() => setMenuOpen(false)}>Analyze</Link>
           <Link href="/billing" onClick={() => setMenuOpen(false)}>{t.billing}</Link>
           <Link href="/settings" onClick={() => setMenuOpen(false)}>{t.settings}</Link>
           <Link href="/login" onClick={() => setMenuOpen(false)}>{t.signIn}</Link>
-          <Link href="/dashboard" onClick={() => setMenuOpen(false)} className="text-sky-400 font-semibold">
-            {t.dashboard}
-          </Link>
-          <select
-            aria-label="Select language"
-            value={lang}
-            onChange={(e) => setLang(e.target.value as LanguageCode)}
-            className="rounded-lg bg-white/5 border border-white/15 px-3 py-2 text-xs text-white w-fit"
+          <Link
+            href="/signup"
+            onClick={() => setMenuOpen(false)}
+            className="text-center py-2.5 rounded-full bg-[#6D28D9] text-white font-semibold"
           >
-            {LANGUAGES.map((item) => (
-              <option key={item.code} value={item.code} className="bg-[#0e121c]">
-                {item.label}
-              </option>
-            ))}
-          </select>
+            Try For Free
+          </Link>
         </div>
       )}
-    </header>
+    </div>
   )
 }

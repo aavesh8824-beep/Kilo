@@ -47,22 +47,22 @@ export function Pricing() {
   const [cycle, setCycle] = useState<"monthly" | "annual">("monthly")
 
   return (
-    <section id="pricing" className="px-5 py-20 scroll-mt-20 border-t border-white/5">
-      <div className="max-w-6xl mx-auto">
+    <section id="pricing" className="px-5 py-20 scroll-mt-20 bg-white border-t border-[#EDE9FE]">
+      <div className="max-w-5xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#6D28D9] mb-1.5">
               20% Off First 2 Months • USD
             </p>
-            <h2 className="text-3xl font-bold text-white">Simple Pricing. Clear Value.</h2>
+            <h2 className="text-3xl font-bold text-[#1E0A5E]">Simple, transparent pricing.</h2>
           </div>
 
-          <div className="inline-flex rounded-xl border border-white/10 bg-white/5 p-1 gap-1 w-fit">
+          <div className="inline-flex rounded-full bg-[#F5F3FF] border border-[#DDD6FE] p-1 gap-1 w-fit">
             <button
               type="button"
               onClick={() => setCycle("monthly")}
-              className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition ${
-                cycle === "monthly" ? "bg-white text-[#07090f]" : "text-slate-300"
+              className={`px-4 py-1.5 rounded-full text-xs font-semibold transition ${
+                cycle === "monthly" ? "bg-[#0A0A0A] text-white" : "text-[#4B5563]"
               }`}
             >
               Monthly (20% Off)
@@ -70,8 +70,8 @@ export function Pricing() {
             <button
               type="button"
               onClick={() => setCycle("annual")}
-              className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition ${
-                cycle === "annual" ? "bg-white text-[#07090f]" : "text-slate-300"
+              className={`px-4 py-1.5 rounded-full text-xs font-semibold transition ${
+                cycle === "annual" ? "bg-[#0A0A0A] text-white" : "text-[#4B5563]"
               }`}
             >
               Annual
@@ -83,14 +83,16 @@ export function Pricing() {
           {PLANS.map((plan) => (
             <div
               key={plan.id}
-              className={`card-modern rounded-2xl p-6 flex flex-col ${
-                plan.popular ? "border-sky-400/60" : ""
+              className={`rounded-2xl p-6 flex flex-col border transition ${
+                plan.popular
+                  ? "bg-[#1E0A5E] text-white border-[#6D28D9] shadow-[0_20px_50px_rgba(109,40,217,0.28)]"
+                  : "bg-[#FAF5FF] text-[#111827] border-[#EDE9FE]"
               }`}
             >
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-lg font-bold text-white">{plan.name}</h3>
+                <h3 className="text-lg font-bold">{plan.name}</h3>
                 {plan.popular && (
-                  <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-400/20 text-sky-300">
+                  <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[#7C3AED] text-white">
                     Popular
                   </span>
                 )}
@@ -98,30 +100,30 @@ export function Pricing() {
 
               {cycle === "monthly" ? (
                 <>
-                  <div className="text-3xl font-bold text-white">
+                  <div className="text-3xl font-bold">
                     ${plan.promoMonthly.toLocaleString("en-US")}
-                    <span className="text-sm font-normal text-slate-400">/mo</span>
+                    <span className={`text-sm font-normal ${plan.popular ? "text-purple-200" : "text-gray-500"}`}>/mo</span>
                   </div>
-                  <p className="text-xs text-slate-400 mt-1">
-                    2 mo promo, then ${plan.monthly.toLocaleString("en-US")}/mo · or ${plan.annual.toLocaleString("en-US")}/yr
+                  <p className={`text-xs mt-1 ${plan.popular ? "text-purple-200" : "text-gray-500"}`}>
+                    2 mo promo, then ${plan.monthly.toLocaleString("en-US")}/mo · ${plan.annual.toLocaleString("en-US")}/yr
                   </p>
                 </>
               ) : (
                 <>
-                  <div className="text-3xl font-bold text-white">
+                  <div className="text-3xl font-bold">
                     ${plan.annual.toLocaleString("en-US")}
-                    <span className="text-sm font-normal text-slate-400">/yr</span>
+                    <span className={`text-sm font-normal ${plan.popular ? "text-purple-200" : "text-gray-500"}`}>/yr</span>
                   </div>
-                  <p className="text-xs text-slate-400 mt-1">
-                    Monthly promo: ${plan.promoMonthly.toLocaleString("en-US")}/mo (2 mo)
+                  <p className={`text-xs mt-1 ${plan.popular ? "text-purple-200" : "text-gray-500"}`}>
+                    Promo: ${plan.promoMonthly.toLocaleString("en-US")}/mo (2 mo)
                   </p>
                 </>
               )}
 
-              <ul className="space-y-2 my-6 text-xs text-slate-300 flex-1">
+              <ul className={`space-y-2 my-6 text-xs flex-1 ${plan.popular ? "text-purple-100" : "text-[#374151]"}`}>
                 {plan.features.map((f) => (
                   <li key={f} className="flex items-center gap-2">
-                    <span className="text-emerald-400">✓</span>
+                    <span className={plan.popular ? "text-purple-300" : "text-[#6D28D9]"}>✓</span>
                     {f}
                   </li>
                 ))}
@@ -129,24 +131,28 @@ export function Pricing() {
 
               <Link
                 href={`/signup?plan=${plan.id}&cycle=${cycle}`}
-                className="w-full py-2.5 rounded-xl btn-primary text-xs font-semibold text-center"
+                className={`w-full py-2.5 rounded-full text-xs font-semibold text-center transition ${
+                  plan.popular
+                    ? "bg-white text-[#1E0A5E] hover:bg-purple-50"
+                    : "bg-[#6D28D9] text-white hover:bg-[#5B21B6]"
+                }`}
               >
-                Hire {plan.name} ({plan.agents} Agents)
+                Try {plan.name} ({plan.agents} Agents)
               </Link>
             </div>
           ))}
         </div>
 
-        <div className="mt-6 card-modern rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-6 rounded-2xl bg-[#FAF5FF] border border-[#DDD6FE] p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <h3 className="text-base font-bold text-white">GrowthAI Membership Club</h3>
-            <p className="text-xs text-slate-400">
+            <h3 className="text-base font-bold text-[#1E0A5E]">GrowthAI Membership Club</h3>
+            <p className="text-xs text-[#6B7280]">
               AI templates, playbooks & early features — $150/mo · $700/6 mo · $1,000/yr (USD)
             </p>
           </div>
           <Link
             href="/signup?plan=membership"
-            className="px-5 py-2 rounded-xl border border-sky-400/40 bg-sky-400/10 text-sky-300 text-xs font-semibold hover:bg-sky-400/20 shrink-0"
+            className="px-5 py-2 rounded-full bg-[#0A0A0A] text-white text-xs font-semibold hover:bg-[#2E1065] shrink-0"
           >
             Join Club
           </Link>

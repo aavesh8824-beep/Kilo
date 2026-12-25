@@ -1,6 +1,15 @@
-export function GrowthLogo({ size = 32, showText = true }: { size?: number; showText?: boolean }) {
+export function GrowthLogo({
+  size = 28,
+  showText = true,
+  darkText = false,
+}: {
+  size?: number
+  showText?: boolean
+  darkText?: boolean
+}) {
+  const strokeColor = darkText ? "#111827" : "#FFFFFF"
   return (
-    <span className="inline-flex items-center gap-2.5 select-none">
+    <span className="inline-flex items-center gap-2 select-none">
       <svg
         width={size}
         height={size}
@@ -11,33 +20,29 @@ export function GrowthLogo({ size = 32, showText = true }: { size?: number; show
         className="shrink-0"
       >
         <defs>
-          <linearGradient id="growthai-grad" x1="6" y1="58" x2="58" y2="6" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#6366f1" />
-            <stop offset="55%" stopColor="#38bdf8" />
-            <stop offset="100%" stopColor="#34d399" />
+          <linearGradient id="growth-swirl-grad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor={darkText ? "#6D28D9" : "#FFFFFF"} />
+            <stop offset="100%" stopColor={darkText ? "#A855F7" : "#E9D5FF"} />
           </linearGradient>
         </defs>
-        <rect x="2" y="2" width="60" height="60" rx="16" fill="#0c101a" stroke="url(#growthai-grad)" strokeWidth="2.5" />
-        {/* Clean upward growth chevron + AI spark */}
-        <path
-          d="M18 42L29 31L36 37L46 21"
-          stroke="url(#growthai-grad)"
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M36 21H46V31"
-          stroke="url(#growthai-grad)"
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="20" cy="21" r="3" fill="#34d399" />
+        {[0, 60, 120, 180, 240, 300].map((angle) => (
+          <path
+            key={angle}
+            d="M32 8C42 8 50 14 53 23C46 19 39 18 32 22V8Z"
+            fill="url(#growth-swirl-grad)"
+            opacity={angle % 120 === 0 ? 1 : 0.72}
+            transform={`rotate(${angle} 32 32)`}
+          />
+        ))}
+        <circle cx="32" cy="32" r="10.5" fill="none" stroke={strokeColor} strokeOpacity="0.18" strokeWidth="1.5" />
       </svg>
       {showText && (
-        <span className="text-lg font-bold tracking-tight text-white">
-          Growth<span className="text-sky-400">AI</span>
+        <span
+          className={`text-[17px] font-bold tracking-tight ${
+            darkText ? "text-[#111827]" : "text-white"
+          }`}
+        >
+          GrowthAI
         </span>
       )}
     </span>
