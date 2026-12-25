@@ -46,7 +46,7 @@ export function AgentsGrid() {
   const filtered = selected === "All" ? AGENTS : AGENTS.filter((a) => a.category === selected)
 
   return (
-    <section id="workforce" className="relative py-28 px-6">
+    <section id="workforce" className="relative py-28 px-6 scroll-mt-20">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
           <div className="text-xs font-bold uppercase tracking-widest text-cyan mb-3">

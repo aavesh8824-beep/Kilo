@@ -225,6 +225,26 @@ export const dashboardApi = {
   healthDetailed() {
     return apiFetch<HealthDetailed>("/health/health/detailed")
   },
+  googleStatus() {
+    return apiFetch<{ connected: boolean; email: string | null }>("/google/status")
+  },
+  googleLoginUrl() {
+    return apiFetch<{ auth_url: string }>("/google/login")
+  },
+  googleDisconnect() {
+    return apiFetch<{ success: boolean; connected: boolean }>("/google/disconnect", {
+      method: "DELETE",
+    })
+  },
+  sendGmail(payload: { to: string; subject: string; body: string }) {
+    return apiFetch<{ success: boolean; provider: string; from?: string; message_id?: string }>(
+      "/google/send-email",
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    )
+  },
   createPayPalOrder(plan: string, billing_cycle: "monthly" | "annual") {
     return apiFetch<{ order_id: string; approve_url?: string }>(
       "/paypal/orders",

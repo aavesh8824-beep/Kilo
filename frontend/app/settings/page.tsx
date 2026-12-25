@@ -33,6 +33,9 @@ export default function SettingsPage() {
 
   const [currentPassword, setCurrentPassword] = useState("")
   const [newPassword, setNewPassword] = useState("")
+  const [gmailConnected, setGmailConnected] = useState(false)
+  const [gmailEmail, setGmailEmail] = useState<string | null>(null)
+  const [testTo, setTestTo] = useState("")
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
@@ -50,8 +53,15 @@ export default function SettingsPage() {
         setSecurity(sec)
         const savedNiche = window.localStorage.getItem("growthai_niche")
         if (savedNiche) setNiche(savedNiche)
-        const h = await dashboardApi.healthDetailed().catch(() => null)
-        if (mounted) setHealth(h)
+        const [h, g] = await Promise.all([
+          dashboardApi.healthDetailed().catch(() => null),
+          dashboardApi.googleStatus().catch(() => ({ connected: false, email: null })),
+        ])
+        if (mounted) {
+          setHealth(h)
+          setGmailConnected(Boolean(g?.connected))
+          setGmailEmail(g?.email || null)
+        }
       } catch (err) {
         if (err instanceof ApiError && err.status === 401) {
           router.replace("/login")
@@ -97,6 +107,48 @@ export default function SettingsPage() {
       setTimeout(() => router.push("/login"), 1000)
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Could not revoke sessions")
+    }
+  }
+
+  async function handleConnectGmail() {
+    setError(null)
+    try {
+      const res = await dashboardApi.googleLoginUrl()
+      if (res.auth_url) {
+        window.location.href = res.auth_url
+      }
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Could not start Google OAuth")
+    }
+  }
+
+  async function handleDisconnectGmail() {
+    setError(null)
+    setMessage(null)
+    try {
+      await dashboardApi.googleDisconnect()
+      setGmailConnected(false)
+      setGmailEmail(null)
+      setMessage("Gmail disconnected.")
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Could not disconnect Gmail")
+    }
+  }
+
+  async function handleSendTestGmail(event: FormEvent) {
+    event.preventDefault()
+    setError(null)
+    setMessage(null)
+    try {
+      await dashboardApi.sendGmail({
+        to: testTo.trim(),
+        subject: "GrowthAI Gmail Test",
+        body: "Hello from your connected GrowthAI AI Email Agent!",
+      })
+      setMessage(`Test email sent from your Gmail to ${testTo.trim()}!`)
+      setTestTo("")
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Gmail send failed")
     }
   }
 
@@ -241,6 +293,58 @@ export default function SettingsPage() {
               {t.changePassword}
             </button>
           </form>
+        </section>
+
+        <section className="glass rounded-2xl p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-xl font-bold">Connect Your Gmail (AI Email Agent)</h2>
+              <p className="text-xs text-gray-400 mt-1">
+                Every user sends AI emails directly from their own Gmail (500/day free, 2,000/day Google Workspace) — zero shared email limit.
+              </p>
+            </div>
+            {gmailConnected ? (
+              <div className="flex items-center gap-3">
+                <span className="text-xs px-3 py-1 rounded-full bg-green-500/20 text-green-300 border border-green-500/30">
+                  Connected: {gmailEmail || "Gmail"}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleDisconnectGmail}
+                  className="px-3 py-1.5 rounded-lg border border-red-500/40 text-red-200 text-xs hover:bg-red-500/10"
+                >
+                  Disconnect
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={handleConnectGmail}
+                className="px-4 py-2 rounded-lg bg-electric text-white text-xs font-semibold hover:bg-electric/80"
+              >
+                Connect Gmail →
+              </button>
+            )}
+          </div>
+
+          {gmailConnected && (
+            <form onSubmit={handleSendTestGmail} className="flex flex-col sm:flex-row gap-3 pt-2">
+              <input
+                type="email"
+                required
+                value={testTo}
+                onChange={(e) => setTestTo(e.target.value)}
+                placeholder="Send test email to..."
+                className="flex-1 rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-sm text-white"
+              />
+              <button
+                type="submit"
+                className="px-4 py-2 rounded-lg bg-cyan/20 border border-cyan/40 text-cyan text-xs font-semibold hover:bg-cyan/30"
+              >
+                Send Test Email
+              </button>
+            </form>
+          )}
         </section>
 
         <section className="glass rounded-2xl p-6 space-y-4">

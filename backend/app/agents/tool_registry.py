@@ -598,6 +598,29 @@ async def _email_tool(params: Dict[str, Any]) -> Dict[str, Any]:
             "error": "html must be a string when provided",
         }
 
+    # First try the tenant's own connected Gmail OAuth account (500-2,000 free/day per user).
+    try:
+        from app.routers.google import send_via_tenant_gmail
+
+        async with async_session_factory() as db:
+            ok, gmail_data = await send_via_tenant_gmail(
+                db=db,
+                org_id=org_id,
+                to=to.strip(),
+                subject=subject.strip(),
+                body=body,
+                html=html,
+            )
+        if ok:
+            return {
+                "success": True,
+                "status": "executed",
+                "tool": "email",
+                "data": gmail_data,
+            }
+    except Exception:
+        pass
+
     integration = EmailIntegration()
 
     result = await integration.send_email(
@@ -1003,6 +1026,73 @@ async def _whatsapp_tool(params: Dict[str, Any]) -> Dict[str, Any]:
             "tool": "whatsapp",
             "error": "message is required",
         }
+
+    # Prefer tenant's own WhatsApp Business Cloud API credentials when connected.
+    tenant_token = None
+    tenant_phone_id = None
+    try:
+        from app.models import Integration
+
+        async with async_session_factory() as db:
+            wa_res = await db.execute(
+                select(Integration).where(
+                    Integration.org_id == org_id,
+                    Integration.provider == "whatsapp",
+                    Integration.status == "active",
+                )
+            )
+            wa_row = wa_res.scalar_one_or_none()
+            if wa_row and isinstance(wa_row.config, dict):
+                tenant_token = wa_row.config.get("access_token")
+                tenant_phone_id = wa_row.config.get("phone_number_id")
+    except Exception:
+        pass
+
+    if tenant_token and tenant_phone_id:
+        import httpx
+        from app.config import settings as app_settings
+
+        ver = (app_settings.WHATSAPP_API_VERSION or "").strip().rstrip("/")
+        url = (
+            f"https://graph.facebook.com/{ver}/{tenant_phone_id}/messages"
+            if ver
+            else f"https://graph.facebook.com/{tenant_phone_id}/messages"
+        )
+        try:
+            async with httpx.AsyncClient(timeout=20.0) as client:
+                resp = await client.post(
+                    url,
+                    headers={
+                        "Authorization": f"Bearer {tenant_token}",
+                        "Content-Type": "application/json",
+                    },
+                    json={
+                        "messaging_product": "whatsapp",
+                        "to": to.strip(),
+                        "type": "text",
+                        "text": {"body": message.strip()},
+                    },
+                )
+            if resp.is_success:
+                return {
+                    "success": True,
+                    "status": "executed",
+                    "tool": "whatsapp",
+                    "data": resp.json(),
+                }
+            return {
+                "success": False,
+                "status": "whatsapp_send_failed",
+                "tool": "whatsapp",
+                "error": f"WHATSAPP_API_ERROR:{resp.status_code}",
+            }
+        except Exception as exc:
+            return {
+                "success": False,
+                "status": "whatsapp_send_failed",
+                "tool": "whatsapp",
+                "error": str(exc),
+            }
 
     result = await WhatsAppIntegration().send_message(
         to=to.strip(),
