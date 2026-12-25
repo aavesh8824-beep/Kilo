@@ -1,6 +1,6 @@
 """Standalone daily self-audit & owner alert script.
 
-Run manually or via cron (Render Cron Job / GitHub Actions):
+Run manually or via daily 6:00 PM IST cron (Render Cron Job / GitHub Actions):
     python -m app.scripts.owner_daily_audit
 
 Strictly uses tenant DB data + configured owner Gmail OAuth (and optional

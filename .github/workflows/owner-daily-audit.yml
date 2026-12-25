@@ -2,8 +2,8 @@ name: GrowthAI Owner Daily Self-Audit
 
 on:
   schedule:
-    # 09:00 AM IST (03:30 UTC) daily
-    - cron: "30 3 * * *"
+    # 06:00 PM IST (12:30 UTC) daily
+    - cron: "30 12 * * *"
   workflow_dispatch:
 
 jobs:
