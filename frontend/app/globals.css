@@ -113,6 +113,64 @@ body {
   100% { background-position: 200% 50%; }
 }
 
+@keyframes marqueeLeft {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes marqueeRight {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes packetFlow {
+  0% { stroke-dashoffset: 180; opacity: 0.2; }
+  45% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.2; }
+}
+
+@keyframes barGrow {
+  0%, 100% { transform: scaleY(0.45); opacity: 0.55; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes robotHover {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  50% { transform: translate3d(8px, -18px, 0) rotate(3deg); }
+}
+
+.marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 22s linear infinite;
+}
+
+.marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 24s linear infinite;
+}
+
+.packet-path {
+  stroke-dasharray: 28 152;
+  animation: packetFlow 3.4s linear infinite;
+}
+
+.growth-bar {
+  transform-origin: bottom center;
+  animation: barGrow 2.6s ease-in-out infinite;
+}
+
+.robot-float {
+  animation: robotHover 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.caption-word-active {
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(192, 132, 252, 0.95);
+}
+
 @keyframes beamSweep {
   0% { left: -14%; }
   100% { left: 108%; }

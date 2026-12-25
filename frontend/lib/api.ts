@@ -376,4 +376,62 @@ export const dashboardApi = {
       method: "DELETE",
     })
   },
+  ownerStatus() {
+    return apiFetch<{
+      is_owner: boolean
+      owner_free_access: boolean
+      plan_override: string
+      agent_limit: number
+      whatsapp_number: string
+      email: string
+    }>("/owner/status")
+  },
+  saveOwnerAlerts(whatsapp_number: string) {
+    return apiFetch<{ success: boolean; whatsapp_number: string }>("/owner/alerts", {
+      method: "PUT",
+      body: JSON.stringify({ whatsapp_number }),
+    })
+  },
+  runOwnerSelfAudit(send_gmail = false) {
+    return apiFetch<{
+      generated_at: string
+      owner_free_access: boolean
+      stats: {
+        organizations: number
+        users: number
+        leads: number
+        deals: number
+        workflows: number
+        paid_revenue_usd: number
+      }
+      weak_spots: string[]
+      report_text: string
+      whatsapp_number: string
+      whatsapp_url: string
+      gmail_sent: boolean
+    }>("/owner/self-audit", {
+      method: "POST",
+      body: JSON.stringify({ send_gmail }),
+    })
+  },
+  autopilotSetup(payload: { business_prompt: string; website_url?: string }) {
+    return apiFetch<{
+      recommended_plan: string
+      selected_agents: string[]
+      workflows: string[]
+      website_summary: {
+        business_name?: string
+        page_count?: number
+        opportunities?: string[]
+        bottlenecks?: string[]
+        note?: string
+      } | null
+      next_action_url: string
+      next_action_label: string
+      free_bonuses_included: string[]
+    }>("/agents/autopilot-setup", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    })
+  },
 }

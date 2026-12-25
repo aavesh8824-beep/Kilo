@@ -9,12 +9,11 @@ import {
   CheckCircle2,
   Mail,
   Mic,
-  Pause,
-  Play,
   ShieldCheck,
   Sparkles,
   TrendingUp,
   Volume2,
+  VolumeX,
   Zap,
 } from "lucide-react"
 import { GrowthLogo } from "@/components/growth-logo"
@@ -33,23 +32,23 @@ const TABS: Array<{ id: TabId; label: string }> = [
 const VOICE_SCRIPT: Record<VoiceLang, Record<TabId, string>> = {
   en: {
     intro:
-      "Welcome to GrowthAI. Meet twenty specialized AI agents that talk by voice, send emails from your own Gmail, score every lead, and book meetings twenty-four seven.",
+      "Welcome to GrowthAI. Twenty autonomous AI agents talk by voice, send emails from your Gmail, score leads, and book meetings around the clock.",
     problem:
-      "Other agencies charge fifteen hundred dollars a month for a single basic bot. GrowthAI replaces manual chasing with four to twenty real agents in one clean workspace, with zero missed leads.",
+      "Agencies charge fifteen hundred dollars for a single bot. GrowthAI gives you up to twenty real agents in one clean workspace with zero missed leads.",
     "use-case":
-      "One voice command launches your entire sales team. Speak in English or ten global languages, scan any website, send personalized Gmail outreach, and track every live deal inside your dashboard.",
+      "One prompt launches your entire sales team. Scan any website, trigger Gmail outreach, follow up on WhatsApp, and track live deals automatically.",
     cta:
-      "Ready to deploy GrowthAI? Claim twenty percent off your first two months in U S dollars, sign in with Google in one click, and install GrowthAI on mobile or desktop.",
+      "Claim twenty percent off your first two months in U S dollars, sign in with Google in one click, and install GrowthAI on mobile or desktop.",
   },
   hi: {
     intro:
-      "GrowthAI में आपका स्वागत है। बीस स्मार्ट AI एजेंट्स जो वॉइस से बात करते हैं, आपके Gmail से ईमेल भेजते हैं और 24/7 मीटिंग बुक करते हैं।",
+      "GrowthAI में आपका स्वागत है। बीस AI एजेंट्स वॉइस से बात करते हैं, आपके Gmail से ईमेल भेजते हैं और 24/7 मीटिंग बुक करते हैं।",
     problem:
-      "दूसरी एजेंसियां सिर्फ एक बॉट के पंद्रह सौ डॉलर लेती हैं। GrowthAI एक ही सिस्टम में चार से बीस असली एजेंट्स देता है।",
+      "एजेंसियां एक बॉट के पंद्रह सौ डॉलर लेती हैं। GrowthAI एक ही सिस्टम में बीस असली एजेंट्स देता है।",
     "use-case":
-      "एक वॉइस कमांड से पूरी सेल्स टीम चालू हो जाती है — वेबसाइट स्कैन, Gmail आउटरीच और लाइव डैशबोर्ड सब कुछ।",
+      "एक प्रॉम्प्ट से पूरी सेल्स टीम चालू हो जाती है — वेबसाइट स्कैन, Gmail आउटरीच और लाइव डैशबोर्ड।",
     cta:
-      "पहले दो महीने पर बीस प्रतिशत की छूट पाइए, Google से 1-क्लिक लॉगिन कीजिए और मोबाइल या डेस्कटॉप पर इंस्टॉल कीजिए।",
+      "पहले दो महीने पर बीस प्रतिशत की छूट पाएं और Google से 1-क्लिक में शुरू करें।",
   },
 }
 
@@ -101,10 +100,10 @@ function OrbitingPhones() {
       metric: "500–2k/day",
       sub: "Gmail OAuth ready",
       icon: Mail,
-      accent: "from-[#7C3AED] to-[#2563EB]",
+      accent: "from-[#7C3AED] to-[#A855F7]",
     },
     {
-      cls: "phone-orbit-3 hidden lg:flex left-7 bottom-7",
+      cls: "phone-orbit-3 hidden lg:flex left-7 bottom-16",
       title: "AI Sales",
       metric: "+3.8× Deals",
       sub: "Lead score 94%",
@@ -112,7 +111,7 @@ function OrbitingPhones() {
       accent: "from-[#9333EA] to-[#C026D3]",
     },
     {
-      cls: "phone-orbit-4 hidden lg:flex right-7 bottom-6",
+      cls: "phone-orbit-4 hidden lg:flex right-7 bottom-16",
       title: "Analytics",
       metric: "$48.2k USD",
       sub: "Pipeline velocity",
@@ -123,9 +122,12 @@ function OrbitingPhones() {
 
   return (
     <>
-      {/* Orbit rings framing the intro headline */}
       <div className="orbit-ring hidden lg:block w-[460px] h-[460px]" aria-hidden="true" />
-      <div className="orbit-ring hidden lg:block w-[660px] h-[660px]" style={{ animationDirection: "reverse", animationDuration: "22s" }} aria-hidden="true" />
+      <div
+        className="orbit-ring hidden lg:block w-[660px] h-[660px]"
+        style={{ animationDirection: "reverse", animationDuration: "22s" }}
+        aria-hidden="true"
+      />
 
       {phones.map((p) => {
         const Icon = p.icon
@@ -135,7 +137,6 @@ function OrbitingPhones() {
             className={`${p.cls} pointer-events-none absolute z-0 w-[138px] flex-col rounded-[22px] bg-[#0B0617] p-2 text-left text-white shadow-[0_24px_56px_rgba(30,10,94,0.48)] border border-purple-300/35`}
             aria-hidden="true"
           >
-            {/* Phone notch */}
             <div className="mx-auto mb-1.5 h-1 w-8 rounded-full bg-white/25" />
             <div className="rounded-[15px] bg-gradient-to-br from-white/15 to-white/5 p-2.5 space-y-2 border border-white/10">
               <div className="flex items-center justify-between">
@@ -167,8 +168,14 @@ export function SleekoStage() {
   const [activeTab, setActiveTab] = useState<TabId>("intro")
   const [autoPlay, setAutoPlay] = useState(true)
   const [voiceLang, setVoiceLang] = useState<VoiceLang>("en")
+  const [muted, setMuted] = useState(false)
   const [narrating, setNarrating] = useState(false)
+  const [wordIndex, setWordIndex] = useState(0)
+
   const narratingRef = useRef(false)
+  const mutedRef = useRef(false)
+  const startedOnceRef = useRef(false)
+  const captionTimerRef = useRef<number | null>(null)
   const sectionRef = useRef<HTMLElement | null>(null)
 
   const { scrollYProgress } = useScroll({
@@ -179,74 +186,175 @@ export function SleekoStage() {
   const stageY = useTransform(scrollYProgress, [0, 1], [0, -18])
   const auraParallaxY = useTransform(scrollYProgress, [0, 1], [0, 90])
 
+  const captionText = VOICE_SCRIPT[voiceLang][activeTab]
+  const captionWords = captionText.split(" ")
+
+  const stopCaptionTimer = useCallback(() => {
+    if (captionTimerRef.current !== null) {
+      window.clearInterval(captionTimerRef.current)
+      captionTimerRef.current = null
+    }
+  }, [])
+
+  const startCaptionCycle = useCallback(
+    (tabId: TabId, lang: VoiceLang) => {
+      stopCaptionTimer()
+      setWordIndex(0)
+      const total = VOICE_SCRIPT[lang][tabId].split(" ").length
+      captionTimerRef.current = window.setInterval(() => {
+        setWordIndex((prev) => (prev + 1 < total ? prev + 1 : prev))
+      }, 270)
+    },
+    [stopCaptionTimer]
+  )
+
   const stopNarration = useCallback(() => {
     narratingRef.current = false
     setNarrating(false)
+    stopCaptionTimer()
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel()
     }
-  }, [])
+  }, [stopCaptionTimer])
 
-  const speakChapter = useCallback((tabId: TabId, lang: VoiceLang) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return
-    window.speechSynthesis.cancel()
-    setActiveTab(tabId)
-    const utter = new SpeechSynthesisUtterance(VOICE_SCRIPT[lang][tabId])
-    const best = pickBestVoice(lang)
-    if (best) utter.voice = best
-    utter.lang = lang === "hi" ? "hi-IN" : "en-US"
-    utter.rate = 1.04
-    utter.pitch = 1.02
-
-    utter.onend = () => {
-      if (!narratingRef.current) return
-      const idx = TABS.findIndex((t) => t.id === tabId)
-      if (idx < TABS.length - 1) {
-        speakChapter(TABS[idx + 1].id, lang)
-      } else {
-        narratingRef.current = false
-        setNarrating(false)
+  const speakChapter = useCallback(
+    (tabId: TabId, lang: VoiceLang) => {
+      if (mutedRef.current || typeof window === "undefined" || !("speechSynthesis" in window)) {
+        startCaptionCycle(tabId, lang)
+        return
       }
+      try {
+        window.speechSynthesis.cancel()
+        setActiveTab(tabId)
+        startCaptionCycle(tabId, lang)
+        const utter = new SpeechSynthesisUtterance(VOICE_SCRIPT[lang][tabId])
+        const best = pickBestVoice(lang)
+        if (best) utter.voice = best
+        utter.lang = lang === "hi" ? "hi-IN" : "en-US"
+        utter.rate = 1.04
+        utter.pitch = 1.02
+
+        utter.onstart = () => {
+          narratingRef.current = true
+          setNarrating(true)
+        }
+        utter.onend = () => {
+          if (!narratingRef.current || mutedRef.current) return
+          const idx = TABS.findIndex((t) => t.id === tabId)
+          if (idx < TABS.length - 1) {
+            speakChapter(TABS[idx + 1].id, lang)
+          } else {
+            narratingRef.current = false
+            setNarrating(false)
+          }
+        }
+        utter.onerror = () => {
+          narratingRef.current = false
+          setNarrating(false)
+        }
+        window.speechSynthesis.speak(utter)
+      } catch {
+        // Browsers may block until first gesture
+      }
+    },
+    [startCaptionCycle]
+  )
+
+  // Always animate beautiful live captions on mount & try auto-voice immediately
+  // (plus silent 1-time listener on first tap/scroll/key for strict Chrome autoplay policy)
+  useEffect(() => {
+    startCaptionCycle("intro", voiceLang)
+    const tryAutoSpeak = () => {
+      if (startedOnceRef.current || mutedRef.current) return
+      startedOnceRef.current = true
+      narratingRef.current = true
+      setNarrating(true)
+      speakChapter("intro", voiceLang)
     }
-    utter.onerror = () => {
-      narratingRef.current = false
-      setNarrating(false)
+
+    const immediate = window.setTimeout(() => {
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        try {
+          const testUtter = new SpeechSynthesisUtterance(VOICE_SCRIPT[voiceLang].intro)
+          const best = pickBestVoice(voiceLang)
+          if (best) testUtter.voice = best
+          testUtter.lang = voiceLang === "hi" ? "hi-IN" : "en-US"
+          testUtter.rate = 1.04
+          testUtter.onstart = () => {
+            startedOnceRef.current = true
+            narratingRef.current = true
+            setNarrating(true)
+          }
+          testUtter.onend = () => {
+            if (!narratingRef.current || mutedRef.current) return
+            speakChapter("problem", voiceLang)
+          }
+          window.speechSynthesis.speak(testUtter)
+        } catch {
+          // wait for first user gesture
+        }
+      }
+    }, 350)
+
+    const onFirstGesture = () => {
+      tryAutoSpeak()
+      window.removeEventListener("pointerdown", onFirstGesture)
+      window.removeEventListener("keydown", onFirstGesture)
+      window.removeEventListener("touchstart", onFirstGesture)
     }
-    window.speechSynthesis.speak(utter)
+    window.addEventListener("pointerdown", onFirstGesture, { passive: true })
+    window.addEventListener("keydown", onFirstGesture, { passive: true })
+    window.addEventListener("touchstart", onFirstGesture, { passive: true })
+
+    return () => {
+      window.clearTimeout(immediate)
+      window.removeEventListener("pointerdown", onFirstGesture)
+      window.removeEventListener("keydown", onFirstGesture)
+      window.removeEventListener("touchstart", onFirstGesture)
+      stopNarration()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  function toggleVoiceIntro() {
-    if (narrating) {
-      stopNarration()
-      return
+  function toggleMute() {
+    const next = !muted
+    setMuted(next)
+    mutedRef.current = next
+    if (next) {
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel()
+      }
+      setNarrating(false)
+      narratingRef.current = false
+    } else {
+      narratingRef.current = true
+      setNarrating(true)
+      speakChapter(activeTab, voiceLang)
     }
-    setAutoPlay(false)
-    narratingRef.current = true
-    setNarrating(true)
-    speakChapter(activeTab, voiceLang)
   }
 
   function changeVoiceLang(next: VoiceLang) {
     setVoiceLang(next)
-    if (narrating) {
+    startCaptionCycle(activeTab, next)
+    if (!mutedRef.current) {
+      narratingRef.current = true
       speakChapter(activeTab, next)
     }
   }
 
-  useEffect(() => {
-    return () => stopNarration()
-  }, [stopNarration])
-
+  // Smooth chapter cycle when user hasn't locked a tab
   useEffect(() => {
     if (!autoPlay || narrating) return
     const timer = window.setInterval(() => {
       setActiveTab((prev) => {
         const idx = TABS.findIndex((t) => t.id === prev)
-        return TABS[(idx + 1) % TABS.length].id
+        const nextId = TABS[(idx + 1) % TABS.length].id
+        startCaptionCycle(nextId, voiceLang)
+        return nextId
       })
-    }, 6200)
+    }, 6400)
     return () => window.clearInterval(timer)
-  }, [autoPlay, narrating])
+  }, [autoPlay, narrating, startCaptionCycle, voiceLang])
 
   useEffect(() => {
     return scrollYProgress.on("change", (latest) => {
@@ -266,10 +374,12 @@ export function SleekoStage() {
 
   function selectTab(id: TabId) {
     setAutoPlay(false)
-    if (narrating) {
+    setActiveTab(id)
+    startCaptionCycle(id, voiceLang)
+    if (!mutedRef.current) {
+      startedOnceRef.current = true
+      narratingRef.current = true
       speakChapter(id, voiceLang)
-    } else {
-      setActiveTab(id)
     }
   }
 
@@ -288,7 +398,7 @@ export function SleekoStage() {
       >
         <div className="aurora-orb-a absolute -top-24 -left-24 h-[480px] w-[480px] rounded-full bg-[#7C3AED]/55 blur-[100px]" />
         <div className="aurora-orb-b absolute top-[14%] -right-28 h-[520px] w-[520px] rounded-full bg-[#C084FC]/48 blur-[110px]" />
-        <div className="aurora-orb-a absolute bottom-[6%] left-[20%] h-[360px] w-[580px] rounded-full bg-[#F472B6]/26 blur-[120px]" />
+        <div className="aurora-orb-a absolute bottom-[6%] left-[20%] h-[360px] w-[580px] rounded-full bg-[#E879F9]/26 blur-[120px]" />
 
         <div className="cinematic-ray absolute top-8 left-0 h-[180%] w-44 bg-gradient-to-r from-transparent via-[#E9D5FF]/45 to-transparent blur-2xl" />
         <div className="cinematic-ray-delay absolute -top-10 left-[32%] h-[180%] w-36 bg-gradient-to-r from-transparent via-[#A855F7]/38 to-transparent blur-2xl" />
@@ -311,46 +421,38 @@ export function SleekoStage() {
       </motion.div>
 
       <div className="lg:sticky lg:top-6 relative z-10 max-w-5xl mx-auto">
-        {/* Top pill + English-first Voice Intro Control */}
+        {/* Top brand pill + sleek discreet Mute/Lang control (NO bulky Play button!) */}
         <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3.5 px-1">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#F3E8FF] shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
-            <GrowthLogo size={16} showText={false} />
+            <GrowthLogo size={18} showText={false} />
             <span>GrowthAI Interactive Showcase</span>
           </span>
 
           <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md p-1 shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
             <button
               type="button"
-              onClick={toggleVoiceIntro}
-              className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                narrating
-                  ? "bg-white text-[#1E0A5E] shadow-sm"
-                  : "bg-[#7C3AED] text-white hover:bg-[#6D28D9]"
-              }`}
+              onClick={toggleMute}
+              aria-label={muted ? "Unmute auto narration" : "Mute auto narration"}
+              title={muted ? "Unmute" : "Mute"}
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-white hover:bg-white/25 transition"
             >
-              {narrating ? (
+              {muted ? (
+                <VolumeX className="w-3.5 h-3.5" />
+              ) : (
                 <>
-                  <Pause className="w-3.5 h-3.5" />
-                  <span>Stop Intro</span>
-                  <span className="inline-flex items-end gap-[2px] h-3.5 ml-0.5" aria-hidden="true">
-                    {[0, 0.12, 0.24, 0.08, 0.2].map((delay, i) => (
+                  <Volume2 className="w-3.5 h-3.5" />
+                  <span className="inline-flex items-end gap-[2px] h-3" aria-hidden="true">
+                    {[0, 0.14, 0.28].map((delay, i) => (
                       <span
                         key={i}
-                        className="eq-bar bg-[#6D28D9]"
-                        style={{ animationDelay: `${delay}s`, height: "12px" }}
+                        className="eq-bar bg-purple-200"
+                        style={{ animationDelay: `${delay}s`, height: "10px" }}
                       />
                     ))}
                   </span>
                 </>
-              ) : (
-                <>
-                  <Play className="w-3.5 h-3.5 fill-current" />
-                  <span>Voice Intro</span>
-                  <Volume2 className="w-3.5 h-3.5 opacity-90" />
-                </>
               )}
             </button>
-
             <div className="inline-flex rounded-full bg-black/30 p-0.5 text-[10px] font-bold">
               <button
                 type="button"
@@ -377,7 +479,7 @@ export function SleekoStage() {
         {/* Main Rounded Showcase Stage */}
         <motion.div
           style={{ scale: stageScale, y: stageY }}
-          className="sleeko-stage overflow-hidden relative min-h-[460px] sm:min-h-[510px] flex flex-col bg-white"
+          className="sleeko-stage overflow-hidden relative min-h-[490px] sm:min-h-[540px] flex flex-col bg-white"
         >
           <AnimatePresence mode="wait">
             {activeTab === "intro" && (
@@ -387,41 +489,45 @@ export function SleekoStage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.28, ease: "easeOut" }}
-                className="mesh-pastel flex-1 flex flex-col items-center justify-center px-6 py-12 text-center relative overflow-hidden"
+                className="mesh-pastel flex-1 flex flex-col items-center justify-center px-6 pt-10 pb-20 text-center relative overflow-hidden"
               >
-                {/* Orbiting mobile agent mockups behind the Intro copy */}
                 <OrbitingPhones />
 
                 <div className="relative z-10 flex flex-col items-center max-w-2xl">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-white/85 border border-purple-200 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6D28D9] mb-4 shadow-sm">
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-purple-200 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6D28D9] mb-4 shadow-sm">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Autonomous AI Workforce</span>
                   </div>
 
                   <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#1E0A5E] leading-[1.06] mb-4">
                     Run Everything With{" "}
-                    <span className="bg-gradient-to-r from-[#6D28D9] via-[#9333EA] to-[#6366F1] bg-clip-text text-transparent">
+                    <span className="bg-gradient-to-r from-[#6D28D9] via-[#9333EA] to-[#E879F9] bg-clip-text text-transparent">
                       GrowthAI
                     </span>
                   </h1>
-                  <p className="text-sm sm:text-base text-[#4B5563] max-w-lg mb-7">
-                    20 specialized AI agents that talk by voice, send emails from your own Gmail, score leads, and book meetings 24/7.
+
+                  {/* HIGHLIGHTED Hero Subtitle Pill */}
+                  <p className="text-sm sm:text-[15px] font-semibold text-[#1E0A5E] max-w-xl mb-6 rounded-2xl bg-white/85 backdrop-blur-md border border-purple-300/80 px-5 py-2.5 shadow-[0_10px_30px_rgba(124,58,237,0.16)] leading-relaxed">
+                    20 specialized AI agents that{" "}
+                    <span className="text-[#6D28D9]">talk by voice</span>, send emails from{" "}
+                    <span className="text-[#6D28D9]">your own Gmail</span>, score leads &amp;{" "}
+                    <span className="text-[#6D28D9]">book meetings 24/7</span>.
                   </p>
 
-                  <div className="w-full max-w-xl rounded-2xl bg-white/85 backdrop-blur-md border border-white shadow-[0_16px_48px_rgba(109,40,217,0.18)] p-2">
+                  <div className="w-full max-w-xl rounded-2xl bg-white/90 backdrop-blur-md border border-white shadow-[0_16px_48px_rgba(109,40,217,0.18)] p-2">
                     <VoiceCommandAgent />
                   </div>
 
-                  <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-[11px] font-medium text-[#4C1D95]">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 border border-purple-200/80 px-3 py-1">
+                  <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] font-medium text-[#4C1D95]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/85 border border-purple-200 px-3 py-1">
                       <Mail className="w-3 h-3 text-[#6D28D9]" />
                       Gmail OAuth (500–2k/day free)
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 border border-purple-200/80 px-3 py-1">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/85 border border-purple-200 px-3 py-1">
                       <Zap className="w-3 h-3 text-[#7C3AED]" />
                       10 Global Languages
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 border border-purple-200/80 px-3 py-1">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/85 border border-purple-200 px-3 py-1">
                       <ShieldCheck className="w-3 h-3 text-[#6D28D9]" />
                       Google 1-Click Sign-In
                     </span>
@@ -437,7 +543,7 @@ export function SleekoStage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.28, ease: "easeOut" }}
-                className="wireframe-grid flex-1 flex flex-col items-center justify-center px-6 py-14 text-center relative"
+                className="wireframe-grid flex-1 flex flex-col items-center justify-center px-6 pt-12 pb-20 text-center relative"
               >
                 <div className="w-full max-w-3xl flex items-center justify-between text-4xl sm:text-6xl md:text-7xl font-medium text-[#2E1065] tracking-wide mb-8 select-none">
                   <span>S</span>
@@ -456,7 +562,7 @@ export function SleekoStage() {
                   {[
                     { label: "Missed Leads", value: "0%", note: "Instant voice & chat reply" },
                     { label: "Email Limit", value: "Your Gmail", note: "500–2,000/day free" },
-                    { label: "Setup Steps", value: "1 Click", note: "Continue with Google" },
+                    { label: "Setup Steps", value: "1 Prompt", note: "Continue with Google" },
                   ].map((stat) => (
                     <div
                       key={stat.label}
@@ -478,7 +584,7 @@ export function SleekoStage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.28, ease: "easeOut" }}
-                className="mesh-pastel flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 items-center px-6 sm:px-10 py-10"
+                className="mesh-pastel flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 items-center px-6 sm:px-10 pt-10 pb-20"
               >
                 <div className="text-left space-y-4">
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-purple-100 text-[#6D28D9]">
@@ -486,10 +592,10 @@ export function SleekoStage() {
                     Live Split-Screen Workflow
                   </span>
                   <h2 className="text-3xl sm:text-4xl font-bold text-[#1E0A5E] leading-tight">
-                    One voice command launches your whole sales team.
+                    One prompt launches your whole sales team.
                   </h2>
                   <p className="text-sm text-[#4B5563] leading-relaxed">
-                    Speak in English or any of 10 languages → AI Lead Intelligence scores every website → AI Email sends from your own Gmail → AI Calendar books the deal.
+                    Share your business goal &amp; website → AI Lead Intelligence scores every page → AI Email sends from your own Gmail → AI Calendar books the deal.
                   </p>
                   <div className="flex flex-wrap gap-3 pt-2">
                     <Link
@@ -522,7 +628,7 @@ export function SleekoStage() {
                       { k: "Email Engine", v: "Gmail OAuth Ready" },
                       { k: "Agents Active", v: "20 / 20 Live", accent: true },
                       { k: "Launch Promo", v: "$1,599/mo (2 mo)" },
-                      { k: "Annual Option", v: "$25,000–$59,999/yr" },
+                      { k: "4 Bonus Tools", v: "Included Free", accent: true },
                     ].map((row) => (
                       <div key={row.k} className="flex justify-between py-1 border-b border-gray-50 last:border-b-0">
                         <span className="text-gray-500">{row.k}</span>
@@ -558,10 +664,10 @@ export function SleekoStage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.28, ease: "easeOut" }}
-                className="sky-cloud-stage flex-1 flex flex-col items-center justify-center px-6 py-14 text-center"
+                className="sky-cloud-stage flex-1 flex flex-col items-center justify-center px-6 pt-12 pb-20 text-center"
               >
                 <div className="spin-slow mb-6 drop-shadow-[0_12px_28px_rgba(30,10,94,0.22)]">
-                  <GrowthLogo size={78} showText={false} />
+                  <GrowthLogo size={84} showText={false} />
                 </div>
                 <h2 className="text-3xl sm:text-5xl font-bold text-[#1E0A5E] tracking-tight mb-3">
                   Ready to deploy GrowthAI?
@@ -587,6 +693,35 @@ export function SleekoStage() {
               </motion.div>
             )}
           </AnimatePresence>
+
+          {/* BEAUTIFUL LIVE ANIMATED KARAOKE CAPTIONS BAR */}
+          <div className="pointer-events-none absolute inset-x-4 bottom-3.5 z-20 flex justify-center">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${activeTab}-${voiceLang}`}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28 }}
+                className="max-w-3xl rounded-2xl bg-[#0B0617]/90 backdrop-blur-md border border-purple-400/35 px-4 py-2 text-center shadow-[0_12px_36px_rgba(15,3,40,0.45)]"
+              >
+                <p className="text-xs sm:text-[13px] font-medium leading-snug tracking-wide">
+                  {captionWords.map((word, idx) => (
+                    <span
+                      key={`${idx}-${word}`}
+                      className={`inline-block mr-1 transition-all duration-150 ${
+                        idx <= wordIndex
+                          ? "caption-word-active font-semibold"
+                          : "text-purple-200/45"
+                      }`}
+                    >
+                      {word}
+                    </span>
+                  ))}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </motion.div>
 
         {/* Exact 4 Bottom Progress Tabs */}

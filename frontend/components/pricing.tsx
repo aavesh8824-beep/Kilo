@@ -80,7 +80,7 @@ export function Pricing() {
   const [cycle, setCycle] = useState<"promo" | "monthly" | "annual">("promo")
 
   return (
-    <section id="pricing" className="px-5 py-20 scroll-mt-20 bg-white border-t border-[#EDE9FE]">
+    <section id="pricing" className="relative z-10 px-5 py-20 scroll-mt-20 bg-white/70 backdrop-blur-[2px] border-t border-[#EDE9FE]">
       <div className="max-w-5xl mx-auto">
         {/* Limited-Time Sale Banner */}
         <motion.div

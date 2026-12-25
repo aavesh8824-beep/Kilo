@@ -20,6 +20,7 @@ import {
 } from "@/lib/localChatStore"
 import { FreeBonusTools } from "@/components/free-bonus-tools"
 import { GrowthLogo } from "@/components/growth-logo"
+import { OwnerCommandCenter } from "@/components/owner-command-center"
 
 export default function DashboardPage() {
   const router = useRouter()
@@ -341,6 +342,10 @@ export default function DashboardPage() {
             </div>
           </div>
         </section>
+
+        {(user?.role === "owner" || user?.role === "superadmin" || user?.role === "admin") && (
+          <OwnerCommandCenter />
+        )}
 
         <FreeBonusTools />
 

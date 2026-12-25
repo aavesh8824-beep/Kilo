@@ -5,6 +5,7 @@ import { CinematicStory } from "@/components/cinematic-story"
 import { AgentsGrid } from "@/components/agents-grid"
 import { Pricing } from "@/components/pricing"
 import { GrowthLogo } from "@/components/growth-logo"
+import { CinematicBgCanvas } from "@/components/cinematic-bg-canvas"
 
 export default function HomePage() {
   return (
@@ -15,14 +16,20 @@ export default function HomePage() {
         <SleekoStage />
       </div>
 
-      {/* Scroll-revealed cinematic workflow pipeline, ROI comparison & security stack */}
-      <CinematicStory />
+      {/* Full-depth cinematic animated background (robots, circuits, data packets & growth bars) */}
+      <div className="relative overflow-hidden bg-gradient-to-b from-[#FAF5FF] via-white to-[#F5F3FF]">
+        <CinematicBgCanvas />
+        <div className="relative z-10">
+          {/* Scroll-revealed cinematic workflow pipeline, ROI comparison & security stack */}
+          <CinematicStory />
 
-      {/* 20 specialized agents with category icon chips (zero boring dots) */}
-      <AgentsGrid />
+          {/* Diagonal crossing agent marquee + opposing diagonal sliding rows */}
+          <AgentsGrid />
 
-      {/* Complete USD pricing: 20% promo, regular monthly, annual, Membership Club & small add-ons */}
-      <Pricing />
+          {/* Complete USD pricing: 20% promo, regular monthly, annual, 4 FREE bonuses & Membership Club */}
+          <Pricing />
+        </div>
+      </div>
 
       <footer className="bg-[#050507] text-purple-100 px-5 py-14 border-t border-purple-900/40">
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 text-xs">
