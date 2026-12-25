@@ -62,7 +62,7 @@ export default function HomePage() {
             <div className="flex flex-col gap-2 text-purple-200/85">
               <Link href="/billing" className="hover:text-white transition">Billing & Checkout</Link>
               <Link href="/settings" className="hover:text-white transition">Security & Gmail Settings</Link>
-              <Link href="/login" className="hover:text-white transition">Sign In</Link>
+              <Link href="/login" className="hover:text-white transition">Owner / Account Sign In</Link>
               <Link href="/signup" className="hover:text-white transition">Start Free Trial</Link>
             </div>
           </div>

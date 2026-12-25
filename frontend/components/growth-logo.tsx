@@ -12,8 +12,9 @@ export function GrowthLogo({
   darkText?: boolean
 }) {
   const reactId = useId()
-  const gradA = `growth-star-a-${reactId.replace(/:/g, "")}`
-  const gradB = `growth-star-b-${reactId.replace(/:/g, "")}`
+  const bgId = `gai-bg-${reactId.replace(/:/g, "")}`
+  const strokeA = `gai-sa-${reactId.replace(/:/g, "")}`
+  const strokeB = `gai-sb-${reactId.replace(/:/g, "")}`
 
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
@@ -27,43 +28,40 @@ export function GrowthLogo({
         className="shrink-0"
       >
         <defs>
-          <linearGradient id={gradA} x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor={darkText ? "#5B21B6" : "#FFFFFF"} />
-            <stop offset="55%" stopColor={darkText ? "#9333EA" : "#E9D5FF"} />
-            <stop offset="100%" stopColor={darkText ? "#E879F9" : "#F5D0FE"} />
+          <linearGradient id={bgId} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor={darkText ? "#1A0A3A" : "#2E1065"} />
+            <stop offset="100%" stopColor={darkText ? "#090414" : "#120726"} />
           </linearGradient>
-          <radialGradient id={gradB} cx="50%" cy="50%" r="50%">
+          <linearGradient id={strokeA} x1="12" y1="12" x2="54" y2="52" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="65%" stopColor={darkText ? "#A855F7" : "#F5D0FE"} />
-            <stop offset="100%" stopColor={darkText ? "#6D28D9" : "#C084FC"} stopOpacity="0" />
-          </radialGradient>
+            <stop offset="50%" stopColor="#C084FC" />
+            <stop offset="100%" stopColor="#F0ABFC" />
+          </linearGradient>
+          <linearGradient id={strokeB} x1="18" y1="46" x2="50" y2="18" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#7C3AED" />
+            <stop offset="100%" stopColor="#FFFFFF" />
+          </linearGradient>
         </defs>
 
-        {/* Deep sleek rounded emblem on dark/light cleanly without outer blue ring */}
-        <rect
-          width="64"
-          height="64"
-          rx="18"
-          fill={darkText ? "#120726" : "rgba(255,255,255,0.12)"}
-        />
+        <rect width="64" height="64" rx="18" fill={`url(#${bgId})`} />
 
-        {/* Radiant 6-point sculpted star-swirl petals */}
-        {[0, 60, 120, 180, 240, 300].map((angle, i) => (
-          <path
-            key={angle}
-            d="M32 10C37.5 18 41.5 24 41.5 30C37 26.5 34 25.5 32 25.5C30 25.5 27 26.5 22.5 30C22.5 24 26.5 18 32 10Z"
-            fill={`url(#${gradA})`}
-            opacity={i % 2 === 0 ? 1 : 0.78}
-            transform={`rotate(${angle} 32 32)`}
-          />
-        ))}
-
-        {/* Luminous pearl core star glow */}
-        <circle cx="32" cy="32" r="9.5" fill={`url(#${gradB})`} opacity="0.95" />
+        {/* Dynamic rising geometric "G" ribbon arc */}
         <path
-          d="M32 24.5L34.1 29.9L39.5 32L34.1 34.1L32 39.5L29.9 34.1L24.5 32L29.9 29.9L32 24.5Z"
-          fill="#FFFFFF"
+          d="M45 21.5C41.8 17.5 36.8 15 31.2 15C21.7 15 14 22.6 14 32C14 41.4 21.7 49 31.2 49C40.5 49 48 42.1 48.9 33H33"
+          stroke={`url(#${strokeA})`}
+          strokeWidth="7.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
+
+        {/* Ascending growth slash arrow through the opening */}
+        <path
+          d="M34 33L47 20"
+          stroke={`url(#${strokeB})`}
+          strokeWidth="4.5"
+          strokeLinecap="round"
+        />
+        <circle cx="48.5" cy="18.5" r="4" fill="#FFFFFF" />
       </svg>
       {showText && (
         <span

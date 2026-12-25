@@ -23,7 +23,61 @@ interface SpeechRecognitionInstance {
   stop: () => void
 }
 
-const QUICK_PROMPTS = ["Grow my sales", "Show USD pricing", "Analyze my website", "Connect Gmail"]
+const QUICK_PROMPTS = ["Grow my sales", "Show USD pricing", "Owner login", "Analyze my website"]
+
+export function smartLocalIntent(raw: string): {
+  reply: string
+  actionLabel: string
+  actionUrl: string
+} {
+  const q = raw.toLowerCase()
+  if (/(owner|login|sign in|signin|account|password|email login)/.test(q)) {
+    return {
+      reply:
+        "Open Owner / Account Sign In to log in with your owner email or Continue with Google. Owners get 20/20 agents & all 4 bonus tools free forever.",
+      actionLabel: "Open Owner Login",
+      actionUrl: "/login",
+    }
+  }
+  if (/(price|pricing|cost|plan|usd|annual|discount|promo|sale)/.test(q)) {
+    return {
+      reply:
+        "Plans start at $1,599/mo (20% off first 2 mo, reg. $1,999/mo, 4 agents) up to $4,799/mo promo (20 agents). Annual USD is $25,000–$59,999/yr.",
+      actionLabel: "View Full USD Pricing",
+      actionUrl: "/#pricing",
+    }
+  }
+  if (/(gmail|email|connect|settings|voice|twilio|phone|whatsapp)/.test(q)) {
+    return {
+      reply:
+        "Connect your own Gmail (500–2,000 emails/day free) and configure Unlimited Free Browser Voice or optional BYO Phone inside Settings.",
+      actionLabel: "Open Settings",
+      actionUrl: "/settings",
+    }
+  }
+  if (/(scan|analyz|website|audit|url|site)/.test(q)) {
+    return {
+      reply:
+        "Scan any website URL to discover growth bottlenecks, missing conversions, and the exact AI agents to fix them.",
+      actionLabel: "Open Website Analyzer",
+      actionUrl: "/analyze",
+    }
+  }
+  if (/(dashboard|brief|proposal|pdf|bonus|crm|lead)/.test(q)) {
+    return {
+      reply:
+        "Your Dashboard includes Live CRM, AI Agent chat, Auto Proposal PDF, WhatsApp + USD Payment Link, Daily Morning Brief & Owner Self-Audit.",
+      actionLabel: "Open Dashboard",
+      actionUrl: "/dashboard",
+    }
+  }
+  return {
+    reply:
+      "I can help you launch GrowthAI! Explore 20 AI agents, view 20%-off USD pricing, scan a website, or sign in as Owner to run your AI Self-Audit.",
+    actionLabel: "Start / Sign In",
+    actionUrl: "/login",
+  }
+}
 
 export function VoiceCommandAgent() {
   const [input, setInput] = useState("")
@@ -38,7 +92,8 @@ export function VoiceCommandAgent() {
     try {
       window.speechSynthesis.cancel()
       const utter = new SpeechSynthesisUtterance(text)
-      utter.rate = 1.05
+      utter.lang = "en-US"
+      utter.rate = 1.04
       window.speechSynthesis.speak(utter)
     } catch {
       // ignore speech errors
@@ -51,30 +106,34 @@ export function VoiceCommandAgent() {
     setInput("")
     setBusy(true)
     try {
+      const controller = new AbortController()
+      const timeout = window.setTimeout(() => controller.abort(), 5000)
       const res = await fetch(`${getApiBase()}/agents/public-command`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: clean }),
+        signal: controller.signal,
       })
+      window.clearTimeout(timeout)
       const data = await res.json()
-      const reply = res.ok && data.reply
-        ? String(data.reply)
-        : "Start with Standard ($1,599/mo for first 2 months, 4 AI agents) or scan your website free."
-      const item: MessageItem = {
-        role: "ai",
-        text: reply,
-        actionLabel: data.action_label,
-        actionUrl: data.action_url,
+      if (res.ok && data.reply) {
+        const item: MessageItem = {
+          role: "ai",
+          text: String(data.reply),
+          actionLabel: data.action_label,
+          actionUrl: data.action_url,
+        }
+        setLastReply(item)
+        speak(item.text)
+        return
       }
-      setLastReply(item)
-      speak(reply)
+      const fallback = smartLocalIntent(clean)
+      setLastReply({ role: "ai", text: fallback.reply, actionLabel: fallback.actionLabel, actionUrl: fallback.actionUrl })
+      speak(fallback.reply)
     } catch {
-      setLastReply({
-        role: "ai",
-        text: "I am ready to help! Explore USD plans or connect Gmail directly in Settings.",
-        actionLabel: "View Plans",
-        actionUrl: "/billing",
-      })
+      const fallback = smartLocalIntent(clean)
+      setLastReply({ role: "ai", text: fallback.reply, actionLabel: fallback.actionLabel, actionUrl: fallback.actionUrl })
+      speak(fallback.reply)
     } finally {
       setBusy(false)
     }
@@ -93,7 +152,7 @@ export function VoiceCommandAgent() {
     }
     const SpeechRec = w.SpeechRecognition || w.webkitSpeechRecognition
     if (!SpeechRec) {
-      setLastReply({ role: "ai", text: "Voice works best in Chrome or Edge. Type your goal below!" })
+      setLastReply({ role: "ai", text: "Voice works best in Chrome or Edge. Type your goal above!" })
       return
     }
     if (listening && recRef.current) {
@@ -137,7 +196,7 @@ export function VoiceCommandAgent() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           maxLength={500}
-          placeholder={listening ? "Listening..." : "Hello, how can GrowthAI help your business today?"}
+          placeholder={listening ? "Listening..." : "Ask GrowthAI anything — e.g. 'Owner login', 'Show pricing'..."}
           className="flex-1 bg-transparent px-2 py-2 text-sm text-[#111827] placeholder:text-[#6B7280] focus:outline-none"
         />
 

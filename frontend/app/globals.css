@@ -166,6 +166,34 @@ body {
   will-change: transform;
 }
 
+@keyframes wheelSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes wheelCounterSpin {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.wheel-orbit {
+  animation: wheelSpin 26s linear infinite;
+  will-change: transform;
+}
+
+.wheel-orbit-reverse {
+  animation: wheelSpin 36s linear infinite reverse;
+  will-change: transform;
+}
+
+.wheel-node-upright {
+  animation: wheelCounterSpin 26s linear infinite;
+}
+
+.wheel-node-upright-reverse {
+  animation: wheelCounterSpin 36s linear infinite reverse;
+}
+
 .caption-word-active {
   color: #ffffff;
   text-shadow: 0 0 14px rgba(192, 132, 252, 0.95);

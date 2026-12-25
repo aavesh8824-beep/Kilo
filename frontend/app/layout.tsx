@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import "./globals.css"
 import { I18nProvider } from "@/lib/i18n"
 import { PwaRegister } from "@/components/pwa-register"
+import { FloatingVoiceAgent } from "@/components/floating-voice-agent"
 
 export const metadata: Metadata = {
   title: "GrowthAI — Autonomous AI Workforce",
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="antialiased">
         <I18nProvider>
           {children}
+          <FloatingVoiceAgent />
           <PwaRegister />
         </I18nProvider>
       </body>

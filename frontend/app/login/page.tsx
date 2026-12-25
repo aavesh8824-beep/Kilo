@@ -49,7 +49,7 @@ function LoginForm() {
     <div className="w-full max-w-md glass rounded-3xl p-8 text-white">
       <h1 className="text-3xl font-bold mb-2">Welcome back</h1>
       <p className="text-purple-200/80 text-sm mb-6">
-        Sign in to your GrowthAI autonomous workforce.
+        Sign in with Google or your owner/account email &amp; password.
       </p>
 
       {error && (
