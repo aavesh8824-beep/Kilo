@@ -22,21 +22,30 @@ class GoogleOAuthIntegration(BaseIntegration):
             and settings.GOOGLE_REDIRECT_URI
         )
 
-    def get_authorization_url(self, state: Optional[str] = None) -> str:
+    def get_authorization_url(
+        self,
+        state: Optional[str] = None,
+        include_gmail: bool = True,
+    ) -> str:
         if not self.is_configured():
             return ""
+        scope = (
+            "openid email profile "
+            "https://www.googleapis.com/auth/gmail.send "
+            "https://www.googleapis.com/auth/calendar.events"
+            if include_gmail
+            else "openid email profile"
+        )
         params = {
             "client_id": settings.GOOGLE_CLIENT_ID,
             "redirect_uri": settings.GOOGLE_REDIRECT_URI,
             "response_type": "code",
-            "scope": (
-                "openid email profile "
-                "https://www.googleapis.com/auth/gmail.send "
-                "https://www.googleapis.com/auth/calendar.events"
-            ),
-            "access_type": "offline",
-            "prompt": "consent",
+            "scope": scope,
+            "prompt": "select_account",
         }
+        if include_gmail:
+            params["access_type"] = "offline"
+            params["prompt"] = "consent"
         if state:
             params["state"] = state
         return f"https://accounts.google.com/o/oauth2/v2/auth?{urlencode(params)}"

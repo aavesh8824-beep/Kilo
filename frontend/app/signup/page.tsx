@@ -74,7 +74,7 @@ function SignupForm() {
         onError={(msg) => setError(msg)}
       />
       <p className="text-[11px] text-purple-200/70 text-center mt-2">
-        Fastest start — creates your workspace & connects Gmail in 1 click.
+        Fastest start — creates your workspace in 1 click, no password needed.
       </p>
 
       <div className="flex items-center gap-3 my-5">

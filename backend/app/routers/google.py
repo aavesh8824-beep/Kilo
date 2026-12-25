@@ -235,7 +235,7 @@ async def send_via_tenant_gmail(
 
 @router.get("/signin")
 async def google_signin_url(plan: Optional[str] = None):
-    """Public Continue-with-Google URL (signs in/up AND connects Gmail in 1 click)."""
+    """Public Continue-with-Google URL using ONLY basic non-restricted scopes (openid email profile)."""
     google = GoogleOAuthIntegration()
     if not google.is_configured():
         raise HTTPException(
@@ -244,7 +244,7 @@ async def google_signin_url(plan: Optional[str] = None):
         )
     safe_plan = plan.strip().lower() if plan and plan.strip().lower() in ALLOWED_PLANS else "standard"
     state = _sign_oauth_state({"mode": "signin", "plan": safe_plan})
-    return {"auth_url": google.get_authorization_url(state=state)}
+    return {"auth_url": google.get_authorization_url(state=state, include_gmail=False)}
 
 
 @router.get("/login")
@@ -358,13 +358,18 @@ async def google_callback(
             if not org or not org.is_active:
                 return RedirectResponse(url=f"{origin}/login?error=inactive_org", status_code=302)
 
-        row = await _upsert_google_integration(
-            db=db,
-            org_id=user.org_id,
-            user_email=user_email,
-            access_token=access_token,
-            refresh_token=refresh_token,
-        )
+        granted_scope = str(tokens.get("scope") or "")
+        if "gmail.send" in granted_scope:
+            row = await _upsert_google_integration(
+                db=db,
+                org_id=user.org_id,
+                user_email=user_email,
+                access_token=access_token,
+                refresh_token=refresh_token,
+            )
+            audit_entity_id = row.id
+        else:
+            audit_entity_id = user.id
 
         rt = create_refresh_token(data={"sub": user.id, "org_id": user.org_id})
         rt_payload = decode_token(rt, expected_type="refresh")
@@ -390,8 +395,8 @@ async def google_callback(
             org_id=user.org_id,
             user_id=user.id,
             action="GOOGLE_SIGNIN",
-            entity_type="integration",
-            entity_id=row.id,
+            entity_type="user",
+            entity_id=audit_entity_id,
             changes={"email": user_email},
         )
         await db.commit()

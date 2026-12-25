@@ -14,6 +14,12 @@ def test_google_auth_url_includes_gmail_send_scope(monkeypatch):
     assert "calendar.events" in url
     assert "access_type=offline" in url
 
+    basic_url = GoogleOAuthIntegration().get_authorization_url(include_gmail=False)
+    assert "openid" in basic_url
+    assert "email" in basic_url
+    assert "gmail.send" not in basic_url
+    assert "calendar.events" not in basic_url
+
 
 @pytest.mark.asyncio
 async def test_send_gmail_message_posts_base64url_rfc2822(monkeypatch):

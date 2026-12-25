@@ -60,7 +60,7 @@ function LoginForm() {
 
       <GoogleSignInButton onError={(msg) => setError(msg)} />
       <p className="text-[11px] text-purple-200/70 text-center mt-2">
-        1-click sign-in — also connects your Gmail automatically for AI outreach.
+        1-click sign-in with your Google account — no password needed.
       </p>
 
       <div className="flex items-center gap-3 my-5">
