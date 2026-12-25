@@ -19,6 +19,7 @@ import {
   saveLocalChat,
 } from "@/lib/localChatStore"
 import { FreeBonusTools } from "@/components/free-bonus-tools"
+import { GrowthLogo } from "@/components/growth-logo"
 
 export default function DashboardPage() {
   const router = useRouter()
@@ -155,11 +156,8 @@ export default function DashboardPage() {
       <header className="glass sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-6">
-            <Link
-              href="/"
-              className="text-xl font-bold bg-gradient-to-r from-electric to-cyan bg-clip-text text-transparent"
-            >
-              GrowthAI
+            <Link href="/" className="shrink-0">
+              <GrowthLogo size={26} />
             </Link>
             <Link href="/analyze" className="text-sm text-gray-300 hover:text-white">
               Website Analyzer
@@ -233,7 +231,7 @@ export default function DashboardPage() {
               <button
                 type="submit"
                 disabled={runningAi}
-                className="px-6 py-2.5 rounded-lg bg-electric text-white font-semibold hover:bg-electric/80 transition disabled:opacity-50"
+                className="px-6 py-2.5 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white font-semibold hover:opacity-90 transition disabled:opacity-50"
               >
                 {runningAi ? "Thinking..." : "Send to AI Gateway"}
               </button>
@@ -310,7 +308,7 @@ export default function DashboardPage() {
               <button
                 type="submit"
                 disabled={savingLead}
-                className="sm:col-span-2 py-2.5 rounded-lg bg-cyan/20 text-cyan border border-cyan/40 font-semibold hover:bg-cyan/30 transition disabled:opacity-50"
+                className="sm:col-span-2 py-2.5 rounded-lg bg-purple-600/25 text-purple-100 border border-purple-400/40 font-semibold hover:bg-purple-600/40 transition disabled:opacity-50"
               >
                 {savingLead ? "Saving Lead..." : "Create Lead"}
               </button>
@@ -334,7 +332,7 @@ export default function DashboardPage() {
                       </div>
                       <div className="text-xs text-gray-400">{lead.email}</div>
                     </div>
-                    <span className="text-xs uppercase px-2 py-1 rounded bg-electric/20 text-cyan">
+                    <span className="text-xs uppercase px-2 py-1 rounded bg-purple-500/25 text-purple-200">
                       {lead.status}
                     </span>
                   </div>

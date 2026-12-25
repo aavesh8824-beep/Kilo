@@ -58,6 +58,12 @@ def _frontend_origin() -> str:
     if "127.0.0.1" in settings.GOOGLE_REDIRECT_URI:
         return "http://127.0.0.1:3000"
     if settings.cors_origins_list:
+        for origin in settings.cors_origins_list:
+            if origin.startswith("https://"):
+                return origin.rstrip("/")
+        for origin in settings.cors_origins_list:
+            if "127.0.0.1" not in origin and "localhost" not in origin:
+                return origin.rstrip("/")
         return settings.cors_origins_list[0].rstrip("/")
     return "http://127.0.0.1:3000"
 

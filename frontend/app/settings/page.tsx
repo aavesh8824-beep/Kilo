@@ -229,10 +229,10 @@ export default function SettingsPage() {
             <h1 className="text-3xl font-bold">{t.settingsTitle}</h1>
             <p className="text-gray-400 text-sm mt-1">
               {user?.full_name} • {user?.email} • Role:{" "}
-              <span className="text-cyan font-semibold uppercase">{user?.role}</span>
+              <span className="text-purple-300 font-semibold uppercase">{user?.role}</span>
             </p>
           </div>
-          <Link href="/dashboard" className="text-sm text-cyan hover:underline">
+          <Link href="/dashboard" className="text-sm text-purple-200 hover:underline">
             ← Back to {t.dashboard}
           </Link>
         </div>
@@ -262,7 +262,7 @@ export default function SettingsPage() {
                   onClick={() => setLang(item.code as LanguageCode)}
                   className={`px-3 py-2 rounded-lg text-sm border transition ${
                     lang === item.code
-                      ? "bg-electric border-electric text-white"
+                      ? "bg-purple-600 border-purple-500 text-white"
                       : "bg-white/5 border-white/10 text-gray-300 hover:text-white"
                   }`}
                 >
@@ -285,7 +285,7 @@ export default function SettingsPage() {
                   onClick={() => handleNicheSelect(item)}
                   className={`px-3 py-1.5 rounded-full text-xs border transition ${
                     niche === item
-                      ? "bg-cyan/20 border-cyan text-cyan"
+                      ? "bg-purple-600/30 border-purple-400 text-purple-100"
                       : "bg-white/5 border-white/10 text-gray-300 hover:text-white"
                   }`}
                 >
@@ -339,7 +339,7 @@ export default function SettingsPage() {
             </div>
             <button
               type="submit"
-              className="py-2.5 px-4 rounded-lg bg-electric text-white text-sm font-semibold hover:bg-electric/80 transition"
+              className="py-2.5 px-4 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white text-sm font-semibold hover:opacity-90 transition"
             >
               {t.changePassword}
             </button>
@@ -371,7 +371,7 @@ export default function SettingsPage() {
               <button
                 type="button"
                 onClick={handleConnectGmail}
-                className="px-4 py-2 rounded-lg bg-electric text-white text-xs font-semibold hover:bg-electric/80"
+                className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white text-xs font-semibold hover:opacity-90"
               >
                 Connect Gmail →
               </button>
@@ -390,7 +390,7 @@ export default function SettingsPage() {
               />
               <button
                 type="submit"
-                className="px-4 py-2 rounded-lg bg-cyan/20 border border-cyan/40 text-cyan text-xs font-semibold hover:bg-cyan/30"
+                className="px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-100 text-xs font-semibold hover:bg-purple-500/30"
               >
                 Send Test Email
               </button>

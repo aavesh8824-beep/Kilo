@@ -3,6 +3,7 @@
 import { FormEvent, useRef, useState } from "react"
 import Link from "next/link"
 import { Mic, MicOff, Send, Volume2, VolumeX } from "lucide-react"
+import { getApiBase } from "@/lib/api"
 
 interface MessageItem {
   role: "user" | "ai"
@@ -20,16 +21,6 @@ interface SpeechRecognitionInstance {
   onend: (() => void) | null
   start: () => void
   stop: () => void
-}
-
-function getApiBase(): string {
-  if (typeof process !== "undefined" && process.env.NEXT_PUBLIC_API_URL) {
-    return process.env.NEXT_PUBLIC_API_URL
-  }
-  if (typeof window !== "undefined" && window.location.hostname === "127.0.0.1") {
-    return "http://127.0.0.1:8000/api"
-  }
-  return "http://localhost:8000/api"
 }
 
 const QUICK_PROMPTS = ["Grow my sales", "Show USD pricing", "Analyze my website", "Connect Gmail"]

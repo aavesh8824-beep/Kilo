@@ -22,7 +22,7 @@ PLANS = [
         price_annual=plan["price_annual"],
         agent_limit=plan["agent_limit"],
         features=plan["features"],
-        trial_days=7 if plan["id"] == "standard" else 5,
+        trial_days=7 if plan["id"] in {"standard", "premium"} else 5,
     )
     for plan in PRICING.values()
 ]

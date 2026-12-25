@@ -70,7 +70,7 @@ export default function BillingPage() {
               type="button"
               onClick={() => setCycle("monthly")}
               className={`px-4 py-2 rounded-lg text-sm font-medium ${
-                cycle === "monthly" ? "bg-electric text-white" : "text-gray-400"
+                cycle === "monthly" ? "bg-purple-600 text-white" : "text-gray-300"
               }`}
             >
               {t.monthly}
@@ -79,7 +79,7 @@ export default function BillingPage() {
               type="button"
               onClick={() => setCycle("annual")}
               className={`px-4 py-2 rounded-lg text-sm font-medium ${
-                cycle === "annual" ? "bg-electric text-white" : "text-gray-400"
+                cycle === "annual" ? "bg-purple-600 text-white" : "text-gray-300"
               }`}
             >
               {t.annual}
@@ -95,7 +95,7 @@ export default function BillingPage() {
         {error && (
           <div className="rounded-xl border border-yellow-500/40 bg-yellow-500/10 p-4 text-sm text-yellow-200 flex items-center justify-between gap-4">
             <span>{error}</span>
-            <Link href="/login" className="text-cyan hover:underline shrink-0">
+            <Link href="/login" className="text-purple-200 font-semibold hover:underline shrink-0">
               Sign In →
             </Link>
           </div>
@@ -107,7 +107,7 @@ export default function BillingPage() {
             return (
               <div key={plan.id} className="glass rounded-2xl p-6 flex flex-col gap-4">
                 <div>
-                  <div className="text-xs uppercase tracking-wider text-cyan">
+                  <div className="text-xs uppercase tracking-wider text-purple-300">
                     {plan.trial_days}-day trial • USD
                   </div>
                   <h2 className="text-2xl font-bold mt-1">{plan.name}</h2>
@@ -122,7 +122,7 @@ export default function BillingPage() {
                     </span>
                   </div>
                   {cycle === "monthly" ? (
-                    <p className="text-xs text-cyan mt-1">
+                    <p className="text-xs text-purple-200 mt-1">
                       20% off first 2 mo • then ${plan.price_monthly.toLocaleString("en-US")}/mo • or ${plan.price_annual.toLocaleString("en-US")}/yr
                     </p>
                   ) : (
@@ -138,7 +138,7 @@ export default function BillingPage() {
                 <ul className="space-y-2 flex-1 text-sm text-gray-300">
                   {plan.features.map((feat) => (
                     <li key={feat} className="flex items-start gap-2">
-                      <span className="text-electric">✓</span>
+                      <span className="text-purple-300">✓</span>
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -149,7 +149,7 @@ export default function BillingPage() {
                     type="button"
                     disabled={busyPlan !== null}
                     onClick={() => handleCheckout(plan.id, "paypal")}
-                    className="py-2.5 rounded-lg bg-electric text-white text-xs font-semibold hover:bg-electric/80 transition disabled:opacity-50"
+                    className="py-2.5 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white text-xs font-semibold hover:opacity-90 transition disabled:opacity-50"
                   >
                     PayPal (USD)
                   </button>
@@ -157,7 +157,7 @@ export default function BillingPage() {
                     type="button"
                     disabled={busyPlan !== null}
                     onClick={() => handleCheckout(plan.id, "razorpay")}
-                    className="py-2.5 rounded-lg bg-cyan/20 border border-cyan/40 text-cyan text-xs font-semibold hover:bg-cyan/30 transition disabled:opacity-50"
+                    className="py-2.5 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-100 text-xs font-semibold hover:bg-purple-500/30 transition disabled:opacity-50"
                   >
                     Razorpay (USD)
                   </button>

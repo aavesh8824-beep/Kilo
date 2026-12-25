@@ -48,12 +48,12 @@ export default function AnalyzePage() {
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder="https://example.com"
-            className="flex-1 rounded-lg bg-white/5 border border-white/10 px-4 py-3 text-white focus:outline-none focus:border-electric"
+            className="flex-1 rounded-lg bg-white/5 border border-white/10 px-4 py-3 text-white focus:outline-none focus:border-purple-400"
           />
           <button
             type="submit"
             disabled={loading}
-            className="px-6 py-3 rounded-lg bg-electric text-white font-semibold hover:bg-electric/80 transition disabled:opacity-50"
+            className="px-6 py-3 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white font-semibold hover:opacity-90 transition disabled:opacity-50"
           >
             {loading ? "Analyzing..." : "Analyze Website"}
           </button>
@@ -62,7 +62,7 @@ export default function AnalyzePage() {
         {error && (
           <div className="glass rounded-xl border border-red-500/40 bg-red-500/10 p-5 text-sm text-red-200 mb-6 flex flex-col gap-3">
             <span>{error}</span>
-            <Link href="/login" className="text-cyan hover:underline w-fit">
+            <Link href="/login" className="text-purple-200 hover:underline w-fit">
               Go to Sign In →
             </Link>
           </div>
@@ -71,7 +71,7 @@ export default function AnalyzePage() {
         {result && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="glass rounded-2xl p-6">
-              <h2 className="text-lg font-semibold mb-3 text-cyan">Overview</h2>
+              <h2 className="text-lg font-semibold mb-3 text-purple-200">Overview</h2>
               <p className="text-sm text-gray-300">
                 <span className="text-gray-500">Business:</span>{" "}
                 {result.business_name || "Unknown"}
@@ -87,7 +87,7 @@ export default function AnalyzePage() {
             </div>
 
             <div className="glass rounded-2xl p-6">
-              <h2 className="text-lg font-semibold mb-3 text-cyan">Contact Methods</h2>
+              <h2 className="text-lg font-semibold mb-3 text-purple-200">Contact Methods</h2>
               {result.contact_methods.length === 0 ? (
                 <p className="text-sm text-gray-400">No direct email/phone links detected.</p>
               ) : (
