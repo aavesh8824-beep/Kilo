@@ -355,7 +355,8 @@ export default function SettingsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
             {["paypal", "razorpay", "whatsapp", "email", "google_oauth", "voice"].map((provider) => {
               const statusInfo = health?.integrations?.[provider]
-              const configured = Boolean(statusInfo?.configured)
+              const isGmailActive = provider === "email" && gmailConnected
+              const configured = Boolean(statusInfo?.configured) || isGmailActive
               return (
                 <div
                   key={provider}
@@ -371,7 +372,7 @@ export default function SettingsPage() {
                         : "bg-yellow-500/20 text-yellow-200"
                     }`}
                   >
-                    {configured ? "Ready" : "Pending Key"}
+                    {isGmailActive ? "Ready (Gmail)" : configured ? "Ready" : "Optional"}
                   </span>
                 </div>
               )

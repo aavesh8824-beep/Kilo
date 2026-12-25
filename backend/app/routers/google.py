@@ -2,6 +2,7 @@ from datetime import datetime, timezone
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -198,11 +199,12 @@ async def google_callback(
     )
     await db.commit()
 
-    return {
-        "success": True,
-        "connected": True,
-        "email": user_email,
-    }
+    from app.config import settings
+
+    frontend_origin = settings.cors_origins_list[0] if settings.cors_origins_list else "http://127.0.0.1:3000"
+    if "127.0.0.1" in settings.GOOGLE_REDIRECT_URI:
+        frontend_origin = "http://127.0.0.1:3000"
+    return RedirectResponse(url=f"{frontend_origin.rstrip('/')}/settings?gmail=connected", status_code=302)
 
 
 @router.post("/send-email")
