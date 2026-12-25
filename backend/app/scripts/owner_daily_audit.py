@@ -124,7 +124,9 @@ async def run_daily_owner_audit() -> dict:
             subject=f"GrowthAI Daily AI Ops Report — {ts[:10]}",
             body=report,
         )
-        wa_link = f"https://wa.me/{wa_digits}?text={quote(report, safe='')}" if wa_digits else ""
+        encoded = quote(report, safe="")
+        wa_link = f"https://web.whatsapp.com/send?phone={wa_digits}&text={encoded}" if wa_digits else ""
+        wa_desktop_link = f"whatsapp://send?phone={wa_digits}&text={encoded}" if wa_digits else ""
         return {
             "ok": True,
             "owner_email": owner.email,
@@ -132,6 +134,7 @@ async def run_daily_owner_audit() -> dict:
             "whatsapp_cloud_sent": wa_sent,
             "gmail_sent": gmail_ok,
             "whatsapp_link": wa_link,
+            "whatsapp_desktop_link": wa_desktop_link,
             "report": report,
         }
 

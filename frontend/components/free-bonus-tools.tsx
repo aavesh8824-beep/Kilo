@@ -22,6 +22,7 @@ export function FreeBonusTools() {
   const [waPhone, setWaPhone] = useState("")
   const [waClient, setWaClient] = useState("")
   const [waUrl, setWaUrl] = useState<string | null>(null)
+  const [waDesktopUrl, setWaDesktopUrl] = useState<string | null>(null)
   const [waMsg, setWaMsg] = useState<string | null>(null)
   const [waBusy, setWaBusy] = useState(false)
 
@@ -106,6 +107,7 @@ export function FreeBonusTools() {
         billing_cycle: cycle,
       })
       setWaUrl(res.wa_url)
+      setWaDesktopUrl(res.wa_desktop_url || null)
       setWaMsg(res.message)
       setBonusMsg("WhatsApp + USD Payment Link ready! (No WhatsApp API needed)")
     } catch (err) {
@@ -265,23 +267,19 @@ export function FreeBonusTools() {
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <a
+                  href={waDesktopUrl || waUrl}
+                  className="py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold text-center hover:bg-emerald-500"
+                >
+                  Open App →
+                </a>
+                <a
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold text-center hover:bg-emerald-500"
+                  className="py-2 rounded-lg bg-white/10 border border-white/15 text-white text-xs font-semibold text-center hover:bg-white/20"
                 >
-                  Open WhatsApp →
+                  WhatsApp Web
                 </a>
-                <button
-                  type="button"
-                  onClick={() => {
-                    navigator.clipboard?.writeText(waUrl).catch(() => undefined)
-                    setBonusMsg("WhatsApp payment link copied!")
-                  }}
-                  className="py-2 rounded-lg bg-white/10 border border-white/15 text-white text-xs font-semibold hover:bg-white/20"
-                >
-                  Copy Link
-                </button>
               </div>
             </div>
           )}

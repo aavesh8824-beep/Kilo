@@ -238,10 +238,16 @@ async def run_owner_self_audit(
         if wa_row and isinstance(wa_row.config, dict)
         else ""
     )
+    encoded_msg = quote(report_text, safe="")
     whatsapp_url = (
-        f"https://wa.me/{wa_digits}?text={quote(report_text, safe='')}"
+        f"https://web.whatsapp.com/send?phone={wa_digits}&text={encoded_msg}"
         if wa_digits
-        else f"https://wa.me/?text={quote(report_text, safe='')}"
+        else f"https://web.whatsapp.com/send?text={encoded_msg}"
+    )
+    whatsapp_desktop_url = (
+        f"whatsapp://send?phone={wa_digits}&text={encoded_msg}"
+        if wa_digits
+        else f"whatsapp://send?text={encoded_msg}"
     )
 
     gmail_sent = False
@@ -271,6 +277,7 @@ async def run_owner_self_audit(
         "report_text": report_text,
         "whatsapp_number": wa_digits,
         "whatsapp_url": whatsapp_url,
+        "whatsapp_desktop_url": whatsapp_desktop_url,
         "gmail_sent": gmail_sent,
     }
 

@@ -316,7 +316,7 @@ export const dashboardApi = {
     billing_cycle: "monthly" | "annual"
     custom_note?: string
   }) {
-    return apiFetch<{ wa_url: string; checkout_url: string; message: string; mode: string }>(
+    return apiFetch<{ wa_url: string; wa_desktop_url?: string; checkout_url: string; message: string; mode: string }>(
       "/bonuses/whatsapp-link",
       {
         method: "POST",
@@ -408,6 +408,7 @@ export const dashboardApi = {
       report_text: string
       whatsapp_number: string
       whatsapp_url: string
+      whatsapp_desktop_url?: string
       gmail_sent: boolean
     }>("/owner/self-audit", {
       method: "POST",

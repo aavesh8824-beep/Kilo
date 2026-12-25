@@ -325,12 +325,15 @@ async def generate_whatsapp_followup_link(
         + (f"{payload.custom_note.strip()}\n" if payload.custom_note else "")
         + f"Direct USD Checkout: {checkout_url}"
     )
-    wa_url = f"https://wa.me/{digits}?text={quote(message, safe='')}"
+    encoded_msg = quote(message, safe="")
+    wa_url = f"https://web.whatsapp.com/send?phone={digits}&text={encoded_msg}"
+    wa_desktop_url = f"whatsapp://send?phone={digits}&text={encoded_msg}"
     return {
         "wa_url": wa_url,
+        "wa_desktop_url": wa_desktop_url,
         "checkout_url": checkout_url,
         "message": message,
-        "mode": "wa_me_zero_api",
+        "mode": "whatsapp_direct_zero_api",
     }
 
 

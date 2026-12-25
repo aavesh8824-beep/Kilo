@@ -9,6 +9,7 @@ export function OwnerCommandCenter() {
   const [savedWa, setSavedWa] = useState("")
   const [report, setReport] = useState<string>("")
   const [waUrl, setWaUrl] = useState<string>("")
+  const [waDesktopUrl, setWaDesktopUrl] = useState<string>("")
   const [weakSpots, setWeakSpots] = useState<string[]>([])
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<string | null>(null)
@@ -57,6 +58,7 @@ export function OwnerCommandCenter() {
       const res = await dashboardApi.runOwnerSelfAudit(sendGmail)
       setReport(res.report_text)
       setWaUrl(res.whatsapp_url)
+      setWaDesktopUrl(res.whatsapp_desktop_url || "")
       setWeakSpots(res.weak_spots || [])
       setMsg(
         sendGmail && res.gmail_sent
@@ -158,14 +160,22 @@ export function OwnerCommandCenter() {
                 {report}
               </pre>
               <div className="flex flex-wrap gap-2">
+                {waDesktopUrl && (
+                  <a
+                    href={waDesktopUrl}
+                    className="px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-500"
+                  >
+                    Open WhatsApp App →
+                  </a>
+                )}
                 {waUrl && (
                   <a
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-500"
+                    className="px-4 py-2 rounded-lg bg-white/10 border border-white/15 text-white text-xs font-semibold hover:bg-white/20"
                   >
-                    Open Report in WhatsApp →
+                    Open WhatsApp Web
                   </a>
                 )}
                 {weakSpots.length > 0 && (
