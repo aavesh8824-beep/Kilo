@@ -1,12 +1,87 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+import json
+import time
+from collections import defaultdict, deque
+
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi.responses import StreamingResponse
+from pydantic import BaseModel, Field
 
 from app.agents.registry import registry
+from app.ai.gateway import ai_gateway
+from app.ai.router import ModelRouter
 from app.auth.dependencies import get_current_active_user
+from app.config import settings
 from app.models.user import User
 from app.schemas.ai import AICompletionRequest, AICompletionResponse
 from app.schemas.agent import AgentTask
 
 router = APIRouter()
+
+_PUBLIC_CMD_BUCKETS: dict[str, deque[float]] = defaultdict(deque)
+_PUBLIC_CMD_LIMIT = 15
+_PUBLIC_CMD_WINDOW_SEC = 60.0
+
+
+class PublicCommandRequest(BaseModel):
+    message: str = Field(..., min_length=1, max_length=500)
+
+
+def _check_public_rate_limit(client_key: str) -> None:
+    now = time.monotonic()
+    bucket = _PUBLIC_CMD_BUCKETS[client_key]
+    while bucket and now - bucket[0] > _PUBLIC_CMD_WINDOW_SEC:
+        bucket.popleft()
+    if len(bucket) >= _PUBLIC_CMD_LIMIT:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many requests. Please wait a minute and try again.",
+        )
+    bucket.append(now)
+
+
+def _pick_recommendation(message: str) -> dict:
+    low = message.lower()
+    if any(k in low for k in ("price", "plan", "cost", "buy", "hire", "कीमत", "प्लान", "खरीद")):
+        return {
+            "suggested_plan": "standard",
+            "action_label": "View USD Plans (20% Off 2 Mo)",
+            "action_url": "/billing",
+        }
+    if any(k in low for k in ("website", "audit", "analyze", "seo", "वेबसाइट", "स्कैन")):
+        return {
+            "suggested_plan": "standard",
+            "action_label": "Analyze My Website",
+            "action_url": "/analyze",
+        }
+    if any(k in low for k in ("gmail", "email", "whatsapp", "setting", "login", "connect", "सेटिंग")):
+        return {
+            "suggested_plan": "premium",
+            "action_label": "Open Settings & Connect Gmail",
+            "action_url": "/settings",
+        }
+    if any(k in low for k in ("all", "20", "autonomous", "enterprise", "पूरी टीम", "बड़ा")):
+        return {
+            "suggested_plan": "autonomous",
+            "action_label": "Hire All 20 Agents",
+            "action_url": "/billing?plan=autonomous",
+        }
+    return {
+        "suggested_plan": "standard",
+        "action_label": "Get Started (4 AI Agents)",
+        "action_url": "/signup?plan=standard",
+    }
+
+_BLOCKED_CONTEXT_KEYS = {
+    "org_id",
+    "user_id",
+    "permissions",
+    "authorization",
+    "authorization_token",
+    "access_token",
+    "refresh_token",
+    "token",
+    "api_key",
+}
 
 
 @router.get("/agents", response_model=list[dict])
@@ -95,10 +170,165 @@ async def ai_completion(
     request: AICompletionRequest,
     current_user: User = Depends(get_current_active_user),
 ):
+    raw_context = request.context if isinstance(request.context, dict) else {}
+    safe_context = {
+        key: value
+        for key, value in raw_context.items()
+        if key not in _BLOCKED_CONTEXT_KEYS
+    }
+    safe_context["org_id"] = current_user.org_id
+    safe_context["user_id"] = current_user.id
+
+    if request.stream:
+        prompt = request.prompt
+        if request.agent_id:
+            from app.ai.prompts import get_prompt
+
+            prompt = get_prompt(request.agent_id, {**safe_context, "prompt": request.prompt})
+
+        async def event_stream():
+            try:
+                async for chunk in ai_gateway.stream(
+                    prompt=prompt,
+                    model=request.model,
+                    max_tokens=request.max_tokens,
+                    temperature=request.temperature,
+                    context=safe_context,
+                ):
+                    if isinstance(chunk, str) and chunk.startswith("[ERROR]"):
+                        payload = json.dumps({"chunk": "", "error": chunk, "done": True})
+                        yield f"data: {payload}\n\n"
+                        return
+                    payload = json.dumps({"chunk": chunk, "done": False})
+                    yield f"data: {payload}\n\n"
+                yield f"data: {json.dumps({'chunk': '', 'done': True})}\n\n"
+            except Exception as exc:
+                payload = json.dumps({"chunk": "", "error": str(exc), "done": True})
+                yield f"data: {payload}\n\n"
+
+        return StreamingResponse(
+            event_stream(),
+            media_type="text/event-stream",
+            headers={
+                "Cache-Control": "no-cache",
+                "X-Accel-Buffering": "no",
+            },
+        )
+
+    try:
+        result = await ModelRouter.complete(
+            prompt=request.prompt,
+            agent_id=request.agent_id,
+            model=request.model,
+            max_tokens=request.max_tokens,
+            temperature=request.temperature,
+            context=safe_context,
+        )
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail=str(exc),
+        ) from exc
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="AI provider request failed",
+        ) from exc
+
+    if not isinstance(result, dict):
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Invalid AI provider response",
+        )
+
+    if result.get("error"):
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail={
+                "message": "AI provider returned an error",
+                "error": result.get("error"),
+                "provider": result.get("provider"),
+                "status_code": result.get("status_code"),
+            },
+        )
+
     return AICompletionResponse(
-        text="Mock response",
-        model="mock",
-        tokens_used=10,
-        finish_reason="stop",
+        text=str(result.get("text") or ""),
+        model=str(result.get("model") or request.model or "unknown"),
+        tokens_used=int(result.get("tokens_used") or 0),
+        finish_reason=str(result.get("finish_reason") or "stop"),
         agent_id=request.agent_id,
+        metadata={
+            "provider": result.get("provider"),
+        },
     )
+
+
+@router.post("/public-command")
+async def public_command_agent(
+    payload: PublicCommandRequest,
+    request: Request,
+):
+    client_ip = request.client.host if request.client else "unknown"
+    _check_public_rate_limit(client_ip)
+
+    rec = _pick_recommendation(payload.message)
+    system_prompt = (
+        "You are GrowthAI's fast, helpful Voice & Chat Command Concierge. "
+        "Reply in the same language the user writes (Hindi, Hinglish, or English). "
+        "Keep answers concise (max 3 short sentences). "
+        "Plans in USD: Standard $1,599/mo (first 2 mo 20% off, then $1,999/mo, 4 agents), "
+        "Premium $2,399/mo (then $2,999/mo, 7 agents), "
+        "Enterprise $3,199/mo (then $3,999/mo, 13 agents), "
+        "Autonomous $4,799/mo (then $5,999/mo, all 20 agents). "
+        "Annual: $25k / $35k / $45k / $59,999. "
+        "Users connect their own Gmail (500-2,000/day free) in Settings.\n"
+        f"User asks: {payload.message.strip()}"
+    )
+
+    reply_text = ""
+    engine = "fallback"
+
+    # Prefer Groq (ultra-fast <1s) first for interactive voice/chat speed!
+    if settings.AI_FALLBACK_BASE_URL.strip() and settings.AI_FALLBACK_API_KEY.strip() and settings.AI_FALLBACK_MODEL.strip():
+        from app.ai.providers.base import VLLMProvider
+
+        fast_provider = VLLMProvider(
+            base_url=settings.AI_FALLBACK_BASE_URL.strip(),
+            api_key=settings.AI_FALLBACK_API_KEY.strip(),
+        )
+        fast_res = await fast_provider.generate(
+            prompt=system_prompt,
+            model=settings.AI_FALLBACK_MODEL.strip(),
+            max_tokens=180,
+            temperature=0.4,
+        )
+        if isinstance(fast_res, dict) and fast_res.get("text"):
+            reply_text = str(fast_res["text"]).strip()
+            engine = "groq-fast"
+
+    if not reply_text:
+        try:
+            res = await ai_gateway.generate(
+                prompt=system_prompt,
+                max_tokens=220,
+                temperature=0.4,
+            )
+            if isinstance(res, dict) and res.get("text"):
+                reply_text = str(res["text"]).strip()
+                engine = str(res.get("provider") or "primary")
+        except Exception:
+            pass
+
+    if not reply_text:
+        reply_text = (
+            "I can help you hire the right AI team in 1 step! "
+            "Start with Standard ($1,599/mo for first 2 months, 4 AI agents) "
+            "or analyze your website for free first."
+        )
+
+    return {
+        "reply": reply_text,
+        "engine": engine,
+        **rec,
+    }

@@ -107,7 +107,7 @@ class VLLMProvider(BaseProvider):
         }
 
         try:
-            async with httpx.AsyncClient(timeout=60.0) as client:
+            async with httpx.AsyncClient(timeout=25.0) as client:
                 response = await client.post(
                     f"{self.base_url}/chat/completions",
                     headers=self._headers(),
@@ -145,7 +145,7 @@ class VLLMProvider(BaseProvider):
         usage = data.get("usage") or {}
 
         return {
-            "text": message.get("content", ""),
+            "text": message.get("content") or "",
             "model": data.get("model", model),
             "tokens_used": usage.get("total_tokens"),
             "finish_reason": choices[0].get("finish_reason"),

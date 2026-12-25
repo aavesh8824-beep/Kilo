@@ -58,6 +58,17 @@ PRICING: Final[dict[str, dict]] = {
 }
 
 
+PROMO_DISCOUNT_RATE: Final[float] = 0.20
+PROMO_MONTHS: Final[int] = 2
+
+
+def get_promo_monthly_price(plan_id: str) -> float | None:
+    price = get_price(plan_id, "monthly")
+    if price is None:
+        return None
+    return round(price * (1.0 - PROMO_DISCOUNT_RATE), 2)
+
+
 def get_plan(plan_id: str) -> dict | None:
     return PRICING.get(plan_id)
 

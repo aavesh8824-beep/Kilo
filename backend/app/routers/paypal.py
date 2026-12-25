@@ -1,5 +1,5 @@
 from calendar import monthrange
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from typing import Any
 
@@ -72,7 +72,7 @@ async def _activate_subscription(
     payment: Payment,
     activated_at: datetime | None = None,
 ) -> Subscription:
-    now = activated_at or datetime.utcnow()
+    now = activated_at or datetime.now(timezone.utc).replace(tzinfo=None)
 
     result = await db.execute(
         select(Subscription)
@@ -362,7 +362,7 @@ async def paypal_webhook(
             )
 
         webhook_event.status = "processed"
-        webhook_event.processed_at = datetime.utcnow()
+        webhook_event.processed_at = datetime.now(timezone.utc).replace(tzinfo=None)
 
         await db.commit()
 

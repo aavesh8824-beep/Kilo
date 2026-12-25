@@ -1,0 +1,772 @@
+"use client"
+
+import { useCallback, useEffect, useRef, useState } from "react"
+import Link from "next/link"
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion"
+import {
+  ArrowRight,
+  BarChart3,
+  CheckCircle2,
+  Mail,
+  Mic,
+  ShieldCheck,
+  Sparkles,
+  TrendingUp,
+  Volume2,
+  VolumeX,
+  Zap,
+} from "lucide-react"
+import { GrowthLogo } from "@/components/growth-logo"
+import { VoiceCommandAgent } from "@/components/voice-command-agent"
+
+type TabId = "intro" | "problem" | "use-case" | "cta"
+type VoiceLang = "en" | "hi"
+
+const TABS: Array<{ id: TabId; label: string }> = [
+  { id: "intro", label: "Intro" },
+  { id: "problem", label: "Problem" },
+  { id: "use-case", label: "Use Case" },
+  { id: "cta", label: "Call to Action" },
+]
+
+const VOICE_SCRIPT: Record<VoiceLang, Record<TabId, string>> = {
+  en: {
+    intro:
+      "Welcome to GrowthAI. Twenty autonomous AI agents talk by voice, send emails from your Gmail, score leads, and book meetings around the clock.",
+    problem:
+      "Agencies charge fifteen hundred dollars for a single bot. GrowthAI gives you up to twenty real agents in one clean workspace with zero missed leads.",
+    "use-case":
+      "One prompt launches your entire sales team. Scan any website, trigger Gmail outreach, follow up on WhatsApp, and track live deals automatically.",
+    cta:
+      "Claim twenty percent off your first two months in U S dollars, sign in with Google in one click, and install GrowthAI on mobile or desktop.",
+  },
+  hi: {
+    intro:
+      "GrowthAI में आपका स्वागत है। बीस AI एजेंट्स वॉइस से बात करते हैं, आपके Gmail से ईमेल भेजते हैं और 24/7 मीटिंग बुक करते हैं।",
+    problem:
+      "एजेंसियां एक बॉट के पंद्रह सौ डॉलर लेती हैं। GrowthAI एक ही सिस्टम में बीस असली एजेंट्स देता है।",
+    "use-case":
+      "एक प्रॉम्प्ट से पूरी सेल्स टीम चालू हो जाती है — वेबसाइट स्कैन, Gmail आउटरीच और लाइव डैशबोर्ड।",
+    cta:
+      "पहले दो महीने पर बीस प्रतिशत की छूट पाएं और Google से 1-क्लिक में शुरू करें।",
+  },
+}
+
+const TICKS = Array.from({ length: 36 })
+
+const STAR_NODES = [
+  { left: "6%", top: "14%", delay: "0s", size: 3.5 },
+  { left: "16%", top: "38%", delay: "0.7s", size: 4.5 },
+  { left: "26%", top: "10%", delay: "1.3s", size: 3 },
+  { left: "73%", top: "11%", delay: "0.4s", size: 4 },
+  { left: "86%", top: "27%", delay: "1.1s", size: 4.5 },
+  { left: "93%", top: "48%", delay: "1.9s", size: 3.5 },
+  { left: "10%", top: "68%", delay: "1.5s", size: 3.5 },
+  { left: "83%", top: "74%", delay: "0.3s", size: 3 },
+]
+
+function pickBestVoice(lang: VoiceLang): SpeechSynthesisVoice | null {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return null
+  const voices = window.speechSynthesis.getVoices()
+  if (!voices.length) return null
+  if (lang === "hi") {
+    return (
+      voices.find((v) => v.lang.toLowerCase().startsWith("hi")) ||
+      voices.find((v) => v.name.toLowerCase().includes("hindi")) ||
+      null
+    )
+  }
+  return (
+    voices.find((v) => v.lang.toLowerCase() === "en-us" && /natural|google|samantha|aria|zira/i.test(v.name)) ||
+    voices.find((v) => v.lang.toLowerCase().startsWith("en-us")) ||
+    voices.find((v) => v.lang.toLowerCase().startsWith("en")) ||
+    null
+  )
+}
+
+function OrbitingPhones() {
+  const phones = [
+    {
+      cls: "phone-orbit-1 hidden lg:flex left-5 top-8",
+      title: "AI Voice",
+      metric: "24/7 Calls",
+      sub: "Live reply active",
+      icon: Mic,
+      accent: "from-[#6D28D9] to-[#9333EA]",
+    },
+    {
+      cls: "phone-orbit-2 hidden lg:flex right-5 top-10",
+      title: "AI Email",
+      metric: "500–2k/day",
+      sub: "Gmail OAuth ready",
+      icon: Mail,
+      accent: "from-[#7C3AED] to-[#A855F7]",
+    },
+    {
+      cls: "phone-orbit-3 hidden lg:flex left-7 bottom-16",
+      title: "AI Sales",
+      metric: "+3.8× Deals",
+      sub: "Lead score 94%",
+      icon: TrendingUp,
+      accent: "from-[#9333EA] to-[#C026D3]",
+    },
+    {
+      cls: "phone-orbit-4 hidden lg:flex right-7 bottom-16",
+      title: "Analytics",
+      metric: "$48.2k USD",
+      sub: "Pipeline velocity",
+      icon: BarChart3,
+      accent: "from-[#4C1D95] to-[#7C3AED]",
+    },
+  ]
+
+  return (
+    <>
+      <div className="orbit-ring hidden lg:block w-[460px] h-[460px]" aria-hidden="true" />
+      <div
+        className="orbit-ring hidden lg:block w-[660px] h-[660px]"
+        style={{ animationDirection: "reverse", animationDuration: "22s" }}
+        aria-hidden="true"
+      />
+
+      {phones.map((p) => {
+        const Icon = p.icon
+        return (
+          <div
+            key={p.title}
+            className={`${p.cls} pointer-events-none absolute z-0 w-[138px] flex-col rounded-[22px] bg-[#0B0617] p-2 text-left text-white shadow-[0_24px_56px_rgba(30,10,94,0.48)] border border-purple-300/35`}
+            aria-hidden="true"
+          >
+            <div className="mx-auto mb-1.5 h-1 w-8 rounded-full bg-white/25" />
+            <div className="rounded-[15px] bg-gradient-to-br from-white/15 to-white/5 p-2.5 space-y-2 border border-white/10">
+              <div className="flex items-center justify-between">
+                <span className={`inline-flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br ${p.accent}`}>
+                  <Icon className="w-3.5 h-3.5 text-white" />
+                </span>
+                <span className="inline-flex h-1.5 w-6 rounded-full bg-purple-300/60" />
+              </div>
+              <div>
+                <div className="text-[10px] font-semibold text-purple-200">{p.title}</div>
+                <div className="text-xs font-bold text-white leading-tight mt-0.5">{p.metric}</div>
+                <div className="text-[9px] text-purple-200/75 mt-0.5">{p.sub}</div>
+              </div>
+              <div className="space-y-1 pt-1">
+                <div className="h-1 w-full rounded-full bg-white/15 overflow-hidden">
+                  <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-purple-400 to-white" />
+                </div>
+                <div className="h-1 w-2/3 rounded-full bg-white/15" />
+              </div>
+            </div>
+          </div>
+        )
+      })}
+    </>
+  )
+}
+
+export function SleekoStage() {
+  const [activeTab, setActiveTab] = useState<TabId>("intro")
+  const [autoPlay, setAutoPlay] = useState(true)
+  const [voiceLang, setVoiceLang] = useState<VoiceLang>("en")
+  const [muted, setMuted] = useState(false)
+  const [narrating, setNarrating] = useState(false)
+  const [wordIndex, setWordIndex] = useState(0)
+
+  const narratingRef = useRef(false)
+  const mutedRef = useRef(false)
+  const startedOnceRef = useRef(false)
+  const captionTimerRef = useRef<number | null>(null)
+  const sectionRef = useRef<HTMLElement | null>(null)
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  })
+  const stageScale = useTransform(scrollYProgress, [0, 0.55, 1], [1, 0.985, 0.96])
+  const stageY = useTransform(scrollYProgress, [0, 1], [0, -18])
+  const auraParallaxY = useTransform(scrollYProgress, [0, 1], [0, 90])
+
+  const captionText = VOICE_SCRIPT[voiceLang][activeTab]
+  const captionWords = captionText.split(" ")
+
+  const stopCaptionTimer = useCallback(() => {
+    if (captionTimerRef.current !== null) {
+      window.clearInterval(captionTimerRef.current)
+      captionTimerRef.current = null
+    }
+  }, [])
+
+  const startCaptionCycle = useCallback(
+    (tabId: TabId, lang: VoiceLang) => {
+      stopCaptionTimer()
+      setWordIndex(0)
+      const total = VOICE_SCRIPT[lang][tabId].split(" ").length
+      captionTimerRef.current = window.setInterval(() => {
+        setWordIndex((prev) => (prev + 1 < total ? prev + 1 : prev))
+      }, 270)
+    },
+    [stopCaptionTimer]
+  )
+
+  const stopNarration = useCallback(() => {
+    narratingRef.current = false
+    setNarrating(false)
+    stopCaptionTimer()
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel()
+    }
+  }, [stopCaptionTimer])
+
+  const speakChapter = useCallback(
+    (tabId: TabId, lang: VoiceLang) => {
+      if (mutedRef.current || typeof window === "undefined" || !("speechSynthesis" in window)) {
+        startCaptionCycle(tabId, lang)
+        return
+      }
+      try {
+        window.speechSynthesis.cancel()
+        setActiveTab(tabId)
+        startCaptionCycle(tabId, lang)
+        const utter = new SpeechSynthesisUtterance(VOICE_SCRIPT[lang][tabId])
+        const best = pickBestVoice(lang)
+        if (best) utter.voice = best
+        utter.lang = lang === "hi" ? "hi-IN" : "en-US"
+        utter.rate = 1.04
+        utter.pitch = 1.02
+
+        utter.onstart = () => {
+          narratingRef.current = true
+          setNarrating(true)
+        }
+        utter.onend = () => {
+          if (!narratingRef.current || mutedRef.current) return
+          const idx = TABS.findIndex((t) => t.id === tabId)
+          if (idx < TABS.length - 1) {
+            speakChapter(TABS[idx + 1].id, lang)
+          } else {
+            narratingRef.current = false
+            setNarrating(false)
+          }
+        }
+        utter.onerror = () => {
+          narratingRef.current = false
+          setNarrating(false)
+        }
+        window.speechSynthesis.speak(utter)
+      } catch {
+        // Browsers may block until first gesture
+      }
+    },
+    [startCaptionCycle]
+  )
+
+  // Always animate beautiful live captions on mount & try auto-voice immediately
+  // (plus silent 1-time listener on first tap/scroll/key for strict Chrome autoplay policy)
+  useEffect(() => {
+    startCaptionCycle("intro", voiceLang)
+    const tryAutoSpeak = () => {
+      if (startedOnceRef.current || mutedRef.current) return
+      startedOnceRef.current = true
+      narratingRef.current = true
+      setNarrating(true)
+      speakChapter("intro", voiceLang)
+    }
+
+    const immediate = window.setTimeout(() => {
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        try {
+          const testUtter = new SpeechSynthesisUtterance(VOICE_SCRIPT[voiceLang].intro)
+          const best = pickBestVoice(voiceLang)
+          if (best) testUtter.voice = best
+          testUtter.lang = voiceLang === "hi" ? "hi-IN" : "en-US"
+          testUtter.rate = 1.04
+          testUtter.onstart = () => {
+            startedOnceRef.current = true
+            narratingRef.current = true
+            setNarrating(true)
+          }
+          testUtter.onend = () => {
+            if (!narratingRef.current || mutedRef.current) return
+            speakChapter("problem", voiceLang)
+          }
+          window.speechSynthesis.speak(testUtter)
+        } catch {
+          // wait for first user gesture
+        }
+      }
+    }, 350)
+
+    const onFirstGesture = () => {
+      tryAutoSpeak()
+      window.removeEventListener("pointerdown", onFirstGesture)
+      window.removeEventListener("keydown", onFirstGesture)
+      window.removeEventListener("touchstart", onFirstGesture)
+    }
+    window.addEventListener("pointerdown", onFirstGesture, { passive: true })
+    window.addEventListener("keydown", onFirstGesture, { passive: true })
+    window.addEventListener("touchstart", onFirstGesture, { passive: true })
+
+    return () => {
+      window.clearTimeout(immediate)
+      window.removeEventListener("pointerdown", onFirstGesture)
+      window.removeEventListener("keydown", onFirstGesture)
+      window.removeEventListener("touchstart", onFirstGesture)
+      stopNarration()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  function toggleMute() {
+    const next = !muted
+    setMuted(next)
+    mutedRef.current = next
+    if (next) {
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel()
+      }
+      setNarrating(false)
+      narratingRef.current = false
+    } else {
+      narratingRef.current = true
+      setNarrating(true)
+      speakChapter(activeTab, voiceLang)
+    }
+  }
+
+  function changeVoiceLang(next: VoiceLang) {
+    setVoiceLang(next)
+    startCaptionCycle(activeTab, next)
+    if (!mutedRef.current) {
+      narratingRef.current = true
+      speakChapter(activeTab, next)
+    }
+  }
+
+  // Smooth chapter cycle when user hasn't locked a tab
+  useEffect(() => {
+    if (!autoPlay || narrating) return
+    const timer = window.setInterval(() => {
+      setActiveTab((prev) => {
+        const idx = TABS.findIndex((t) => t.id === prev)
+        const nextId = TABS[(idx + 1) % TABS.length].id
+        startCaptionCycle(nextId, voiceLang)
+        return nextId
+      })
+    }, 6400)
+    return () => window.clearInterval(timer)
+  }, [autoPlay, narrating, startCaptionCycle, voiceLang])
+
+  useEffect(() => {
+    return scrollYProgress.on("change", (latest) => {
+      if (narratingRef.current) return
+      if (latest > 0.14 && latest < 0.36) {
+        setAutoPlay(false)
+        setActiveTab("problem")
+      } else if (latest >= 0.36 && latest < 0.58) {
+        setAutoPlay(false)
+        setActiveTab("use-case")
+      } else if (latest >= 0.58 && latest < 0.85) {
+        setAutoPlay(false)
+        setActiveTab("cta")
+      }
+    })
+  }, [scrollYProgress])
+
+  function selectTab(id: TabId) {
+    setAutoPlay(false)
+    setActiveTab(id)
+    startCaptionCycle(id, voiceLang)
+    if (!mutedRef.current) {
+      startedOnceRef.current = true
+      narratingRef.current = true
+      speakChapter(id, voiceLang)
+    }
+  }
+
+  const activeIndex = TABS.findIndex((t) => t.id === activeTab)
+
+  return (
+    <section
+      ref={sectionRef}
+      className="relative px-4 sm:px-6 pt-3 pb-16 lg:min-h-[138vh]"
+    >
+      {/* Lively Cinematic Background FX Layer */}
+      <motion.div
+        style={{ y: auraParallaxY }}
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+      >
+        <div className="aurora-orb-a absolute -top-24 -left-24 h-[480px] w-[480px] rounded-full bg-[#7C3AED]/55 blur-[100px]" />
+        <div className="aurora-orb-b absolute top-[14%] -right-28 h-[520px] w-[520px] rounded-full bg-[#C084FC]/48 blur-[110px]" />
+        <div className="aurora-orb-a absolute bottom-[6%] left-[20%] h-[360px] w-[580px] rounded-full bg-[#E879F9]/26 blur-[120px]" />
+
+        <div className="cinematic-ray absolute top-8 left-0 h-[180%] w-44 bg-gradient-to-r from-transparent via-[#E9D5FF]/45 to-transparent blur-2xl" />
+        <div className="cinematic-ray-delay absolute -top-10 left-[32%] h-[180%] w-36 bg-gradient-to-r from-transparent via-[#A855F7]/38 to-transparent blur-2xl" />
+
+        <div className="cinematic-grid-floor absolute inset-x-0 top-10 h-[660px]" />
+
+        {STAR_NODES.map((node, idx) => (
+          <span
+            key={idx}
+            className="star-node absolute rounded-full bg-[#F5F3FF] shadow-[0_0_14px_rgba(233,213,255,0.95)]"
+            style={{
+              left: node.left,
+              top: node.top,
+              width: node.size,
+              height: node.size,
+              animationDelay: node.delay,
+            }}
+          />
+        ))}
+      </motion.div>
+
+      <div className="lg:sticky lg:top-6 relative z-10 max-w-5xl mx-auto">
+        {/* Top brand pill + sleek discreet Mute/Lang control (NO bulky Play button!) */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3.5 px-1">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#F3E8FF] shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+            <GrowthLogo size={18} showText={false} />
+            <span>GrowthAI Interactive Showcase</span>
+          </span>
+
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md p-1 shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+            <button
+              type="button"
+              onClick={toggleMute}
+              aria-label={muted ? "Unmute auto narration" : "Mute auto narration"}
+              title={muted ? "Unmute" : "Mute"}
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-white hover:bg-white/25 transition"
+            >
+              {muted ? (
+                <VolumeX className="w-3.5 h-3.5" />
+              ) : (
+                <>
+                  <Volume2 className="w-3.5 h-3.5" />
+                  <span className="inline-flex items-end gap-[2px] h-3" aria-hidden="true">
+                    {[0, 0.14, 0.28].map((delay, i) => (
+                      <span
+                        key={i}
+                        className="eq-bar bg-purple-200"
+                        style={{ animationDelay: `${delay}s`, height: "10px" }}
+                      />
+                    ))}
+                  </span>
+                </>
+              )}
+            </button>
+            <div className="inline-flex rounded-full bg-black/30 p-0.5 text-[10px] font-bold">
+              <button
+                type="button"
+                onClick={() => changeVoiceLang("en")}
+                className={`px-2 py-1 rounded-full transition ${
+                  voiceLang === "en" ? "bg-white text-[#1E0A5E]" : "text-purple-100 hover:text-white"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => changeVoiceLang("hi")}
+                className={`px-2 py-1 rounded-full transition ${
+                  voiceLang === "hi" ? "bg-white text-[#1E0A5E]" : "text-purple-100 hover:text-white"
+                }`}
+              >
+                HI
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Main Rounded Showcase Stage */}
+        <motion.div
+          style={{ scale: stageScale, y: stageY }}
+          className="sleeko-stage overflow-hidden relative min-h-[490px] sm:min-h-[540px] flex flex-col bg-white"
+        >
+          <AnimatePresence mode="wait">
+            {activeTab === "intro" && (
+              <motion.div
+                key="intro"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.28, ease: "easeOut" }}
+                className="mesh-pastel flex-1 flex flex-col items-center justify-center px-6 pt-10 pb-20 text-center relative overflow-hidden"
+              >
+                <OrbitingPhones />
+
+                <div className="relative z-10 flex flex-col items-center max-w-2xl">
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-purple-200 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6D28D9] mb-4 shadow-sm">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Autonomous AI Workforce</span>
+                  </div>
+
+                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#1E0A5E] leading-[1.06] mb-4">
+                    Run Everything With{" "}
+                    <span className="bg-gradient-to-r from-[#6D28D9] via-[#9333EA] to-[#E879F9] bg-clip-text text-transparent">
+                      GrowthAI
+                    </span>
+                  </h1>
+
+                  {/* HIGHLIGHTED Hero Subtitle Pill */}
+                  <p className="text-sm sm:text-[15px] font-semibold text-[#1E0A5E] max-w-xl mb-6 rounded-2xl bg-white/85 backdrop-blur-md border border-purple-300/80 px-5 py-2.5 shadow-[0_10px_30px_rgba(124,58,237,0.16)] leading-relaxed">
+                    20 specialized AI agents that{" "}
+                    <span className="text-[#6D28D9]">talk by voice</span>, send emails from{" "}
+                    <span className="text-[#6D28D9]">your own Gmail</span>, score leads &amp;{" "}
+                    <span className="text-[#6D28D9]">book meetings 24/7</span>.
+                  </p>
+
+                  <div className="w-full max-w-xl rounded-2xl bg-white/90 backdrop-blur-md border border-white shadow-[0_16px_48px_rgba(109,40,217,0.18)] p-2">
+                    <VoiceCommandAgent />
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] font-medium text-[#4C1D95]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/85 border border-purple-200 px-3 py-1">
+                      <Mail className="w-3 h-3 text-[#6D28D9]" />
+                      Gmail OAuth (500–2k/day free)
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/85 border border-purple-200 px-3 py-1">
+                      <Zap className="w-3 h-3 text-[#7C3AED]" />
+                      10 Global Languages
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/85 border border-purple-200 px-3 py-1">
+                      <ShieldCheck className="w-3 h-3 text-[#6D28D9]" />
+                      Google 1-Click Sign-In
+                    </span>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {activeTab === "problem" && (
+              <motion.div
+                key="problem"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.28, ease: "easeOut" }}
+                className="wireframe-grid flex-1 flex flex-col items-center justify-center px-6 pt-12 pb-20 text-center relative"
+              >
+                <div className="w-full max-w-3xl flex items-center justify-between text-4xl sm:text-6xl md:text-7xl font-medium text-[#2E1065] tracking-wide mb-8 select-none">
+                  <span>S</span>
+                  <span>i</span>
+                  <span>m</span>
+                  <span className="w-6 sm:w-12" />
+                  <span>p</span>
+                  <span>l</span>
+                  <span>e</span>
+                </div>
+                <p className="text-base sm:text-lg font-medium text-[#2E1065] max-w-xl mb-6">
+                  Other agencies charge <span className="font-bold text-[#6D28D9]">$1,500+/mo</span> for a single AI bot.
+                  GrowthAI replaces manual chasing with <span className="font-bold">4–20 real agents</span> in one workspace.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl w-full text-left">
+                  {[
+                    { label: "Missed Leads", value: "0%", note: "Instant voice & chat reply" },
+                    { label: "Email Limit", value: "Your Gmail", note: "500–2,000/day free" },
+                    { label: "Setup Steps", value: "1 Prompt", note: "Continue with Google" },
+                  ].map((stat) => (
+                    <div
+                      key={stat.label}
+                      className="rounded-2xl bg-white/95 border border-purple-200 p-4 shadow-[0_10px_28px_rgba(109,40,217,0.08)]"
+                    >
+                      <div className="text-[11px] uppercase tracking-wider text-purple-700 font-semibold">{stat.label}</div>
+                      <div className="text-xl font-bold text-[#1E0A5E] mt-1">{stat.value}</div>
+                      <div className="text-xs text-[#6B7280]">{stat.note}</div>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+
+            {activeTab === "use-case" && (
+              <motion.div
+                key="use-case"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.28, ease: "easeOut" }}
+                className="mesh-pastel flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 items-center px-6 sm:px-10 pt-10 pb-20"
+              >
+                <div className="text-left space-y-4">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-purple-100 text-[#6D28D9]">
+                    <Sparkles className="w-3 h-3" />
+                    Live Split-Screen Workflow
+                  </span>
+                  <h2 className="text-3xl sm:text-4xl font-bold text-[#1E0A5E] leading-tight">
+                    One prompt launches your whole sales team.
+                  </h2>
+                  <p className="text-sm text-[#4B5563] leading-relaxed">
+                    Share your business goal &amp; website → AI Lead Intelligence scores every page → AI Email sends from your own Gmail → AI Calendar books the deal.
+                  </p>
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    <Link
+                      href="/dashboard"
+                      className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#6D28D9] text-white text-xs font-semibold hover:bg-[#5B21B6] transition"
+                    >
+                      <span>Open Live Dashboard</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                    <Link
+                      href="/analyze"
+                      className="px-5 py-2.5 rounded-full bg-white text-[#1E0A5E] border border-purple-200 text-xs font-semibold hover:bg-purple-50 transition"
+                    >
+                      Scan a Website
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="float-slow rounded-3xl bg-white border border-[#EDE9FE] shadow-[0_22px_58px_rgba(46,16,101,0.18)] p-5 max-w-sm mx-auto w-full text-left">
+                  <div className="flex items-center justify-between pb-3 mb-3 border-b border-gray-100">
+                    <span className="text-sm font-bold text-[#111827]">Live Agent Run</span>
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full badge-shimmer text-[#5B21B6] border border-purple-200/80">
+                      <Zap className="w-3 h-3" />
+                      Active
+                    </span>
+                  </div>
+                  <div className="space-y-2.5 text-xs">
+                    {[
+                      { k: "AI Brain", v: "OpenRouter + Groq" },
+                      { k: "Email Engine", v: "Gmail OAuth Ready" },
+                      { k: "Agents Active", v: "20 / 20 Live", accent: true },
+                      { k: "Launch Promo", v: "$1,599/mo (2 mo)" },
+                      { k: "4 Bonus Tools", v: "Included Free", accent: true },
+                    ].map((row) => (
+                      <div key={row.k} className="flex justify-between py-1 border-b border-gray-50 last:border-b-0">
+                        <span className="text-gray-500">{row.k}</span>
+                        <span className={`font-semibold inline-flex items-center gap-1 ${row.accent ? "text-[#6D28D9]" : "text-[#111827]"}`}>
+                          {row.accent && <CheckCircle2 className="w-3.5 h-3.5" />}
+                          {row.v}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 mt-5">
+                    <Link
+                      href="/settings"
+                      className="py-2 rounded-full bg-[#F3F4F6] text-[#111827] text-xs font-semibold text-center hover:bg-gray-200 transition"
+                    >
+                      Settings
+                    </Link>
+                    <Link
+                      href="/billing"
+                      className="py-2 rounded-full bg-[#6D28D9] text-white text-xs font-semibold text-center hover:bg-[#5B21B6] transition"
+                    >
+                      Hire Team
+                    </Link>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {activeTab === "cta" && (
+              <motion.div
+                key="cta"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.28, ease: "easeOut" }}
+                className="sky-cloud-stage flex-1 flex flex-col items-center justify-center px-6 pt-12 pb-20 text-center"
+              >
+                <div className="spin-slow mb-6 drop-shadow-[0_12px_28px_rgba(30,10,94,0.22)]">
+                  <GrowthLogo size={84} showText={false} />
+                </div>
+                <h2 className="text-3xl sm:text-5xl font-bold text-[#1E0A5E] tracking-tight mb-3">
+                  Ready to deploy GrowthAI?
+                </h2>
+                <p className="text-sm sm:text-base text-[#1F2937] max-w-md mb-7">
+                  20% off your first 2 months in USD. Continue with Google, launch 4–20 AI agents, and install on mobile or desktop.
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-3">
+                  <Link
+                    href="/signup?plan=standard"
+                    className="inline-flex items-center gap-1.5 px-7 py-3 rounded-full bg-[#6D28D9] text-white text-sm font-semibold shadow-lg hover:bg-[#5B21B6] transition"
+                  >
+                    <span>Continue With Google / Start Free</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    href="/#pricing"
+                    className="px-7 py-3 rounded-full bg-white text-[#111827] text-sm font-semibold shadow-md hover:bg-gray-50 transition"
+                  >
+                    See USD & Annual Pricing
+                  </Link>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* BEAUTIFUL LIVE ANIMATED KARAOKE CAPTIONS BAR */}
+          <div className="pointer-events-none absolute inset-x-4 bottom-3.5 z-20 flex justify-center">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${activeTab}-${voiceLang}`}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28 }}
+                className="max-w-3xl rounded-2xl bg-[#0B0617]/90 backdrop-blur-md border border-purple-400/35 px-4 py-2 text-center shadow-[0_12px_36px_rgba(15,3,40,0.45)]"
+              >
+                <p className="text-xs sm:text-[13px] font-medium leading-snug tracking-wide">
+                  {captionWords.map((word, idx) => (
+                    <span
+                      key={`${idx}-${word}`}
+                      className={`inline-block mr-1 transition-all duration-150 ${
+                        idx <= wordIndex
+                          ? "caption-word-active font-semibold"
+                          : "text-purple-200/45"
+                      }`}
+                    >
+                      {word}
+                    </span>
+                  ))}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </motion.div>
+
+        {/* Exact 4 Bottom Progress Tabs */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-5">
+          {TABS.map((tab) => {
+            const active = activeTab === tab.id
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => selectTab(tab.id)}
+                className={`relative overflow-hidden h-12 rounded-[12px] text-xs sm:text-sm font-semibold transition-all ${
+                  active
+                    ? "bg-[#0A0A0A] text-white shadow-[0_10px_28px_rgba(0,0,0,0.48)]"
+                    : "bg-white text-[#0A0A0A] shadow-[0_6px_20px_rgba(46,16,101,0.14)] hover:bg-purple-50"
+                }`}
+              >
+                {active && <span className="tab-beam" aria-hidden="true" />}
+                <span className="relative z-10">{tab.label}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Vertical Tick Scrubber Bar */}
+        <div className="flex items-center justify-between px-2 mt-4" aria-hidden="true">
+          {TICKS.map((_, i) => {
+            const progressLimit = Math.round(((activeIndex + 1) / TABS.length) * TICKS.length)
+            const lit = i < progressLimit
+            return (
+              <span
+                key={i}
+                className={`w-[2px] rounded-full transition-colors duration-300 ${
+                  lit ? "bg-[#6D28D9]" : "bg-[#581C87]/35"
+                }`}
+                style={{ height: i % 6 === 0 ? "13px" : "7px" }}
+              />
+            )
+          })}
+        </div>
+
+        <p className="hidden lg:block text-center text-[11px] font-semibold tracking-[0.18em] uppercase text-[#2E1065]/90 mt-3">
+          Scroll to preview each chapter ↓
+        </p>
+      </div>
+    </section>
+  )
+}

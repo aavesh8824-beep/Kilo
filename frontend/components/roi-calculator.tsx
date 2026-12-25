@@ -36,11 +36,11 @@ export function ROICalculator() {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <div className="text-gray-400 text-sm">Monthly Opportunity</div>
-                <div className="text-2xl font-bold text-cyan">${monthlyOpportunity.toLocaleString()}</div>
+                <div className="text-2xl font-bold text-cyan">${monthlyOpportunity.toLocaleString("en-US")}</div>
               </div>
               <div>
                 <div className="text-gray-400 text-sm">Annual Opportunity</div>
-                <div className="text-2xl font-bold text-electric">${annualOpportunity.toLocaleString()}</div>
+                <div className="text-2xl font-bold text-electric">${annualOpportunity.toLocaleString("en-US")}</div>
               </div>
             </div>
           </div>

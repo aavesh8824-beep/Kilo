@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Dict, Any, Optional
 from enum import Enum
 
@@ -53,5 +53,5 @@ class OutcomeEngine:
             "technical_status": technical_status,
             "business_status": business_status or BusinessStatus.UNKNOWN.value,
             "data": data or {},
-            "timestamp": datetime.utcnow().isoformat(),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
         }

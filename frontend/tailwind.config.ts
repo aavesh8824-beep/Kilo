@@ -8,7 +8,7 @@ const config: Config = {
         obsidian: '#0a0a0f',
         electric: '#3b82f6',
         cyan: '#06b6d4',
-        purple: '#8b5cf6',
+        brandPurple: '#8b5cf6',
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',

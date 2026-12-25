@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from app.routers import auth, organizations, users, leads, crm, tasks, appointments, campaigns, workflows, analytics, outcomes, audit, integrations, billing, paypal, website, agents, admin, health, whatsapp, google
+from app.routers import auth, organizations, users, leads, crm, tasks, appointments, campaigns, workflows, analytics, outcomes, audit, integrations, billing, paypal, razorpay, website, agents, admin, health, whatsapp, google, bonuses, owner_ai
 
 api_router = APIRouter()
 
@@ -18,9 +18,12 @@ api_router.include_router(audit.router, prefix="/audit", tags=["Audit"])
 api_router.include_router(integrations.router, prefix="/integrations", tags=["Integrations"])
 api_router.include_router(billing.router, prefix="/billing", tags=["Billing"])
 api_router.include_router(paypal.router, prefix="/paypal", tags=["PayPal"])
+api_router.include_router(razorpay.router, prefix="/razorpay", tags=["Razorpay"])
 api_router.include_router(website.router, prefix="/website", tags=["Website"])
 api_router.include_router(agents.router, prefix="/agents", tags=["Agents"])
 api_router.include_router(admin.router, prefix="/admin", tags=["Admin"])
 api_router.include_router(health.router, prefix="/health", tags=["Health"])
 api_router.include_router(whatsapp.router, prefix="/whatsapp", tags=["WhatsApp"])
 api_router.include_router(google.router, prefix="/google", tags=["Google"])
+api_router.include_router(bonuses.router, prefix="/bonuses", tags=["Bonuses"])
+api_router.include_router(owner_ai.router, tags=["OwnerAI"])

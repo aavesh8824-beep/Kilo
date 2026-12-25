@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
+from typing import Optional
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
@@ -10,7 +11,10 @@ from ..models.user import User
 from ..models import AuthSession, Organization
 from .utils import decode_token
 
-security = HTTPBearer()
+ACCESS_TOKEN_COOKIE = "growthai_access_token"
+REFRESH_TOKEN_COOKIE = "growthai_refresh_token"
+
+security = HTTPBearer(auto_error=False)
 
 
 def unauthorized(detail: str = "Could not validate credentials"):
@@ -22,10 +26,19 @@ def unauthorized(detail: str = "Could not validate credentials"):
 
 
 async def get_current_user(
-    credentials: HTTPAuthorizationCredentials = Depends(security),
+    request: Request,
+    credentials: Optional[HTTPAuthorizationCredentials] = Depends(security),
     db: AsyncSession = Depends(get_db),
 ) -> User:
-    token = credentials.credentials
+    token: Optional[str] = None
+    if credentials and credentials.credentials:
+        token = credentials.credentials
+    else:
+        token = request.cookies.get(ACCESS_TOKEN_COOKIE)
+
+    if not token:
+        raise unauthorized("Not authenticated")
+
     payload = decode_token(token, expected_type="access")
 
     if payload is None:
@@ -53,6 +66,10 @@ async def get_current_user(
 
     if organization is None or not organization.is_active:
         raise unauthorized("Inactive organization")
+
+    token_org_id = payload.get("org_id")
+    if token_org_id and token_org_id != user.org_id:
+        raise unauthorized("Token organization mismatch")
 
     # New access tokens are linked to the refresh session through "sid".
     # Tokens issued before this change may lack "sid"; they are temporarily

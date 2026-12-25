@@ -1,0 +1,438 @@
+export function getApiBase(): string {
+  if (typeof process !== "undefined" && process.env.NEXT_PUBLIC_API_URL) {
+    return process.env.NEXT_PUBLIC_API_URL
+  }
+  if (typeof window !== "undefined" && window.location.hostname === "127.0.0.1") {
+    return "http://127.0.0.1:8000/api"
+  }
+  return "http://localhost:8000/api"
+}
+
+export interface UserProfile {
+  id: string
+  email: string
+  full_name: string
+  role: string
+  org_id: string
+  is_verified: boolean
+  is_active: boolean
+}
+
+export interface DashboardStats {
+  total_leads: number
+  total_customers: number
+  total_deals: number
+  total_revenue: number
+  conversion_rate: number
+  active_workflows: number
+  pending_tasks: number
+  upcoming_appointments: number
+}
+
+export interface AgentSummary {
+  id: string
+  name: string
+}
+
+export interface LeadRecord {
+  id: string
+  first_name: string
+  last_name: string
+  email: string
+  phone?: string | null
+  company?: string | null
+  source?: string | null
+  status: string
+  score: number
+}
+
+export interface WebsiteAnalysisResult {
+  url: string
+  analyzed_at: string
+  business_name?: string | null
+  products: string[]
+  services: string[]
+  contact_methods: Array<{ type?: string; value?: string }>
+  ctas: string[]
+  opportunities: string[]
+  bottlenecks: string[]
+  page_count: number
+}
+
+export interface CompletionResult {
+  text: string
+  model: string
+  tokens_used: number
+  finish_reason: string
+  agent_id?: string | null
+}
+
+export class ApiError extends Error {
+  status: number
+  constructor(status: number, message: string) {
+    super(message)
+    this.status = status
+  }
+}
+
+async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const headers = new Headers(init.headers)
+  if (init.body && !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json")
+  }
+
+  const response = await fetch(`${getApiBase()}${path}`, {
+    ...init,
+    headers,
+    credentials: "include",
+    cache: "no-store",
+  })
+
+  if (!response.ok) {
+    let message = `Request failed (${response.status})`
+    try {
+      const body = await response.json()
+      if (typeof body?.detail === "string") {
+        message = body.detail
+      } else if (body?.detail?.message) {
+        message = body.detail.message
+      }
+    } catch {
+      // ignore non-JSON error body
+    }
+    throw new ApiError(response.status, message)
+  }
+
+  if (response.status === 204) {
+    return undefined as T
+  }
+
+  return (await response.json()) as T
+}
+
+export interface PlanInfo {
+  id: string
+  name: string
+  price_monthly: number
+  price_annual: number
+  agent_limit: number
+  features: string[]
+  trial_days: number
+}
+
+export interface SecurityStatus {
+  active_sessions: number
+  role: string
+  is_owner: boolean
+  is_verified: boolean
+  cookie_auth: boolean
+  token_revocation: boolean
+}
+
+export interface HealthDetailed {
+  status: string
+  database: string
+  redis: string
+  integrations: Record<string, { configured: boolean; status: string }>
+}
+
+export const authApi = {
+  register(payload: {
+    email: string
+    password: string
+    full_name: string
+    organization_name: string
+    organization_slug: string
+  }) {
+    return apiFetch<UserProfile>("/auth/register", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    })
+  },
+  login(payload: { email: string; password: string }) {
+    return apiFetch<{ user: UserProfile }>("/auth/login", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    })
+  },
+  logout() {
+    return apiFetch<void>("/auth/logout", {
+      method: "POST",
+      body: JSON.stringify({}),
+    })
+  },
+  me() {
+    return apiFetch<UserProfile>("/auth/me")
+  },
+  securityStatus() {
+    return apiFetch<SecurityStatus>("/auth/security/status")
+  },
+  changePassword(payload: { current_password: string; new_password: string }) {
+    return apiFetch<{ success: boolean; message: string; revoked_sessions: number }>(
+      "/auth/change-password",
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    )
+  },
+  revokeSessions() {
+    return apiFetch<{ success: boolean; revoked_sessions: number }>(
+      "/auth/revoke-sessions",
+      { method: "POST" }
+    )
+  },
+}
+
+export const dashboardApi = {
+  stats() {
+    return apiFetch<DashboardStats>("/analytics/dashboard")
+  },
+  agents() {
+    return apiFetch<AgentSummary[]>("/agents/agents")
+  },
+  leads() {
+    return apiFetch<LeadRecord[]>("/leads/")
+  },
+  createLead(payload: {
+    first_name: string
+    last_name: string
+    email: string
+    phone?: string
+    company?: string
+    source?: string
+  }) {
+    return apiFetch<LeadRecord>("/leads/", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    })
+  },
+  complete(payload: { prompt: string; agent_id?: string }) {
+    return apiFetch<CompletionResult>("/agents/completions", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    })
+  },
+  analyzeWebsite(url: string) {
+    return apiFetch<WebsiteAnalysisResult>("/website/analyze", {
+      method: "POST",
+      body: JSON.stringify({ url }),
+    })
+  },
+  plans() {
+    return apiFetch<PlanInfo[]>("/billing/plans")
+  },
+  healthDetailed() {
+    return apiFetch<HealthDetailed>("/health/health/detailed")
+  },
+  googleStatus() {
+    return apiFetch<{ connected: boolean; email: string | null }>("/google/status")
+  },
+  googleSignInUrl(plan?: string) {
+    const query = plan ? `?plan=${encodeURIComponent(plan)}` : ""
+    return apiFetch<{ auth_url: string }>(`/google/signin${query}`)
+  },
+  googleLoginUrl() {
+    return apiFetch<{ auth_url: string }>("/google/login")
+  },
+  googleDisconnect() {
+    return apiFetch<{ success: boolean; connected: boolean }>("/google/disconnect", {
+      method: "DELETE",
+    })
+  },
+  sendGmail(payload: { to: string; subject: string; body: string }) {
+    return apiFetch<{ success: boolean; provider: string; from?: string; message_id?: string }>(
+      "/google/send-email",
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    )
+  },
+  createPayPalOrder(plan: string, billing_cycle: "monthly" | "annual") {
+    return apiFetch<{ order_id: string; approve_url?: string }>(
+      "/paypal/orders",
+      {
+        method: "POST",
+        body: JSON.stringify({ plan, billing_cycle }),
+      }
+    )
+  },
+  razorpayStatus() {
+    return apiFetch<{ configured: boolean; currency: string; key_id: string | null }>(
+      "/razorpay/status"
+    )
+  },
+  createRazorpayOrder(plan: string, billing_cycle: "monthly" | "annual") {
+    return apiFetch<{ order_id: string; amount_cents: number; currency: string; key_id: string }>(
+      "/razorpay/orders",
+      {
+        method: "POST",
+        body: JSON.stringify({ plan, billing_cycle }),
+      }
+    )
+  },
+  async downloadProposalPdf(payload: {
+    client_name: string
+    company_name: string
+    client_email?: string
+    website_url?: string
+    plan_id: "standard" | "premium" | "enterprise" | "autonomous"
+    billing_cycle: "monthly" | "annual"
+    notes?: string
+  }): Promise<Blob> {
+    const response = await fetch(`${getApiBase()}/bonuses/proposal`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ ...payload, send_gmail: false }),
+    })
+    if (!response.ok) {
+      throw new ApiError(response.status, `Proposal PDF failed (${response.status})`)
+    }
+    return response.blob()
+  },
+  sendProposalEmail(payload: {
+    client_name: string
+    company_name: string
+    client_email: string
+    website_url?: string
+    plan_id: "standard" | "premium" | "enterprise" | "autonomous"
+    billing_cycle: "monthly" | "annual"
+    notes?: string
+  }) {
+    return apiFetch<{ success: boolean; sent_via: string; checkout_url: string }>(
+      "/bonuses/proposal",
+      {
+        method: "POST",
+        body: JSON.stringify({ ...payload, send_gmail: true }),
+      }
+    )
+  },
+  whatsappLink(payload: {
+    phone: string
+    client_name: string
+    plan_id: "standard" | "premium" | "enterprise" | "autonomous"
+    billing_cycle: "monthly" | "annual"
+    custom_note?: string
+  }) {
+    return apiFetch<{ wa_url: string; wa_desktop_url?: string; checkout_url: string; message: string; mode: string }>(
+      "/bonuses/whatsapp-link",
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    )
+  },
+  morningBriefPreview() {
+    return apiFetch<{
+      date: string
+      total_leads: number
+      total_customers: number
+      total_deals: number
+      pipeline_value_usd: number
+      pending_tasks: number
+      scheduled_appointments: number
+      workflows: number
+      summary_text: string
+    }>("/bonuses/morning-brief/preview")
+  },
+  sendMorningBrief() {
+    return apiFetch<{ success: boolean; sent_to: string; summary_text: string }>(
+      "/bonuses/morning-brief/send",
+      { method: "POST" }
+    )
+  },
+  getByoVoice() {
+    return apiFetch<{
+      provider: "browser_only" | "twilio" | "telnyx" | "plivo" | "vobiz"
+      phone_number: string
+      account_sid: string
+      token_configured: boolean
+      token_masked: string
+      shared_limit_risk: boolean
+    }>("/bonuses/byo-voice")
+  },
+  saveByoVoice(payload: {
+    provider: "browser_only" | "twilio" | "telnyx" | "plivo" | "vobiz"
+    phone_number?: string
+    account_sid?: string
+    api_token?: string
+  }) {
+    return apiFetch<{
+      success: boolean
+      provider: string
+      phone_number: string
+      account_sid: string
+      token_configured: boolean
+      token_masked: string
+    }>("/bonuses/byo-voice", {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    })
+  },
+  deleteByoVoice() {
+    return apiFetch<{ success: boolean; provider: string }>("/bonuses/byo-voice", {
+      method: "DELETE",
+    })
+  },
+  ownerStatus() {
+    return apiFetch<{
+      is_owner: boolean
+      owner_free_access: boolean
+      plan_override: string
+      agent_limit: number
+      whatsapp_number: string
+      email: string
+    }>("/owner/status")
+  },
+  saveOwnerAlerts(whatsapp_number: string) {
+    return apiFetch<{ success: boolean; whatsapp_number: string }>("/owner/alerts", {
+      method: "PUT",
+      body: JSON.stringify({ whatsapp_number }),
+    })
+  },
+  runOwnerSelfAudit(send_gmail = false) {
+    return apiFetch<{
+      generated_at: string
+      owner_free_access: boolean
+      stats: {
+        organizations: number
+        users: number
+        leads: number
+        deals: number
+        workflows: number
+        paid_revenue_usd: number
+      }
+      weak_spots: string[]
+      report_text: string
+      whatsapp_number: string
+      whatsapp_url: string
+      whatsapp_desktop_url?: string
+      gmail_sent: boolean
+    }>("/owner/self-audit", {
+      method: "POST",
+      body: JSON.stringify({ send_gmail }),
+    })
+  },
+  autopilotSetup(payload: { business_prompt: string; website_url?: string }) {
+    return apiFetch<{
+      recommended_plan: string
+      selected_agents: string[]
+      workflows: string[]
+      website_summary: {
+        business_name?: string
+        page_count?: number
+        opportunities?: string[]
+        bottlenecks?: string[]
+        note?: string
+      } | null
+      next_action_url: string
+      next_action_label: string
+      free_bonuses_included: string[]
+    }>("/agents/autopilot-setup", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    })
+  },
+}

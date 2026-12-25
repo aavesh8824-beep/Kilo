@@ -1,0 +1,251 @@
+"use client"
+
+import { FormEvent, useRef, useState } from "react"
+import Link from "next/link"
+import { Mic, MicOff, Send, Volume2, VolumeX } from "lucide-react"
+import { getApiBase } from "@/lib/api"
+
+interface MessageItem {
+  role: "user" | "ai"
+  text: string
+  actionLabel?: string
+  actionUrl?: string
+}
+
+interface SpeechRecognitionInstance {
+  lang: string
+  interimResults: boolean
+  maxAlternatives: number
+  onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
+  onerror: (() => void) | null
+  onend: (() => void) | null
+  start: () => void
+  stop: () => void
+}
+
+const QUICK_PROMPTS = ["Grow my sales", "Show USD pricing", "Owner login", "Analyze my website"]
+
+export function smartLocalIntent(raw: string): {
+  reply: string
+  actionLabel: string
+  actionUrl: string
+} {
+  const q = raw.toLowerCase()
+  if (/(owner|login|sign in|signin|account|password|email login)/.test(q)) {
+    return {
+      reply:
+        "Open Owner / Account Sign In to log in with your owner email or Continue with Google. Owners get 20/20 agents & all 4 bonus tools free forever.",
+      actionLabel: "Open Owner Login",
+      actionUrl: "/login",
+    }
+  }
+  if (/(price|pricing|cost|plan|usd|annual|discount|promo|sale)/.test(q)) {
+    return {
+      reply:
+        "Plans start at $1,599/mo (20% off first 2 mo, reg. $1,999/mo, 4 agents) up to $4,799/mo promo (20 agents). Annual USD is $25,000–$59,999/yr.",
+      actionLabel: "View Full USD Pricing",
+      actionUrl: "/#pricing",
+    }
+  }
+  if (/(gmail|email|connect|settings|voice|twilio|phone|whatsapp)/.test(q)) {
+    return {
+      reply:
+        "Connect your own Gmail (500–2,000 emails/day free) and configure Unlimited Free Browser Voice or optional BYO Phone inside Settings.",
+      actionLabel: "Open Settings",
+      actionUrl: "/settings",
+    }
+  }
+  if (/(scan|analyz|website|audit|url|site)/.test(q)) {
+    return {
+      reply:
+        "Scan any website URL to discover growth bottlenecks, missing conversions, and the exact AI agents to fix them.",
+      actionLabel: "Open Website Analyzer",
+      actionUrl: "/analyze",
+    }
+  }
+  if (/(dashboard|brief|proposal|pdf|bonus|crm|lead)/.test(q)) {
+    return {
+      reply:
+        "Your Dashboard includes Live CRM, AI Agent chat, Auto Proposal PDF, WhatsApp + USD Payment Link, Daily Morning Brief & Owner Self-Audit.",
+      actionLabel: "Open Dashboard",
+      actionUrl: "/dashboard",
+    }
+  }
+  return {
+    reply:
+      "I can help you launch GrowthAI! Explore 20 AI agents, view 20%-off USD pricing, scan a website, or sign in as Owner to run your AI Self-Audit.",
+    actionLabel: "Start / Sign In",
+    actionUrl: "/login",
+  }
+}
+
+export function VoiceCommandAgent() {
+  const [input, setInput] = useState("")
+  const [busy, setBusy] = useState(false)
+  const [listening, setListening] = useState(false)
+  const [speakReplies, setSpeakReplies] = useState(true)
+  const [lastReply, setLastReply] = useState<MessageItem | null>(null)
+  const recRef = useRef<SpeechRecognitionInstance | null>(null)
+
+  function speak(text: string) {
+    if (!speakReplies || typeof window === "undefined" || !("speechSynthesis" in window)) return
+    try {
+      window.speechSynthesis.cancel()
+      const utter = new SpeechSynthesisUtterance(text)
+      utter.lang = "en-US"
+      utter.rate = 1.04
+      window.speechSynthesis.speak(utter)
+    } catch {
+      // ignore speech errors
+    }
+  }
+
+  async function sendCommand(text: string) {
+    const clean = text.trim()
+    if (!clean || busy) return
+    setInput("")
+    setBusy(true)
+    try {
+      const controller = new AbortController()
+      const timeout = window.setTimeout(() => controller.abort(), 5000)
+      const res = await fetch(`${getApiBase()}/agents/public-command`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: clean }),
+        signal: controller.signal,
+      })
+      window.clearTimeout(timeout)
+      const data = await res.json()
+      if (res.ok && data.reply) {
+        const item: MessageItem = {
+          role: "ai",
+          text: String(data.reply),
+          actionLabel: data.action_label,
+          actionUrl: data.action_url,
+        }
+        setLastReply(item)
+        speak(item.text)
+        return
+      }
+      const fallback = smartLocalIntent(clean)
+      setLastReply({ role: "ai", text: fallback.reply, actionLabel: fallback.actionLabel, actionUrl: fallback.actionUrl })
+      speak(fallback.reply)
+    } catch {
+      const fallback = smartLocalIntent(clean)
+      setLastReply({ role: "ai", text: fallback.reply, actionLabel: fallback.actionLabel, actionUrl: fallback.actionUrl })
+      speak(fallback.reply)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  function handleSubmit(event: FormEvent) {
+    event.preventDefault()
+    sendCommand(input)
+  }
+
+  function toggleVoice() {
+    if (typeof window === "undefined") return
+    const w = window as unknown as {
+      SpeechRecognition?: new () => SpeechRecognitionInstance
+      webkitSpeechRecognition?: new () => SpeechRecognitionInstance
+    }
+    const SpeechRec = w.SpeechRecognition || w.webkitSpeechRecognition
+    if (!SpeechRec) {
+      setLastReply({ role: "ai", text: "Voice works best in Chrome or Edge. Type your goal above!" })
+      return
+    }
+    if (listening && recRef.current) {
+      recRef.current.stop()
+      setListening(false)
+      return
+    }
+    const rec = new SpeechRec()
+    rec.lang = "en-US"
+    rec.interimResults = false
+    rec.maxAlternatives = 1
+    rec.onresult = (event) => {
+      const transcript = event.results?.[0]?.[0]?.transcript || ""
+      setListening(false)
+      if (transcript.trim()) sendCommand(transcript)
+    }
+    rec.onerror = () => setListening(false)
+    rec.onend = () => setListening(false)
+    recRef.current = rec
+    setListening(true)
+    rec.start()
+  }
+
+  return (
+    <div className="w-full text-left">
+      <form onSubmit={handleSubmit} className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={toggleVoice}
+          aria-label={listening ? "Stop voice" : "Speak to GrowthAI"}
+          className={`p-2.5 rounded-xl border transition shrink-0 ${
+            listening
+              ? "bg-red-500 text-white border-red-500"
+              : "bg-[#F3E8FF] text-[#6D28D9] border-[#DDD6FE] hover:bg-[#EDE9FE]"
+          }`}
+        >
+          {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+        </button>
+
+        <input
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          maxLength={500}
+          placeholder={listening ? "Listening..." : "Ask GrowthAI anything — e.g. 'Owner login', 'Show pricing'..."}
+          className="flex-1 bg-transparent px-2 py-2 text-sm text-[#111827] placeholder:text-[#6B7280] focus:outline-none"
+        />
+
+        <button
+          type="button"
+          onClick={() => setSpeakReplies((v) => !v)}
+          aria-label="Toggle voice replies"
+          className="p-2 rounded-xl text-[#6B7280] hover:text-[#6D28D9] shrink-0"
+        >
+          {speakReplies ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+        </button>
+
+        <button
+          type="submit"
+          disabled={busy || !input.trim()}
+          aria-label="Send"
+          className="px-4 py-2 rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-40 shrink-0"
+        >
+          <Send className="w-3.5 h-3.5" />
+          <span>{busy ? "..." : "Ask"}</span>
+        </button>
+      </form>
+
+      <div className="flex flex-wrap gap-1.5 px-1 pt-2.5 border-t border-purple-100 mt-2">
+        {QUICK_PROMPTS.map((q) => (
+          <button
+            key={q}
+            type="button"
+            onClick={() => sendCommand(q)}
+            className="text-[11px] px-3 py-1 rounded-full bg-[#F5F3FF] text-[#5B21B6] hover:bg-[#EDE9FE] font-medium transition"
+          >
+            {q}
+          </button>
+        ))}
+      </div>
+
+      {lastReply && (
+        <div className="mt-3 rounded-xl bg-[#FAF5FF] border border-[#DDD6FE] px-3.5 py-2.5 text-xs sm:text-sm text-[#1E0A5E]">
+          <p>{lastReply.text}</p>
+          {lastReply.actionUrl && lastReply.actionLabel && (
+            <Link
+              href={lastReply.actionUrl}
+              className="inline-block mt-1.5 text-xs font-bold text-[#6D28D9] hover:underline"
+            >
+              {lastReply.actionLabel} →
+            </Link>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
