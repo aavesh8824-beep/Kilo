@@ -87,3 +87,16 @@ async def test_refresh_access_token_success(monkeypatch):
     result = await GoogleOAuthIntegration().refresh_access_token("1//refresh")
     assert result.success is True
     assert result.data["access_token"] == "ya29.refreshed"
+
+
+def test_google_oauth_state_signing_and_tamper_rejection():
+    from app.routers.google import _sign_oauth_state, _verify_oauth_state
+
+    token = _sign_oauth_state({"mode": "signin", "plan": "premium"})
+    decoded = _verify_oauth_state(token)
+    assert decoded is not None
+    assert decoded["mode"] == "signin"
+    assert decoded["plan"] == "premium"
+
+    assert _verify_oauth_state(token + "x") is None
+    assert _verify_oauth_state("invalid-state") is None

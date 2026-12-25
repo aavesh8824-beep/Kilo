@@ -32,7 +32,7 @@ function getApiBase(): string {
   return "http://localhost:8000/api"
 }
 
-const QUICK_PROMPTS = ["Mujhe sales badhani hai", "Show pricing", "Analyze website", "Connect Gmail"]
+const QUICK_PROMPTS = ["Grow my sales", "Show USD pricing", "Analyze my website", "Connect Gmail"]
 
 export function VoiceCommandAgent() {
   const [input, setInput] = useState("")
@@ -111,7 +111,7 @@ export function VoiceCommandAgent() {
       return
     }
     const rec = new SpeechRec()
-    rec.lang = "en-IN"
+    rec.lang = "en-US"
     rec.interimResults = false
     rec.maxAlternatives = 1
     rec.onresult = (event) => {

@@ -228,6 +228,10 @@ export const dashboardApi = {
   googleStatus() {
     return apiFetch<{ connected: boolean; email: string | null }>("/google/status")
   },
+  googleSignInUrl(plan?: string) {
+    const query = plan ? `?plan=${encodeURIComponent(plan)}` : ""
+    return apiFetch<{ auth_url: string }>(`/google/signin${query}`)
+  },
   googleLoginUrl() {
     return apiFetch<{ auth_url: string }>("/google/login")
   },

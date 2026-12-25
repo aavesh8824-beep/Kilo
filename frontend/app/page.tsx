@@ -33,7 +33,8 @@ export default function HomePage() {
             </p>
             <div className="flex flex-wrap gap-2 pt-1 text-[10px] font-semibold">
               <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-purple-100">PWA Ready</span>
-              <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-purple-100">6 Languages (RTL)</span>
+              <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-purple-100">10 Languages (RTL)</span>
+              <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-purple-100">Google Sign-In</span>
               <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-purple-100">USD Billing</span>
               <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-purple-100">Gmail OAuth</span>
             </div>

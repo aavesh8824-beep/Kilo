@@ -4,6 +4,7 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import {
   ArrowRight,
+  ChevronDown,
   Globe,
   HardDrive,
   Lock,
@@ -20,28 +21,28 @@ const PIPELINE = [
   {
     step: "01",
     title: "Speak or Type",
-    desc: "Tell the Voice Command Agent your goal in Hindi, English, or any of 6 languages.",
+    desc: "Tell GrowthAI your business goal using voice or text in English or 9 other global languages.",
     icon: Mic,
     badge: "Voice + Chat",
   },
   {
     step: "02",
-    title: "Scan & Strategize",
-    desc: "Website Intelligence finds bottlenecks, scores leads, and maps quick wins.",
+    title: "Scan Website & Plan",
+    desc: "Our analyzer checks your live site for growth bottlenecks, missing conversions, and quick wins.",
     icon: ScanSearch,
-    badge: "Real Analysis",
+    badge: "Live Audit",
   },
   {
     step: "03",
-    title: "Execute Automatically",
-    desc: "20 agents run workflows, send emails from your own Gmail, and reply 24/7.",
+    title: "Run Agents Automatically",
+    desc: "Up to 20 AI agents execute tasks, follow up on leads, and send emails from your own Gmail.",
     icon: Workflow,
     badge: "12 Live Tools",
   },
   {
     step: "04",
-    title: "Track & Close",
-    desc: "Every booked meeting, deal stage, and outcome updates live in your dashboard.",
+    title: "Book Meetings & Track Deals",
+    desc: "Every booked call, pipeline stage, and sales win updates automatically inside your dashboard.",
     icon: TrendingUp,
     badge: "USD Revenue",
   },
@@ -52,8 +53,27 @@ const STACK_PILLARS = [
   { icon: Lock, title: "Owner Security Center", note: "HTTP-only cookies, session revoke & audit logs" },
   { icon: HardDrive, title: "Browser Chat Privacy", note: "IndexedDB stores chat history on your device" },
   { icon: Smartphone, title: "Installable PWA App", note: "Runs like a native app on phone & desktop" },
-  { icon: Globe, title: "6 Global Languages", note: "EN, HI, ES, AR (RTL), FR & DE built-in" },
+  { icon: Globe, title: "10 Global Languages", note: "EN default, AR (RTL), FR-CA, RU, ES, DE, ZH, HI, PT, JA" },
   { icon: Sparkles, title: "Zero Vendor Lock-in", note: "Bring your own WhatsApp & Voice keys anytime" },
+]
+
+const FAQS = [
+  {
+    q: "Can I sign in with Google in 1 click?",
+    a: "Yes. Click Continue with Google on Sign In or Sign Up — it creates your workspace and connects your Gmail for outreach automatically.",
+  },
+  {
+    q: "How do email sending limits work with many users?",
+    a: "Every customer connects their own Gmail (500/day free, 2,000/day Google Workspace), so one user never eats another user's quota.",
+  },
+  {
+    q: "What currency is billing in?",
+    a: "Every plan and Membership Club tier is billed strictly in USD ($), with PayPal and Razorpay USD checkout options.",
+  },
+  {
+    q: "Can I install GrowthAI on my phone like an app?",
+    a: "Yes. GrowthAI is a full installable PWA — add it to your Android, iPhone, or Chrome desktop home screen directly from your browser.",
+  },
 ]
 
 export function CinematicStory() {
@@ -63,10 +83,10 @@ export function CinematicStory() {
         {/* 4-Step Animated Cinematic Pipeline */}
         <div>
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.45 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.3 }}
             className="text-center max-w-2xl mx-auto mb-12"
           >
             <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#6D28D9] mb-3">
@@ -84,10 +104,10 @@ export function CinematicStory() {
               return (
                 <motion.div
                   key={item.step}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.05 }}
-                  transition={{ duration: 0.28, delay: idx * 0.04 }}
+                  transition={{ duration: 0.26, delay: idx * 0.04 }}
                   className="card-modern rounded-2xl p-5 flex flex-col gap-3 relative overflow-hidden"
                 >
                   <div className="flex items-center justify-between">
@@ -109,32 +129,37 @@ export function CinematicStory() {
           </div>
         </div>
 
-        {/* Cinematic Competitor ROI Comparison Card */}
+        {/* Live Animated Backend Cinematic ROI Band */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.48 }}
-          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B0617] via-[#2E1065] to-[#6D28D9] p-7 sm:p-10 text-white shadow-[0_28px_80px_rgba(46,16,101,0.32)]"
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.34 }}
+          className="backend-cine-bg rounded-3xl p-7 sm:p-10 text-white shadow-[0_28px_80px_rgba(46,16,101,0.38)]"
         >
-          <div className="aurora-orb-a pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#C084FC]/35 blur-[90px]" aria-hidden="true" />
+          {/* Moving grid & scanline behind content */}
+          <div className="backend-cine-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+          <div className="backend-scanline" aria-hidden="true" />
+          <div className="aurora-orb-a pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#C084FC]/45 blur-[85px]" aria-hidden="true" />
+          <div className="aurora-orb-b pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#7C3AED]/45 blur-[90px]" aria-hidden="true" />
+
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-purple-100 mb-3">
-                Value Advantage
+                Live Backend & Value Engine
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold leading-tight mb-3">
                 Competitors sell 1 agent for $1,500/mo. GrowthAI gives you 4–20 real agents.
               </h3>
               <p className="text-sm text-purple-100/90 mb-6">
-                Lower cost per agent, full multi-tenant security, and your own Gmail sending built right in — billed transparently in USD.
+                Lower cost per agent, real multi-tenant FastAPI + Neon Postgres + Redis backend, and your own Gmail OAuth sending built right in.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link
-                  href="/#pricing"
+                  href="/signup"
                   className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#1E0A5E] hover:bg-purple-50 transition"
                 >
-                  <span>Compare All Plans</span>
+                  <span>Continue with Google</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
@@ -147,7 +172,7 @@ export function CinematicStory() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="rounded-2xl bg-black/35 border border-white/10 p-5">
+              <div className="rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 p-5">
                 <div className="text-[11px] uppercase tracking-wider text-purple-200">Typical Agency</div>
                 <div className="text-3xl font-bold mt-2 line-through opacity-75">$1,500</div>
                 <div className="text-xs text-purple-200 mt-1">per single AI bot / month</div>
@@ -194,6 +219,27 @@ export function CinematicStory() {
               </motion.div>
             )
           })}
+        </div>
+
+        {/* Crisp Quick FAQ (fills missing buyer confidence piece) */}
+        <div className="max-w-3xl mx-auto">
+          <h3 className="text-center text-2xl font-bold text-[#1E0A5E] mb-6">
+            Quick Answers
+          </h3>
+          <div className="space-y-2.5">
+            {FAQS.map((item) => (
+              <details
+                key={item.q}
+                className="group rounded-2xl bg-white border border-purple-100 px-5 py-4 shadow-sm"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-[#1E0A5E]">
+                  <span>{item.q}</span>
+                  <ChevronDown className="w-4 h-4 text-[#6D28D9] transition-transform group-open:rotate-180 shrink-0" />
+                </summary>
+                <p className="mt-2.5 text-xs text-[#6B7280] leading-relaxed">{item.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>

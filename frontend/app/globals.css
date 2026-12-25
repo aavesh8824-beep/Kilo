@@ -37,37 +37,75 @@ body {
   );
 }
 
-/* Cinematic drifting aurora orbs behind the stage (GPU transform only) */
+/* Faster, lively GPU-composited cinematic animations */
 @keyframes auroraDriftA {
-  0%, 100% { transform: translate3d(-6%, -4%, 0) scale(1); opacity: 0.55; }
-  50% { transform: translate3d(8%, 6%, 0) scale(1.16); opacity: 0.8; }
+  0%, 100% { transform: translate3d(-10%, -6%, 0) scale(1); opacity: 0.62; }
+  50% { transform: translate3d(14%, 10%, 0) scale(1.22); opacity: 0.92; }
 }
 
 @keyframes auroraDriftB {
-  0%, 100% { transform: translate3d(5%, 3%, 0) scale(1.08); opacity: 0.45; }
-  50% { transform: translate3d(-9%, -6%, 0) scale(0.95); opacity: 0.72; }
+  0%, 100% { transform: translate3d(10%, 6%, 0) scale(1.14); opacity: 0.52; }
+  50% { transform: translate3d(-14%, -10%, 0) scale(0.92); opacity: 0.86; }
 }
 
 @keyframes beamDiagonal {
-  0% { transform: translate3d(-45%, -20%, 0) rotate(-24deg); opacity: 0; }
-  25% { opacity: 0.28; }
-  65% { opacity: 0.22; }
-  100% { transform: translate3d(65%, 20%, 0) rotate(-24deg); opacity: 0; }
+  0% { transform: translate3d(-55%, -22%, 0) rotate(-24deg); opacity: 0; }
+  20% { opacity: 0.42; }
+  65% { opacity: 0.34; }
+  100% { transform: translate3d(75%, 22%, 0) rotate(-24deg); opacity: 0; }
 }
 
 @keyframes starFloat {
-  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.35; }
-  50% { transform: translate3d(0, -14px, 0); opacity: 0.9; }
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.9); opacity: 0.4; }
+  50% { transform: translate3d(0, -18px, 0) scale(1.25); opacity: 1; }
 }
 
 @keyframes eqBar {
-  0%, 100% { transform: scaleY(0.28); }
+  0%, 100% { transform: scaleY(0.25); }
   50% { transform: scaleY(1); }
 }
 
 @keyframes floatSlow {
   0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -8px, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+/* 3D orbiting mobile agent frames matching the reel intro */
+@keyframes phoneOrbitLeftTop {
+  0%, 100% { transform: perspective(900px) rotateY(22deg) rotateZ(-9deg) translate3d(0, 0, 0); }
+  50% { transform: perspective(900px) rotateY(10deg) rotateZ(-4deg) translate3d(12px, -16px, 24px); }
+}
+
+@keyframes phoneOrbitRightTop {
+  0%, 100% { transform: perspective(900px) rotateY(-22deg) rotateZ(9deg) translate3d(0, 0, 0); }
+  50% { transform: perspective(900px) rotateY(-8deg) rotateZ(4deg) translate3d(-12px, -14px, 22px); }
+}
+
+@keyframes phoneOrbitLeftBot {
+  0%, 100% { transform: perspective(900px) rotateY(18deg) rotateZ(7deg) translate3d(0, 0, 0); }
+  50% { transform: perspective(900px) rotateY(6deg) rotateZ(2deg) translate3d(10px, 12px, 18px); }
+}
+
+@keyframes phoneOrbitRightBot {
+  0%, 100% { transform: perspective(900px) rotateY(-18deg) rotateZ(-7deg) translate3d(0, 0, 0); }
+  50% { transform: perspective(900px) rotateY(-6deg) rotateZ(-2deg) translate3d(-10px, 12px, 18px); }
+}
+
+@keyframes orbitRingSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes gridScroll {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 0 64px, 64px 0; }
+}
+
+@keyframes scanlineSweep {
+  0% { top: -18%; opacity: 0; }
+  30% { opacity: 0.45; }
+  70% { opacity: 0.35; }
+  100% { top: 112%; opacity: 0; }
 }
 
 @keyframes statusShimmer {
@@ -86,41 +124,82 @@ body {
 }
 
 .aurora-orb-a {
-  animation: auroraDriftA 14s ease-in-out infinite;
+  animation: auroraDriftA 7s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
 .aurora-orb-b {
-  animation: auroraDriftB 17s ease-in-out infinite;
+  animation: auroraDriftB 8.5s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
 .cinematic-ray {
-  animation: beamDiagonal 11s ease-in-out infinite;
+  animation: beamDiagonal 5.5s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
 .cinematic-ray-delay {
-  animation: beamDiagonal 13s ease-in-out 5s infinite;
+  animation: beamDiagonal 6.5s ease-in-out 2.5s infinite;
   will-change: transform, opacity;
 }
 
 .cinematic-grid-floor {
   background-image:
-    linear-gradient(to right, rgba(216, 180, 254, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(216, 180, 254, 0.14) 1px, transparent 1px);
+    linear-gradient(to right, rgba(216, 180, 254, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(216, 180, 254, 0.2) 1px, transparent 1px);
   background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 75% 58% at 50% 42%, #000 18%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse 75% 58% at 50% 42%, #000 18%, transparent 80%);
+  animation: gridScroll 6s linear infinite;
+  mask-image: radial-gradient(ellipse 80% 64% at 50% 42%, #000 22%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 64% at 50% 42%, #000 22%, transparent 82%);
 }
 
+.orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 9999px;
+  border: 1px dashed rgba(124, 58, 237, 0.26);
+  animation: orbitRingSpin 16s linear infinite;
+  pointer-events: none;
+}
+
+.phone-orbit-1 { animation: phoneOrbitLeftTop 4.8s ease-in-out infinite; will-change: transform; }
+.phone-orbit-2 { animation: phoneOrbitRightTop 5.4s ease-in-out infinite; will-change: transform; }
+.phone-orbit-3 { animation: phoneOrbitLeftBot 5.1s ease-in-out infinite; will-change: transform; }
+.phone-orbit-4 { animation: phoneOrbitRightBot 4.6s ease-in-out infinite; will-change: transform; }
+
 .star-node {
-  animation: starFloat 5.5s ease-in-out infinite;
+  animation: starFloat 3s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
 .float-slow {
-  animation: floatSlow 6s ease-in-out infinite;
+  animation: floatSlow 3.6s ease-in-out infinite;
+}
+
+/* Live animated backend section background */
+.backend-cine-bg {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #07040f 0%, #240c4f 48%, #5b21b6 100%);
+}
+
+.backend-cine-grid {
+  background-image:
+    linear-gradient(to right, rgba(216, 180, 254, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(216, 180, 254, 0.14) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: gridScroll 5s linear infinite;
+}
+
+.backend-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 90px;
+  background: linear-gradient(180deg, transparent, rgba(192, 132, 252, 0.24), transparent);
+  animation: scanlineSweep 4.2s ease-in-out infinite;
+  pointer-events: none;
 }
 
 /* Stage rounded frame with top specular rim */
@@ -170,17 +249,17 @@ body {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(168, 85, 247, 0.78) 35%,
-    rgba(255, 255, 255, 0.98) 50%,
-    rgba(168, 85, 247, 0.78) 65%,
+    rgba(168, 85, 247, 0.85) 35%,
+    rgba(255, 255, 255, 0.99) 50%,
+    rgba(168, 85, 247, 0.85) 65%,
     transparent 100%
   );
   filter: blur(2px);
-  animation: beamSweep 5s linear infinite;
+  animation: beamSweep 2.6s linear infinite;
 }
 
 .spin-slow {
-  animation: slowSpin 18s linear infinite;
+  animation: slowSpin 10s linear infinite;
 }
 
 /* Equalizer bars for voice intro */
@@ -190,21 +269,21 @@ body {
   height: 14px;
   border-radius: 999px;
   transform-origin: bottom center;
-  animation: eqBar 0.85s ease-in-out infinite;
+  animation: eqBar 0.65s ease-in-out infinite;
 }
 
 /* Animated pill shimmer replacing boring green dots */
 .badge-shimmer {
   background: linear-gradient(90deg, #ede9fe, #f5f3ff, #e0e7ff, #ede9fe);
   background-size: 200% 100%;
-  animation: statusShimmer 4s linear infinite;
+  animation: statusShimmer 2.6s linear infinite;
 }
 
 /* Keep dark-theme compatibility classes for /login, /signup, /dashboard, /settings, /billing, /analyze */
 .glass {
-  background: rgba(17, 12, 34, 0.82);
-  border: 1px solid rgba(196, 181, 253, 0.24);
-  box-shadow: 0 12px 36px rgba(15, 3, 40, 0.28);
+  background: rgba(17, 12, 34, 0.86);
+  border: 1px solid rgba(196, 181, 253, 0.28);
+  box-shadow: 0 18px 50px rgba(15, 3, 40, 0.36);
 }
 
 .bg-obsidian {
@@ -235,20 +314,19 @@ body {
   transform: translateY(-3px);
 }
 
-@keyframes subtlePulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
-}
-
-.dot-live {
-  animation: subtlePulse 2s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .aurora-orb-a,
   .aurora-orb-b,
   .cinematic-ray,
   .cinematic-ray-delay,
+  .cinematic-grid-floor,
+  .backend-cine-grid,
+  .backend-scanline,
+  .orbit-ring,
+  .phone-orbit-1,
+  .phone-orbit-2,
+  .phone-orbit-3,
+  .phone-orbit-4,
   .star-node,
   .float-slow,
   .tab-beam,
