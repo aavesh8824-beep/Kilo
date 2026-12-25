@@ -250,6 +250,40 @@ export function Pricing() {
           })}
         </div>
 
+        {/* 4 FREE Bonuses Included in Every Plan */}
+        <div className="mt-7 rounded-2xl bg-gradient-to-br from-[#F5F3FF] via-white to-[#FAF5FF] border border-[#DDD6FE] p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#6D28D9]">
+                <Sparkles className="w-3.5 h-3.5" />
+                Included Free With Every Plan
+              </div>
+              <h3 className="text-lg font-bold text-[#1E0A5E] mt-0.5">
+                4 Bonus Growth Tools — $0 Extra API Cost
+              </h3>
+            </div>
+            <span className="rounded-full bg-[#1E0A5E] text-white px-3 py-1 text-[10px] font-bold uppercase tracking-wide">
+              No Shared Limits
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            {[
+              { title: "Auto Proposal PDF", desc: "Instant branded USD PDF + Gmail delivery" },
+              { title: "WhatsApp + Payment Link", desc: "1-click wa.me + PayPal/Razorpay USD link" },
+              { title: "Daily Morning Brief", desc: "Live leads, deals & tasks to your Gmail" },
+              { title: "Browser Voice + BYO Phone", desc: "Unlimited web voice; optional own SIM key" },
+            ].map((b) => (
+              <div key={b.title} className="rounded-xl bg-white border border-purple-100 p-3.5 shadow-sm">
+                <div className="font-bold text-[#1E0A5E] flex items-center gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-[#6D28D9] shrink-0" />
+                  <span>{b.title}</span>
+                </div>
+                <p className="text-[11px] text-[#6B7280] mt-1">{b.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* GrowthAI Membership Club */}
         <div className="mt-7 rounded-2xl bg-[#FAF5FF] border border-[#DDD6FE] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="space-y-1 text-center sm:text-left">

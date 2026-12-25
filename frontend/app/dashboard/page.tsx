@@ -18,6 +18,7 @@ import {
   LocalChatMessage,
   saveLocalChat,
 } from "@/lib/localChatStore"
+import { FreeBonusTools } from "@/components/free-bonus-tools"
 
 export default function DashboardPage() {
   const router = useRouter()
@@ -162,6 +163,9 @@ export default function DashboardPage() {
             </Link>
             <Link href="/analyze" className="text-sm text-gray-300 hover:text-white">
               Website Analyzer
+            </Link>
+            <Link href="/settings" className="text-sm text-gray-300 hover:text-white">
+              Settings
             </Link>
           </div>
           <div className="flex items-center gap-4">
@@ -339,6 +343,8 @@ export default function DashboardPage() {
             </div>
           </div>
         </section>
+
+        <FreeBonusTools />
 
         <section className="glass rounded-2xl p-6">
           <h2 className="text-xl font-bold mb-4">

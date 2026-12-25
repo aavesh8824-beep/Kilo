@@ -36,6 +36,11 @@ export default function SettingsPage() {
   const [gmailConnected, setGmailConnected] = useState(false)
   const [gmailEmail, setGmailEmail] = useState<string | null>(null)
   const [testTo, setTestTo] = useState("")
+  const [voiceProvider, setVoiceProvider] = useState<"browser_only" | "twilio" | "telnyx" | "plivo" | "vobiz">("browser_only")
+  const [voiceNumber, setVoiceNumber] = useState("")
+  const [voiceSid, setVoiceSid] = useState("")
+  const [voiceToken, setVoiceToken] = useState("")
+  const [voiceMasked, setVoiceMasked] = useState("")
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
@@ -53,14 +58,21 @@ export default function SettingsPage() {
         setSecurity(sec)
         const savedNiche = window.localStorage.getItem("growthai_niche")
         if (savedNiche) setNiche(savedNiche)
-        const [h, g] = await Promise.all([
+        const [h, g, v] = await Promise.all([
           dashboardApi.healthDetailed().catch(() => null),
           dashboardApi.googleStatus().catch(() => ({ connected: false, email: null })),
+          dashboardApi.getByoVoice().catch(() => null),
         ])
         if (mounted) {
           setHealth(h)
           setGmailConnected(Boolean(g?.connected))
           setGmailEmail(g?.email || null)
+          if (v) {
+            setVoiceProvider(v.provider)
+            setVoiceNumber(v.phone_number || "")
+            setVoiceSid(v.account_sid || "")
+            setVoiceMasked(v.token_masked || "")
+          }
         }
       } catch (err) {
         if (err instanceof ApiError && err.status === 401) {
@@ -149,6 +161,45 @@ export default function SettingsPage() {
       setTestTo("")
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Gmail send failed")
+    }
+  }
+
+  async function handleSaveVoice(event: FormEvent) {
+    event.preventDefault()
+    setError(null)
+    setMessage(null)
+    try {
+      const res = await dashboardApi.saveByoVoice({
+        provider: voiceProvider,
+        phone_number: voiceNumber.trim() || undefined,
+        account_sid: voiceSid.trim() || undefined,
+        api_token: voiceToken.trim() || undefined,
+      })
+      setVoiceMasked(res.token_masked || "")
+      setVoiceToken("")
+      setMessage(
+        res.provider === "browser_only"
+          ? "Voice mode set to Unlimited Free Browser Voice ($0 cost, zero call limit!)."
+          : `Saved your BYO ${res.provider.toUpperCase()} phone setup (uses your own limit).`
+      )
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Could not save voice settings")
+    }
+  }
+
+  async function handleResetVoice() {
+    setError(null)
+    setMessage(null)
+    try {
+      await dashboardApi.deleteByoVoice()
+      setVoiceProvider("browser_only")
+      setVoiceNumber("")
+      setVoiceSid("")
+      setVoiceToken("")
+      setVoiceMasked("")
+      setMessage("Reset to Unlimited Free Browser Voice.")
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Could not reset voice settings")
     }
   }
 
@@ -347,6 +398,90 @@ export default function SettingsPage() {
           )}
         </section>
 
+        <section id="voice" className="glass rounded-2xl p-6 space-y-4 scroll-mt-24">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-xl font-bold">Live Voice Calls (Free Browser + Optional BYO Phone)</h2>
+              <p className="text-xs text-gray-400 mt-1">
+                Browser voice is <strong className="text-green-300">unlimited &amp; $0</strong> with zero webhook or API needed. For real SIM phone calls, optionally connect your own provider key so every user has their own call limit.
+              </p>
+            </div>
+            <span className="text-xs px-3 py-1 rounded-full bg-green-500/20 text-green-300 border border-green-500/30">
+              {voiceProvider === "browser_only" ? "Browser Voice Free" : `BYO ${voiceProvider.toUpperCase()}`}
+            </span>
+          </div>
+
+          <form onSubmit={handleSaveVoice} className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs text-gray-400 mb-1">Voice Provider</label>
+              <select
+                value={voiceProvider}
+                onChange={(e) => setVoiceProvider(e.target.value as typeof voiceProvider)}
+                className="w-full rounded-lg bg-[#140B29] border border-white/10 px-3 py-2.5 text-sm text-white"
+              >
+                <option value="browser_only">Browser Voice Only (Free · Unlimited · No Key)</option>
+                <option value="twilio">Twilio (Bring Your Own Key)</option>
+                <option value="telnyx">Telnyx (Bring Your Own Key)</option>
+                <option value="plivo">Plivo (Bring Your Own Key)</option>
+                <option value="vobiz">Vobiz (Bring Your Own Key)</option>
+              </select>
+            </div>
+
+            {voiceProvider !== "browser_only" && (
+              <>
+                <div>
+                  <label className="block text-xs text-gray-400 mb-1">Your Business Phone Number</label>
+                  <input
+                    value={voiceNumber}
+                    onChange={(e) => setVoiceNumber(e.target.value)}
+                    placeholder="+14155550199"
+                    className="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2.5 text-sm text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-gray-400 mb-1">Account SID / Org ID</label>
+                  <input
+                    value={voiceSid}
+                    onChange={(e) => setVoiceSid(e.target.value)}
+                    placeholder="Optional account identifier"
+                    className="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2.5 text-sm text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-gray-400 mb-1">
+                    API Token {voiceMasked ? `(saved: ${voiceMasked})` : ""}
+                  </label>
+                  <input
+                    type="password"
+                    value={voiceToken}
+                    onChange={(e) => setVoiceToken(e.target.value)}
+                    placeholder={voiceMasked ? "Leave blank to keep saved token" : "Paste your own provider token"}
+                    className="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2.5 text-sm text-white"
+                  />
+                </div>
+              </>
+            )}
+
+            <div className="md:col-span-2 flex flex-wrap gap-3 pt-1">
+              <button
+                type="submit"
+                className="px-5 py-2 rounded-lg bg-purple-600 text-white text-xs font-semibold hover:bg-purple-500 transition"
+              >
+                Save Voice Setup
+              </button>
+              {voiceProvider !== "browser_only" && (
+                <button
+                  type="button"
+                  onClick={handleResetVoice}
+                  className="px-4 py-2 rounded-lg border border-white/15 text-gray-300 text-xs hover:bg-white/10"
+                >
+                  Switch Back to Free Browser Voice
+                </button>
+              )}
+            </div>
+          </form>
+        </section>
+
         <section className="glass rounded-2xl p-6 space-y-4">
           <h2 className="text-xl font-bold">{t.paymentStatus}</h2>
           <p className="text-xs text-gray-400">
@@ -356,7 +491,8 @@ export default function SettingsPage() {
             {["paypal", "razorpay", "whatsapp", "email", "google_oauth", "voice"].map((provider) => {
               const statusInfo = health?.integrations?.[provider]
               const isGmailActive = provider === "email" && gmailConnected
-              const configured = Boolean(statusInfo?.configured) || isGmailActive
+              const isVoiceReady = provider === "voice"
+              const configured = Boolean(statusInfo?.configured) || isGmailActive || isVoiceReady
               return (
                 <div
                   key={provider}
@@ -372,7 +508,15 @@ export default function SettingsPage() {
                         : "bg-yellow-500/20 text-yellow-200"
                     }`}
                   >
-                    {isGmailActive ? "Ready (Gmail)" : configured ? "Ready" : "Optional"}
+                    {isGmailActive
+                      ? "Ready (Gmail)"
+                      : isVoiceReady
+                      ? voiceProvider === "browser_only"
+                        ? "Free (Browser)"
+                        : `BYO (${voiceProvider})`
+                      : configured
+                      ? "Ready"
+                      : "Optional"}
                   </span>
                 </div>
               )

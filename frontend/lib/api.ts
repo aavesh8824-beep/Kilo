@@ -272,4 +272,108 @@ export const dashboardApi = {
       }
     )
   },
+  async downloadProposalPdf(payload: {
+    client_name: string
+    company_name: string
+    client_email?: string
+    website_url?: string
+    plan_id: "standard" | "premium" | "enterprise" | "autonomous"
+    billing_cycle: "monthly" | "annual"
+    notes?: string
+  }): Promise<Blob> {
+    const response = await fetch(`${getApiBase()}/bonuses/proposal`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ ...payload, send_gmail: false }),
+    })
+    if (!response.ok) {
+      throw new ApiError(response.status, `Proposal PDF failed (${response.status})`)
+    }
+    return response.blob()
+  },
+  sendProposalEmail(payload: {
+    client_name: string
+    company_name: string
+    client_email: string
+    website_url?: string
+    plan_id: "standard" | "premium" | "enterprise" | "autonomous"
+    billing_cycle: "monthly" | "annual"
+    notes?: string
+  }) {
+    return apiFetch<{ success: boolean; sent_via: string; checkout_url: string }>(
+      "/bonuses/proposal",
+      {
+        method: "POST",
+        body: JSON.stringify({ ...payload, send_gmail: true }),
+      }
+    )
+  },
+  whatsappLink(payload: {
+    phone: string
+    client_name: string
+    plan_id: "standard" | "premium" | "enterprise" | "autonomous"
+    billing_cycle: "monthly" | "annual"
+    custom_note?: string
+  }) {
+    return apiFetch<{ wa_url: string; checkout_url: string; message: string; mode: string }>(
+      "/bonuses/whatsapp-link",
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    )
+  },
+  morningBriefPreview() {
+    return apiFetch<{
+      date: string
+      total_leads: number
+      total_customers: number
+      total_deals: number
+      pipeline_value_usd: number
+      pending_tasks: number
+      scheduled_appointments: number
+      workflows: number
+      summary_text: string
+    }>("/bonuses/morning-brief/preview")
+  },
+  sendMorningBrief() {
+    return apiFetch<{ success: boolean; sent_to: string; summary_text: string }>(
+      "/bonuses/morning-brief/send",
+      { method: "POST" }
+    )
+  },
+  getByoVoice() {
+    return apiFetch<{
+      provider: "browser_only" | "twilio" | "telnyx" | "plivo" | "vobiz"
+      phone_number: string
+      account_sid: string
+      token_configured: boolean
+      token_masked: string
+      shared_limit_risk: boolean
+    }>("/bonuses/byo-voice")
+  },
+  saveByoVoice(payload: {
+    provider: "browser_only" | "twilio" | "telnyx" | "plivo" | "vobiz"
+    phone_number?: string
+    account_sid?: string
+    api_token?: string
+  }) {
+    return apiFetch<{
+      success: boolean
+      provider: string
+      phone_number: string
+      account_sid: string
+      token_configured: boolean
+      token_masked: string
+    }>("/bonuses/byo-voice", {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    })
+  },
+  deleteByoVoice() {
+    return apiFetch<{ success: boolean; provider: string }>("/bonuses/byo-voice", {
+      method: "DELETE",
+    })
+  },
 }
