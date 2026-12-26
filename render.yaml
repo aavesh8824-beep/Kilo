@@ -23,7 +23,7 @@ services:
       - key: CORS_ORIGINS
         value: https://growthai.pages.dev
       - key: GOOGLE_REDIRECT_URI
-        value: https://growthai-backend.onrender.com/api/google/callback
+        value: https://growthai-backend-49mp.onrender.com/api/google/callback
       - key: PAYPAL_ENV
         value: sandbox
       - key: AUTH_SECRET
