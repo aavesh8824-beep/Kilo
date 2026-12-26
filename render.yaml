@@ -20,6 +20,12 @@ services:
         value: https://api.groq.com/openai/v1
       - key: AI_FALLBACK_MODEL
         value: qwen/qwen3.8-27b
+      - key: CORS_ORIGINS
+        value: https://growthai.pages.dev
+      - key: GOOGLE_REDIRECT_URI
+        value: https://growthai-backend.onrender.com/api/google/callback
+      - key: PAYPAL_ENV
+        value: sandbox
       - key: AUTH_SECRET
         sync: false
       - key: DATABASE_URL
@@ -30,8 +36,6 @@ services:
         sync: false
       - key: CELERY_RESULT_BACKEND
         sync: false
-      - key: CORS_ORIGINS
-        sync: false
       - key: VLLM_API_KEY
         sync: false
       - key: AI_FALLBACK_API_KEY
@@ -40,21 +44,9 @@ services:
         sync: false
       - key: GOOGLE_CLIENT_SECRET
         sync: false
-      - key: GOOGLE_REDIRECT_URI
-        sync: false
       - key: PAYPAL_CLIENT_ID
         sync: false
       - key: PAYPAL_CLIENT_SECRET
-        sync: false
-      - key: PAYPAL_ENV
-        value: sandbox
-      - key: RAZORPAY_KEY_ID
-        sync: false
-      - key: RAZORPAY_KEY_SECRET
-        sync: false
-      - key: WHATSAPP_ACCESS_TOKEN
-        sync: false
-      - key: WHATSAPP_PHONE_NUMBER_ID
         sync: false
       - key: OWNER_EMAIL
         sync: false
