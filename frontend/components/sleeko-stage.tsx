@@ -21,7 +21,8 @@ import { VoiceCommandAgent } from "@/components/voice-command-agent"
 import { playStudioVoice, preloadStudioVoice, stopStudioVoice } from "@/lib/studioVoice"
 
 type TabId = "intro" | "problem" | "use-case" | "cta"
-type VoiceLang = "en" | "hi"
+
+const INTRO_VOICE_ID = "en-US-AriaNeural"
 
 const TABS: Array<{ id: TabId; label: string }> = [
   { id: "intro", label: "Intro" },
@@ -30,27 +31,15 @@ const TABS: Array<{ id: TabId; label: string }> = [
   { id: "cta", label: "Call to Action" },
 ]
 
-const VOICE_SCRIPT: Record<VoiceLang, Record<TabId, string>> = {
-  en: {
-    intro:
-      "Welcome to GrowthAI. Twenty autonomous AI agents talk by voice, send emails from your Gmail, score leads, and book meetings around the clock.",
-    problem:
-      "Agencies charge fifteen hundred dollars for a single bot. GrowthAI gives you up to twenty real agents in one clean workspace with zero missed leads.",
-    "use-case":
-      "One prompt launches your entire sales team. Scan any website, trigger Gmail outreach, follow up on WhatsApp, and track live deals automatically.",
-    cta:
-      "Claim twenty percent off your first two months in U S dollars, sign in with Google in one click, and install GrowthAI on mobile or desktop.",
-  },
-  hi: {
-    intro:
-      "GrowthAI में आपका स्वागत है। बीस AI एजेंट्स वॉइस से बात करते हैं, आपके Gmail से ईमेल भेजते हैं और 24/7 मीटिंग बुक करते हैं।",
-    problem:
-      "एजेंसियां एक बॉट के पंद्रह सौ डॉलर लेती हैं। GrowthAI एक ही सिस्टम में बीस असली एजेंट्स देता है।",
-    "use-case":
-      "एक प्रॉम्प्ट से पूरी सेल्स टीम चालू हो जाती है — वेबसाइट स्कैन, Gmail आउटरीच और लाइव डैशबोर्ड।",
-    cta:
-      "पहले दो महीने पर बीस प्रतिशत की छूट पाएं और Google से 1-क्लिक में शुरू करें।",
-  },
+const VOICE_SCRIPT: Record<TabId, string> = {
+  intro:
+    "Welcome to GrowthAI. Twenty autonomous AI agents talk by voice, send emails from your Gmail, score leads, and book meetings around the clock.",
+  problem:
+    "Agencies charge fifteen hundred dollars for a single bot. GrowthAI gives you up to twenty real agents in one clean workspace with zero missed leads.",
+  "use-case":
+    "One prompt launches your entire sales team. Scan any website, trigger Gmail outreach, follow up on WhatsApp, and track live deals automatically.",
+  cta:
+    "Claim twenty percent off your first two months in U S dollars, sign in with Google in one click, and install GrowthAI on mobile or desktop.",
 }
 
 const TICKS = Array.from({ length: 36 })
@@ -149,7 +138,6 @@ function OrbitingPhones() {
 export function SleekoStage() {
   const [activeTab, setActiveTab] = useState<TabId>("intro")
   const [autoPlay, setAutoPlay] = useState(true)
-  const [voiceLang, setVoiceLang] = useState<VoiceLang>("en")
   const [muted, setMuted] = useState(false)
   const [narrating, setNarrating] = useState(false)
   const [wordIndex, setWordIndex] = useState(0)
@@ -168,7 +156,7 @@ export function SleekoStage() {
   const stageY = useTransform(scrollYProgress, [0, 1], [0, -18])
   const auraParallaxY = useTransform(scrollYProgress, [0, 1], [0, 90])
 
-  const captionText = VOICE_SCRIPT[voiceLang][activeTab]
+  const captionText = VOICE_SCRIPT[activeTab]
   const captionWords = captionText.split(" ")
 
   const stopCaptionTimer = useCallback(() => {
@@ -179,10 +167,10 @@ export function SleekoStage() {
   }, [])
 
   const startCaptionCycle = useCallback(
-    (tabId: TabId, lang: VoiceLang) => {
+    (tabId: TabId) => {
       stopCaptionTimer()
       setWordIndex(0)
-      const total = VOICE_SCRIPT[lang][tabId].split(" ").length
+      const total = VOICE_SCRIPT[tabId].split(" ").length
       captionTimerRef.current = window.setInterval(() => {
         setWordIndex((prev) => (prev + 1 < total ? prev + 1 : prev))
       }, 270)
@@ -198,21 +186,22 @@ export function SleekoStage() {
   }, [stopCaptionTimer])
 
   const speakChapter = useCallback(
-    (tabId: TabId, lang: VoiceLang) => {
+    (tabId: TabId) => {
       setActiveTab(tabId)
-      startCaptionCycle(tabId, lang)
+      startCaptionCycle(tabId)
       if (mutedRef.current || typeof window === "undefined") {
         return
       }
       const idx = TABS.findIndex((t) => t.id === tabId)
       if (idx < TABS.length - 1) {
         const nextId = TABS[idx + 1].id
-        preloadStudioVoice(VOICE_SCRIPT[lang][nextId], lang)
+        preloadStudioVoice(VOICE_SCRIPT[nextId], "en", INTRO_VOICE_ID)
       }
-      const totalWords = VOICE_SCRIPT[lang][tabId].split(" ").length
+      const totalWords = VOICE_SCRIPT[tabId].split(" ").length
       void playStudioVoice({
-        text: VOICE_SCRIPT[lang][tabId],
-        lang,
+        text: VOICE_SCRIPT[tabId],
+        lang: "en",
+        voice: INTRO_VOICE_ID,
         onStart: () => {
           startedOnceRef.current = true
           narratingRef.current = true
@@ -227,13 +216,13 @@ export function SleekoStage() {
           startedOnceRef.current = false
           narratingRef.current = false
           setNarrating(false)
-          startCaptionCycle(tabId, lang)
+          startCaptionCycle(tabId)
         },
         onEnd: () => {
           if (!narratingRef.current || mutedRef.current) return
           const curIdx = TABS.findIndex((t) => t.id === tabId)
           if (curIdx < TABS.length - 1) {
-            speakChapter(TABS[curIdx + 1].id, lang)
+            speakChapter(TABS[curIdx + 1].id)
           } else {
             narratingRef.current = false
             setNarrating(false)
@@ -244,24 +233,24 @@ export function SleekoStage() {
     [startCaptionCycle, stopCaptionTimer]
   )
 
-  // Always animate beautiful live captions on mount, preload Studio Neural Voice,
+  // Always animate beautiful live captions on mount, preload English female Studio Voice,
   // and unlock playback cleanly on first tap/scroll/key for strict Chrome autoplay policy.
   useEffect(() => {
-    startCaptionCycle("intro", voiceLang)
-    preloadStudioVoice(VOICE_SCRIPT[voiceLang].intro, voiceLang)
-    preloadStudioVoice(VOICE_SCRIPT[voiceLang].problem, voiceLang)
+    startCaptionCycle("intro")
+    preloadStudioVoice(VOICE_SCRIPT.intro, "en", INTRO_VOICE_ID)
+    preloadStudioVoice(VOICE_SCRIPT.problem, "en", INTRO_VOICE_ID)
 
     const tryAutoSpeak = () => {
       if (startedOnceRef.current || mutedRef.current) return
       startedOnceRef.current = true
       narratingRef.current = true
       setNarrating(true)
-      speakChapter("intro", voiceLang)
+      speakChapter("intro")
     }
 
     const immediate = window.setTimeout(() => {
       if (mutedRef.current || startedOnceRef.current) return
-      speakChapter("intro", voiceLang)
+      speakChapter("intro")
     }, 450)
 
     const onFirstGesture = () => {
@@ -295,16 +284,7 @@ export function SleekoStage() {
     } else {
       narratingRef.current = true
       setNarrating(true)
-      speakChapter(activeTab, voiceLang)
-    }
-  }
-
-  function changeVoiceLang(next: VoiceLang) {
-    setVoiceLang(next)
-    startCaptionCycle(activeTab, next)
-    if (!mutedRef.current) {
-      narratingRef.current = true
-      speakChapter(activeTab, next)
+      speakChapter(activeTab)
     }
   }
 
@@ -315,12 +295,12 @@ export function SleekoStage() {
       setActiveTab((prev) => {
         const idx = TABS.findIndex((t) => t.id === prev)
         const nextId = TABS[(idx + 1) % TABS.length].id
-        startCaptionCycle(nextId, voiceLang)
+        startCaptionCycle(nextId)
         return nextId
       })
     }, 6400)
     return () => window.clearInterval(timer)
-  }, [autoPlay, narrating, startCaptionCycle, voiceLang])
+  }, [autoPlay, narrating, startCaptionCycle])
 
   useEffect(() => {
     return scrollYProgress.on("change", (latest) => {
@@ -341,11 +321,11 @@ export function SleekoStage() {
   function selectTab(id: TabId) {
     setAutoPlay(false)
     setActiveTab(id)
-    startCaptionCycle(id, voiceLang)
+    startCaptionCycle(id)
     if (!mutedRef.current) {
       startedOnceRef.current = true
       narratingRef.current = true
-      speakChapter(id, voiceLang)
+      speakChapter(id)
     }
   }
 
@@ -394,13 +374,13 @@ export function SleekoStage() {
             <span>GrowthAI Interactive Showcase</span>
           </span>
 
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md p-1 shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
+          <div className="inline-flex items-center rounded-full bg-white/10 border border-white/20 backdrop-blur-md p-1 shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
             <button
               type="button"
               onClick={toggleMute}
               aria-label={muted ? "Unmute auto narration" : "Mute auto narration"}
               title={muted ? "Unmute" : "Mute"}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-white hover:bg-white/25 transition"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-white hover:bg-white/25 transition"
             >
               {muted ? (
                 <VolumeX className="w-3.5 h-3.5" />
@@ -419,26 +399,6 @@ export function SleekoStage() {
                 </>
               )}
             </button>
-            <div className="inline-flex rounded-full bg-black/30 p-0.5 text-[10px] font-bold">
-              <button
-                type="button"
-                onClick={() => changeVoiceLang("en")}
-                className={`px-2 py-1 rounded-full transition ${
-                  voiceLang === "en" ? "bg-white text-[#1E0A5E]" : "text-purple-100 hover:text-white"
-                }`}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => changeVoiceLang("hi")}
-                className={`px-2 py-1 rounded-full transition ${
-                  voiceLang === "hi" ? "bg-white text-[#1E0A5E]" : "text-purple-100 hover:text-white"
-                }`}
-              >
-                HI
-              </button>
-            </div>
           </div>
         </div>
 
@@ -664,7 +624,7 @@ export function SleekoStage() {
           <div className="pointer-events-none absolute inset-x-4 bottom-3.5 z-20 flex justify-center">
             <AnimatePresence mode="wait">
               <motion.div
-                key={`${activeTab}-${voiceLang}`}
+                key={activeTab}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
