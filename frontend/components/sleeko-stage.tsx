@@ -18,6 +18,7 @@ import {
 } from "lucide-react"
 import { GrowthLogo } from "@/components/growth-logo"
 import { VoiceCommandAgent } from "@/components/voice-command-agent"
+import { playStudioVoice, preloadStudioVoice, stopStudioVoice } from "@/lib/studioVoice"
 
 type TabId = "intro" | "problem" | "use-case" | "cta"
 type VoiceLang = "en" | "hi"
@@ -64,25 +65,6 @@ const STAR_NODES = [
   { left: "10%", top: "68%", delay: "1.5s", size: 3.5 },
   { left: "83%", top: "74%", delay: "0.3s", size: 3 },
 ]
-
-function pickBestVoice(lang: VoiceLang): SpeechSynthesisVoice | null {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return null
-  const voices = window.speechSynthesis.getVoices()
-  if (!voices.length) return null
-  if (lang === "hi") {
-    return (
-      voices.find((v) => v.lang.toLowerCase().startsWith("hi")) ||
-      voices.find((v) => v.name.toLowerCase().includes("hindi")) ||
-      null
-    )
-  }
-  return (
-    voices.find((v) => v.lang.toLowerCase() === "en-us" && /natural|google|samantha|aria|zira/i.test(v.name)) ||
-    voices.find((v) => v.lang.toLowerCase().startsWith("en-us")) ||
-    voices.find((v) => v.lang.toLowerCase().startsWith("en")) ||
-    null
-  )
-}
 
 function OrbitingPhones() {
   const phones = [
@@ -212,58 +194,63 @@ export function SleekoStage() {
     narratingRef.current = false
     setNarrating(false)
     stopCaptionTimer()
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel()
-    }
+    stopStudioVoice()
   }, [stopCaptionTimer])
 
   const speakChapter = useCallback(
     (tabId: TabId, lang: VoiceLang) => {
-      if (mutedRef.current || typeof window === "undefined" || !("speechSynthesis" in window)) {
-        startCaptionCycle(tabId, lang)
+      setActiveTab(tabId)
+      startCaptionCycle(tabId, lang)
+      if (mutedRef.current || typeof window === "undefined") {
         return
       }
-      try {
-        window.speechSynthesis.cancel()
-        setActiveTab(tabId)
-        startCaptionCycle(tabId, lang)
-        const utter = new SpeechSynthesisUtterance(VOICE_SCRIPT[lang][tabId])
-        const best = pickBestVoice(lang)
-        if (best) utter.voice = best
-        utter.lang = lang === "hi" ? "hi-IN" : "en-US"
-        utter.rate = 1.04
-        utter.pitch = 1.02
-
-        utter.onstart = () => {
+      const idx = TABS.findIndex((t) => t.id === tabId)
+      if (idx < TABS.length - 1) {
+        const nextId = TABS[idx + 1].id
+        preloadStudioVoice(VOICE_SCRIPT[lang][nextId], lang)
+      }
+      const totalWords = VOICE_SCRIPT[lang][tabId].split(" ").length
+      void playStudioVoice({
+        text: VOICE_SCRIPT[lang][tabId],
+        lang,
+        onStart: () => {
+          startedOnceRef.current = true
           narratingRef.current = true
           setNarrating(true)
-        }
-        utter.onend = () => {
+          stopCaptionTimer()
+        },
+        onProgress: (ratio) => {
+          const nextIdx = Math.min(totalWords - 1, Math.floor(ratio * totalWords))
+          setWordIndex(nextIdx)
+        },
+        onAutoplayBlocked: () => {
+          startedOnceRef.current = false
+          narratingRef.current = false
+          setNarrating(false)
+          startCaptionCycle(tabId, lang)
+        },
+        onEnd: () => {
           if (!narratingRef.current || mutedRef.current) return
-          const idx = TABS.findIndex((t) => t.id === tabId)
-          if (idx < TABS.length - 1) {
-            speakChapter(TABS[idx + 1].id, lang)
+          const curIdx = TABS.findIndex((t) => t.id === tabId)
+          if (curIdx < TABS.length - 1) {
+            speakChapter(TABS[curIdx + 1].id, lang)
           } else {
             narratingRef.current = false
             setNarrating(false)
           }
-        }
-        utter.onerror = () => {
-          narratingRef.current = false
-          setNarrating(false)
-        }
-        window.speechSynthesis.speak(utter)
-      } catch {
-        // Browsers may block until first gesture
-      }
+        },
+      })
     },
-    [startCaptionCycle]
+    [startCaptionCycle, stopCaptionTimer]
   )
 
-  // Always animate beautiful live captions on mount & try auto-voice immediately
-  // (plus silent 1-time listener on first tap/scroll/key for strict Chrome autoplay policy)
+  // Always animate beautiful live captions on mount, preload Studio Neural Voice,
+  // and unlock playback cleanly on first tap/scroll/key for strict Chrome autoplay policy.
   useEffect(() => {
     startCaptionCycle("intro", voiceLang)
+    preloadStudioVoice(VOICE_SCRIPT[voiceLang].intro, voiceLang)
+    preloadStudioVoice(VOICE_SCRIPT[voiceLang].problem, voiceLang)
+
     const tryAutoSpeak = () => {
       if (startedOnceRef.current || mutedRef.current) return
       startedOnceRef.current = true
@@ -273,28 +260,9 @@ export function SleekoStage() {
     }
 
     const immediate = window.setTimeout(() => {
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        try {
-          const testUtter = new SpeechSynthesisUtterance(VOICE_SCRIPT[voiceLang].intro)
-          const best = pickBestVoice(voiceLang)
-          if (best) testUtter.voice = best
-          testUtter.lang = voiceLang === "hi" ? "hi-IN" : "en-US"
-          testUtter.rate = 1.04
-          testUtter.onstart = () => {
-            startedOnceRef.current = true
-            narratingRef.current = true
-            setNarrating(true)
-          }
-          testUtter.onend = () => {
-            if (!narratingRef.current || mutedRef.current) return
-            speakChapter("problem", voiceLang)
-          }
-          window.speechSynthesis.speak(testUtter)
-        } catch {
-          // wait for first user gesture
-        }
-      }
-    }, 350)
+      if (mutedRef.current || startedOnceRef.current) return
+      speakChapter("intro", voiceLang)
+    }, 450)
 
     const onFirstGesture = () => {
       tryAutoSpeak()
@@ -321,9 +289,7 @@ export function SleekoStage() {
     setMuted(next)
     mutedRef.current = next
     if (next) {
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel()
-      }
+      stopStudioVoice()
       setNarrating(false)
       narratingRef.current = false
     } else {
