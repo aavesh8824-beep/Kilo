@@ -43,12 +43,13 @@ def _is_secure_cookie() -> bool:
 
 def _set_auth_cookies(response: Response, access_token: str, refresh_token: str) -> None:
     secure = _is_secure_cookie()
+    samesite_mode = "none" if secure else "lax"
     response.set_cookie(
         key=ACCESS_TOKEN_COOKIE,
         value=access_token,
         httponly=True,
         secure=secure,
-        samesite="lax",
+        samesite=samesite_mode,
         max_age=settings.AUTH_ACCESS_TOKEN_EXPIRE_MINUTES * 60,
         path="/",
     )
@@ -57,7 +58,7 @@ def _set_auth_cookies(response: Response, access_token: str, refresh_token: str)
         value=refresh_token,
         httponly=True,
         secure=secure,
-        samesite="lax",
+        samesite=samesite_mode,
         max_age=settings.AUTH_REFRESH_TOKEN_EXPIRE_DAYS * 86400,
         path="/",
     )
@@ -65,8 +66,9 @@ def _set_auth_cookies(response: Response, access_token: str, refresh_token: str)
 
 def _clear_auth_cookies(response: Response) -> None:
     secure = _is_secure_cookie()
-    response.delete_cookie(key=ACCESS_TOKEN_COOKIE, path="/", httponly=True, secure=secure, samesite="lax")
-    response.delete_cookie(key=REFRESH_TOKEN_COOKIE, path="/", httponly=True, secure=secure, samesite="lax")
+    samesite_mode = "none" if secure else "lax"
+    response.delete_cookie(key=ACCESS_TOKEN_COOKIE, path="/", httponly=True, secure=secure, samesite=samesite_mode)
+    response.delete_cookie(key=REFRESH_TOKEN_COOKIE, path="/", httponly=True, secure=secure, samesite=samesite_mode)
 
 
 def hash_refresh_token(token: str) -> str:
