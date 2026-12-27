@@ -34,33 +34,57 @@ import { LoadingPanel } from "@/components/loading-panel"
 import { OwnerCommandCenter } from "@/components/owner-command-center"
 import { SalesThreadGlobe } from "@/components/sales-thread-globe"
 
+const AGENT_HINTS: Record<string, string> = {
+  "ai-ceo": "Executive priorities & daily growth decisions",
+  "ai-business-analyst": "Finds trends, KPI gaps & revenue leaks",
+  "ai-growth-strategist": "Builds acquisition & expansion playbooks",
+  "ai-revenue-optimizer": "Boosts deal size, pricing & close speed",
+  "ai-analytics": "Live funnel, ROI & conversion reporting",
+  "ai-lead-intelligence": "Scores & qualifies every inbound lead",
+  "ai-sales": "Drafts pitches & helps close deals faster",
+  "ai-followup": "Sends timely reminders so leads don't ghost",
+  "ai-appointment": "Books calls & confirms meeting slots",
+  "ai-marketing-agent": "Creates ad copy, posts & campaign hooks",
+  "ai-voice": "Handles voice commands & studio speech",
+  "ai-email": "Writes & sends outreach via your Gmail",
+  "ai-whatsapp": "Instant WhatsApp follow-ups & replies",
+  "ai-receptionist": "Greets visitors & routes questions 24/7",
+  "ai-support": "Resolves customer issues politely & fast",
+  "ai-review-manager": "Tracks feedback & boosts 5-star reviews",
+  "ai-crm": "Keeps contacts, leads & pipeline tidy",
+  "ai-workflow": "Connects triggers into hands-free flows",
+  "ai-agent-architect": "Designs custom multi-agent pipelines",
+  "ai-autonomous-orchestrator": "Coordinates all 20 AI agents as one team",
+}
+
 function friendlyAgentRole(id: string): { badge: string; tone: string; hint: string } {
   const key = id.toLowerCase()
+  const hint = AGENT_HINTS[key]
   if (key.includes("ceo") || key.includes("analyst") || key.includes("strategist") || key.includes("revenue") || key.includes("analytics")) {
     return {
       badge: "Strategy",
       tone: "bg-indigo-50 text-indigo-700 border-indigo-200",
-      hint: "Tracks growth & plans revenue",
+      hint: hint || "Tracks growth & plans revenue",
     }
   }
   if (key.includes("lead") || key.includes("sales") || key.includes("follow") || key.includes("appointment") || key.includes("marketing")) {
     return {
       badge: "Sales",
       tone: "bg-rose-50 text-rose-700 border-rose-200",
-      hint: "Finds leads & closes deals",
+      hint: hint || "Finds leads & closes deals",
     }
   }
   if (key.includes("voice") || key.includes("email") || key.includes("whatsapp") || key.includes("receptionist") || key.includes("support") || key.includes("review")) {
     return {
       badge: "Channels",
       tone: "bg-emerald-50 text-emerald-700 border-emerald-200",
-      hint: "Replies to customers 24/7",
+      hint: hint || "Replies to customers 24/7",
     }
   }
   return {
     badge: "Automation",
     tone: "bg-amber-50 text-amber-800 border-amber-200",
-    hint: "Runs tasks automatically",
+    hint: hint || "Runs tasks automatically",
   }
 }
 
