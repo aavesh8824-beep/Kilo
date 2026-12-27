@@ -172,9 +172,9 @@ export function SalesThreadGlobe({
       const globeR = Math.min(w, h) * 0.16
       const elapsedSec = prefersReduced ? 0 : (now - start) / 1000
 
-      // Match CSS wheel-orbit (26s CW) and wheel-orbit-reverse (36s CCW)
-      const innerSpin = (elapsedSec / 26) * Math.PI * 2
-      const outerSpin = -(elapsedSec / 36) * Math.PI * 2
+      // Match faster CSS wheel-orbit (14s CW) and wheel-orbit-reverse (19s CCW)
+      const innerSpin = (elapsedSec / 14) * Math.PI * 2
+      const outerSpin = -(elapsedSec / 19) * Math.PI * 2
 
       // Precompute live agent node coordinates
       const innerPts = INNER_RING.map((item) => {
@@ -191,7 +191,7 @@ export function SalesThreadGlobe({
       for (let i = 0; i < threads.length; i++) {
         const th = threads[i]
         const target = th.isOuter ? outerPts[th.agentIndex] : innerPts[th.agentIndex]
-        const ea = th.earthAngle + elapsedSec * 0.12
+        const ea = th.earthAngle + elapsedSec * 0.22
         const ex = cx + Math.cos(ea) * globeR * th.earthRadiusFrac
         const ey = cy + Math.sin(ea) * globeR * th.earthRadiusFrac
 
@@ -219,14 +219,14 @@ export function SalesThreadGlobe({
         ctx.lineWidth = th.width
         ctx.stroke()
 
-        // Traveling glowing packet spark on every 5th thread for crisp 60fps cinema
-        if (!prefersReduced && i % 5 === 0) {
-          const t = (th.phase + elapsedSec * th.speed * 60) % 1
+        // Traveling glowing packet spark on every 3rd thread for crisp faster 60fps streams
+        if (!prefersReduced && i % 3 === 0) {
+          const t = (th.phase + elapsedSec * th.speed * 150) % 1
           const mt = 1 - t
           const sx = mt * mt * ex + 2 * mt * t * cpx + t * t * target.x
           const sy = mt * mt * ey + 2 * mt * t * cpy + t * t * target.y
           ctx.beginPath()
-          ctx.arc(sx, sy, th.isSalesRed ? 2.1 : 1.5, 0, Math.PI * 2)
+          ctx.arc(sx, sy, th.isSalesRed ? 2.3 : 1.6, 0, Math.PI * 2)
           ctx.fillStyle = th.isSalesRed ? "#FF6B8A" : "#FEF08A"
           ctx.fill()
         }
@@ -235,7 +235,7 @@ export function SalesThreadGlobe({
       // Draw tiny glowing "plug socket" dots where threads attach to Earth
       for (let i = 0; i < Math.min(threads.length, 90); i += 2) {
         const th = threads[i]
-        const ea = th.earthAngle + elapsedSec * 0.12
+        const ea = th.earthAngle + elapsedSec * 0.22
         const ex = cx + Math.cos(ea) * globeR * th.earthRadiusFrac
         const ey = cy + Math.sin(ea) * globeR * th.earthRadiusFrac
         ctx.beginPath()

@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react"
 import Link from "next/link"
 import { ArrowRight, Globe, Mail, MessageCircle, Phone, Sparkles } from "lucide-react"
 import { Navigation } from "@/components/navigation"
+import { LoadingPanel } from "@/components/loading-panel"
 import { ApiError, dashboardApi, WebsiteAnalysisResult } from "@/lib/api"
 
 export default function AnalyzePage() {
@@ -59,6 +60,13 @@ export default function AnalyzePage() {
             {loading ? "Analyzing..." : "Analyze Website"}
           </button>
         </form>
+
+        {loading && (
+          <LoadingPanel
+            title="Scanning Website..."
+            subtitle="Extracting CTAs, WhatsApp/email channels & AI opportunities"
+          />
+        )}
 
         {error && (
           <div className="glass rounded-xl border border-red-500/40 bg-red-500/10 p-5 text-sm text-red-200 mb-6 flex flex-col gap-3">

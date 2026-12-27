@@ -218,14 +218,14 @@ export function AgentsGrid() {
                 initial={{ opacity: 0, y: 16, scale: 0.97 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.28, delay: Math.min(idx * 0.025, 0.22) }}
-                style={{ animationDelay: `${(idx % 5) * 0.35}s` }}
+                transition={{ duration: 0.18, delay: Math.min(idx * 0.015, 0.14) }}
+                style={{ animationDelay: `${(idx % 5) * 0.18}s` }}
                 className="group cine-card-agent rounded-2xl p-4 flex flex-col gap-3 hover:-translate-y-1 transition-transform"
               >
                 {/* Animated glowing data pulse rail at the top of every card */}
                 <span
                   className="agent-signal-rail"
-                  style={{ animationDelay: `${(idx % 7) * 0.4}s` }}
+                  style={{ animationDelay: `${(idx % 7) * 0.18}s` }}
                   aria-hidden="true"
                 />
 

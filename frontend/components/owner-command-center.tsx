@@ -177,7 +177,8 @@ export function OwnerCommandCenter() {
   }
 
   return (
-    <section className="glass rounded-2xl p-6 space-y-5 border border-amber-300/45 bg-gradient-to-br from-[#1E0A42]/95 via-[#120726]/95 to-[#090414]/95 shadow-[0_22px_60px_rgba(109,40,217,0.3)]">
+    <section className="relative overflow-hidden rounded-3xl p-6 space-y-5 border border-amber-300/70 bg-gradient-to-br from-[#2B1259] via-[#1C0B3F] to-[#12062B] text-white shadow-[0_20px_50px_rgba(46,16,101,0.22)]">
+      <span className="agent-signal-rail" aria-hidden="true" />
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-300/20 border border-amber-300/50 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-200">
@@ -248,19 +249,19 @@ export function OwnerCommandCenter() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Owner Self-Audit & GrowthAI Auto-Scan */}
-        <div className="rounded-xl bg-white/5 border border-white/10 p-4 space-y-3">
-          <h3 className="text-sm font-bold text-white">1. AI Self-Audit + Scan GrowthAI Itself</h3>
+        <div className="rounded-2xl bg-white text-[#1E0A5E] border border-purple-200 p-4 space-y-3 shadow-sm">
+          <h3 className="text-sm font-bold text-[#1E0A5E]">1. AI Self-Audit + Scan GrowthAI Itself</h3>
           <form onSubmit={handleSaveWa} className="flex gap-2">
             <input
               required
               value={waNumber}
               onChange={(e) => setWaNumber(e.target.value)}
               placeholder="Your WhatsApp (+91...)"
-              className="flex-1 rounded-lg bg-white/5 border border-white/15 px-3 py-2 text-xs text-white"
+              className="flex-1 rounded-xl bg-[#F8F6FF] border border-purple-200 px-3 py-2 text-xs text-[#1E0A5E] placeholder:text-gray-400"
             />
             <button
               type="submit"
-              className="px-3.5 py-2 rounded-lg bg-purple-600 text-white text-xs font-semibold hover:bg-purple-500 shrink-0"
+              className="px-3.5 py-2 rounded-xl bg-[#6D28D9] text-white text-xs font-bold hover:bg-[#5B21B6] shrink-0"
             >
               {savedWa ? "Update" : "Save"}
             </button>
@@ -271,7 +272,7 @@ export function OwnerCommandCenter() {
               type="button"
               disabled={busy}
               onClick={() => handleRunAudit(false)}
-              className="py-2 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white text-xs font-semibold hover:opacity-90 disabled:opacity-50"
+              className="py-2 rounded-xl bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white text-xs font-bold hover:brightness-105 disabled:opacity-50"
             >
               {busy ? "Auditing..." : "Run Self-Audit"}
             </button>
@@ -279,7 +280,7 @@ export function OwnerCommandCenter() {
               type="button"
               disabled={busy}
               onClick={() => handleRunAudit(true)}
-              className="py-2 rounded-lg bg-white/10 border border-white/15 text-white text-xs font-semibold hover:bg-white/20 disabled:opacity-50"
+              className="py-2 rounded-xl bg-purple-50 border border-purple-200 text-[#4C1D95] text-xs font-bold hover:bg-purple-100 disabled:opacity-50"
             >
               Audit + Gmail
             </button>
@@ -287,27 +288,33 @@ export function OwnerCommandCenter() {
               type="button"
               disabled={selfScanBusy}
               onClick={handleScanGrowthAI}
-              className="py-2 rounded-lg bg-rose-500/25 border border-rose-400/45 text-rose-100 text-xs font-semibold hover:bg-rose-500/35 disabled:opacity-50 inline-flex items-center justify-center gap-1"
+              className="py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold hover:bg-rose-100 disabled:opacity-50 inline-flex items-center justify-center gap-1"
             >
               <Globe className="w-3.5 h-3.5" />
               {selfScanBusy ? "Scanning..." : "Scan GrowthAI"}
             </button>
           </div>
 
+          {(busy || selfScanBusy || autoBusy) && (
+            <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-purple-100" role="status" aria-live="polite">
+              <div className="loading-bar-fast absolute inset-y-0 left-0 w-2/5 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#FF2A55] to-[#FACC15]" />
+            </div>
+          )}
+
           {selfScan && (
-            <div className="rounded-lg bg-black/45 border border-rose-400/30 p-3 text-[11px] space-y-2">
-              <div className="font-bold text-rose-200">
+            <div className="rounded-xl bg-rose-50 border border-rose-200 p-3 text-[11px] space-y-2 text-[#1E0A5E]">
+              <div className="font-bold text-rose-800">
                 GrowthAI Live Self-Scan: {selfScan.ctas.length} CTAs · {selfScan.bottlenecks.length} Bottlenecks · {selfScan.opportunities.length} Ideas
               </div>
               {selfScan.bottlenecks.length > 0 && (
-                <ul className="list-disc list-inside text-rose-100/90 space-y-0.5">
+                <ul className="list-disc list-inside text-rose-700 space-y-0.5">
                   {selfScan.bottlenecks.map((b, i) => (
                     <li key={i}>{b}</li>
                   ))}
                 </ul>
               )}
               {selfScan.opportunities.length > 0 && (
-                <ul className="list-disc list-inside text-emerald-200/90 space-y-0.5">
+                <ul className="list-disc list-inside text-emerald-700 space-y-0.5">
                   {selfScan.opportunities.map((o, i) => (
                     <li key={i}>{o}</li>
                   ))}
@@ -318,14 +325,14 @@ export function OwnerCommandCenter() {
 
           {report && (
             <div className="space-y-2">
-              <pre className="rounded-lg bg-black/45 border border-white/10 p-3 text-[11px] text-purple-100 whitespace-pre-wrap max-h-44 overflow-y-auto">
+              <pre className="rounded-xl bg-[#F8F6FF] border border-purple-200 p-3 text-[11px] text-[#1E0A5E] whitespace-pre-wrap max-h-44 overflow-y-auto">
                 {report}
               </pre>
               <div className="flex flex-wrap gap-2">
                 {waDesktopUrl && (
                   <a
                     href={waDesktopUrl}
-                    className="px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-500"
+                    className="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500"
                   >
                     Open WhatsApp App →
                   </a>
@@ -335,7 +342,7 @@ export function OwnerCommandCenter() {
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2 rounded-lg bg-white/10 border border-white/15 text-white text-xs font-semibold hover:bg-white/20"
+                    className="px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold hover:bg-emerald-100"
                   >
                     Open WhatsApp Web
                   </a>
@@ -347,7 +354,7 @@ export function OwnerCommandCenter() {
                       navigator.clipboard?.writeText(report).catch(() => undefined)
                       setMsg("Report copied! Paste it into chat anytime and I will fix every weak spot.")
                     }}
-                    className="px-3.5 py-2 rounded-lg bg-white/10 border border-white/15 text-xs text-white hover:bg-white/20"
+                    className="px-3.5 py-2 rounded-xl bg-purple-50 border border-purple-200 text-xs font-bold text-[#4C1D95] hover:bg-purple-100"
                   >
                     Copy to Fix With AI
                   </button>
@@ -358,13 +365,13 @@ export function OwnerCommandCenter() {
         </div>
 
         {/* Single-Prompt Autopilot Setup */}
-        <form onSubmit={handleAutopilot} className="rounded-xl bg-white/5 border border-white/10 p-4 space-y-3">
-          <h3 className="text-sm font-bold text-white inline-flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+        <form onSubmit={handleAutopilot} className="rounded-2xl bg-white text-[#1E0A5E] border border-amber-200 p-4 space-y-3 shadow-sm">
+          <h3 className="text-sm font-bold text-[#1E0A5E] inline-flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-amber-500" />
             2. Single-Prompt Client Autopilot
           </h3>
-          <p className="text-[11px] text-gray-400">
-            Paste one business description + optional website URL — AI selects the right agents &amp; launch workflows.
+          <p className="text-[11px] text-[#6B7280]">
+            Paste one business description + optional website URL — AI picks the right agents &amp; workflows.
           </p>
           <textarea
             rows={3}
@@ -372,36 +379,36 @@ export function OwnerCommandCenter() {
             value={bizPrompt}
             onChange={(e) => setBizPrompt(e.target.value)}
             placeholder="Example: Dental clinic needing 24/7 voice calls, WhatsApp follow-up, and booking..."
-            className="w-full rounded-lg bg-white/5 border border-white/15 px-3 py-2 text-xs text-white"
+            className="w-full rounded-xl bg-[#FFFBEB]/60 border border-amber-200 px-3 py-2 text-xs text-[#1E0A5E] placeholder:text-gray-400"
           />
           <input
             type="url"
             value={bizUrl}
             onChange={(e) => setBizUrl(e.target.value)}
             placeholder="Client website URL (optional)"
-            className="w-full rounded-lg bg-white/5 border border-white/15 px-3 py-2 text-xs text-white"
+            className="w-full rounded-xl bg-[#FFFBEB]/60 border border-amber-200 px-3 py-2 text-xs text-[#1E0A5E] placeholder:text-gray-400"
           />
           <button
             type="submit"
             disabled={autoBusy}
-            className="w-full py-2 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white text-xs font-semibold hover:opacity-90 disabled:opacity-50"
+            className="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-bold hover:brightness-105 disabled:opacity-50 shadow-sm"
           >
             {autoBusy ? "Analyzing & Building Plan..." : "Build Entire Agent Plan From 1 Prompt"}
           </button>
 
           {autopilotRes && (
-            <div className="rounded-lg bg-black/45 border border-purple-400/30 p-3 text-xs space-y-2">
-              <div className="font-bold text-purple-200 uppercase">
+            <div className="rounded-xl bg-purple-50 border border-purple-200 p-3 text-xs space-y-2">
+              <div className="font-bold text-[#5B21B6] uppercase">
                 Recommended: {autopilotRes.recommended_plan} ({autopilotRes.selected_agents.length} Agents)
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {autopilotRes.selected_agents.map((a) => (
-                  <span key={a} className="rounded-full bg-purple-600/30 border border-purple-400/30 px-2 py-0.5 text-[10px] text-purple-100">
+                  <span key={a} className="rounded-full bg-white border border-purple-200 px-2 py-0.5 text-[10px] font-semibold text-[#4C1D95]">
                     {a}
                   </span>
                 ))}
               </div>
-              <Link href={autopilotRes.next_action_url} className="inline-block text-purple-300 font-semibold hover:underline">
+              <Link href={autopilotRes.next_action_url} className="inline-block text-[#6D28D9] font-bold hover:underline">
                 {autopilotRes.next_action_label}
               </Link>
             </div>
