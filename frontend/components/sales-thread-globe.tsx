@@ -102,11 +102,15 @@ export function SalesThreadGlobe({
     const ctx = canvas.getContext("2d")
     if (!ctx) return
 
+    const isMobileViewport = typeof window !== "undefined" && window.innerWidth < 640
+    const neuralCap = isMobileViewport ? Math.min(liveNeuralThreads, 90) : liveNeuralThreads
+    const salesCap = isMobileViewport ? Math.min(liveSalesThreads, 90) : liveSalesThreads
+
     const rand = deterministicRand(mode === "showcase" ? 202607 : 881179 + totalThreads)
     const threads: ThreadSpec[] = []
 
-    // Build hundreds of ultra-fine fiber-optic neural threads connecting ALL 10 orbiting agents to Earth
-    for (let i = 0; i < liveNeuralThreads; i++) {
+    // Build ultra-fine fiber-optic neural threads connecting ALL 10 orbiting agents to Earth
+    for (let i = 0; i < neuralCap; i++) {
       const isOuter = i % 10 >= 4
       const agentIndex = isOuter ? i % OUTER_RING.length : i % INNER_RING.length
       threads.push({
@@ -124,7 +128,7 @@ export function SalesThreadGlobe({
     }
 
     // Build glowing RED sales-capture threads plugging global deals straight into each AI Agent
-    for (let i = 0; i < liveSalesThreads; i++) {
+    for (let i = 0; i < salesCap; i++) {
       const isOuter = i % 5 !== 0
       const agentIndex = isOuter ? i % OUTER_RING.length : i % INNER_RING.length
       threads.push({
@@ -142,15 +146,16 @@ export function SalesThreadGlobe({
     }
 
     let rafId = 0
+    let isVisible = true
     const start = performance.now()
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches
 
     function draw(now: number) {
-      if (!canvas || !ctx) return
+      if (!canvas || !ctx || !isVisible) return
       const rect = canvas.getBoundingClientRect()
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobileViewport ? 1.25 : 1.75)
       const w = Math.max(100, rect.width)
       const h = Math.max(100, rect.height)
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
@@ -239,13 +244,35 @@ export function SalesThreadGlobe({
         ctx.fill()
       }
 
-      if (!prefersReduced) {
+      if (!prefersReduced && isVisible) {
         rafId = requestAnimationFrame(draw)
       }
     }
 
+    const observer =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              const vis = Boolean(entries[0]?.isIntersecting)
+              if (vis && !isVisible) {
+                isVisible = true
+                rafId = requestAnimationFrame(draw)
+              } else if (!vis && isVisible) {
+                isVisible = false
+                cancelAnimationFrame(rafId)
+              }
+            },
+            { rootMargin: "120px" }
+          )
+        : null
+    observer?.observe(canvas)
+
     rafId = requestAnimationFrame(draw)
-    return () => cancelAnimationFrame(rafId)
+    return () => {
+      isVisible = false
+      cancelAnimationFrame(rafId)
+      observer?.disconnect()
+    }
   }, [mode, liveNeuralThreads, liveSalesThreads, totalThreads])
 
   const sizeCls = compact
@@ -267,9 +294,10 @@ export function SalesThreadGlobe({
   return (
     <div className="flex flex-col items-center">
       <div className={`relative mx-auto flex ${sizeCls} items-center justify-center`}>
-        {/* Ambient violet + crimson sales + gold halo */}
+        {/* Ambient violet + crimson sales + gold halo (zero-lag radial gradient) */}
         <div
-          className="aurora-orb-a absolute inset-10 rounded-full bg-gradient-to-tr from-[#6D28D9]/50 via-[#FF2A55]/25 to-[#FACC15]/35 blur-3xl"
+          className="pointer-events-none absolute inset-6 rounded-full opacity-75"
+          style={{ background: "radial-gradient(circle, rgba(124,58,237,0.34) 0%, rgba(255,42,85,0.16) 45%, transparent 72%)" }}
           aria-hidden="true"
         />
 

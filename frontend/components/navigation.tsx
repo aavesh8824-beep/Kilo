@@ -10,10 +10,10 @@ export function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <div className="w-full px-4 sm:px-6 pt-4 pb-2 relative z-50">
-      <header className="max-w-5xl mx-auto rounded-full bg-white text-[#111827] shadow-[0_10px_35px_rgba(15,3,40,0.22)] border border-white/80 px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+    <div className="w-full px-3 sm:px-6 pt-3 sm:pt-4 pb-2 relative z-50">
+      <header className="max-w-5xl mx-auto rounded-full bg-white text-[#111827] shadow-[0_10px_35px_rgba(15,3,40,0.22)] border border-white/80 px-3 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
         <Link href="/" className="shrink-0">
-          <GrowthLogo size={26} darkText />
+          <GrowthLogo size={24} darkText />
         </Link>
 
         <nav className="hidden md:flex items-center gap-6 text-[13px] font-medium text-[#374151]">
@@ -35,25 +35,42 @@ export function Navigation() {
           </select>
         </nav>
 
+        {/* Desktop Auth Actions */}
         <div className="hidden md:flex items-center gap-3 shrink-0">
-          <Link href="/login" className="text-[13px] font-medium text-[#374151] hover:text-[#111827]">
+          <Link href="/login" className="text-[13px] font-semibold text-[#374151] hover:text-[#6D28D9] transition whitespace-nowrap">
             {t.signIn}
           </Link>
           <Link
             href="/signup"
-            className="px-4 py-2 rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-[12px] font-semibold transition shadow-sm"
+            className="btn-sheen px-4 py-2 rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-[12px] font-semibold transition shadow-sm whitespace-nowrap"
           >
             Try For Free
           </Link>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          className="md:hidden px-3 py-1.5 rounded-full bg-[#F3F4F6] text-xs font-semibold text-[#111827]"
-        >
-          {menuOpen ? "Close" : "Menu"}
-        </button>
+        {/* Mobile ALWAYS-VISIBLE Sign In + Try Free right beside Menu! */}
+        <div className="flex md:hidden items-center gap-1.5 shrink-0">
+          <Link
+            href="/login"
+            className="px-2.5 py-1.5 rounded-full border border-purple-200 bg-purple-50 text-[11px] font-bold text-[#4C1D95] whitespace-nowrap"
+          >
+            {t.signIn}
+          </Link>
+          <Link
+            href="/signup"
+            className="px-2.5 py-1.5 rounded-full bg-[#6D28D9] text-[11px] font-bold text-white whitespace-nowrap shadow-sm"
+          >
+            Try Free
+          </Link>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label="Toggle menu"
+            className="px-2.5 py-1.5 rounded-full bg-[#F3F4F6] text-[11px] font-semibold text-[#111827] whitespace-nowrap"
+          >
+            {menuOpen ? "✕" : "Menu"}
+          </button>
+        </div>
       </header>
 
       {menuOpen && (
@@ -61,16 +78,39 @@ export function Navigation() {
           <Link href="/#workforce" onClick={() => setMenuOpen(false)}>{t.workforce}</Link>
           <Link href="/#pricing" onClick={() => setMenuOpen(false)}>{t.pricing}</Link>
           <Link href="/analyze" onClick={() => setMenuOpen(false)}>Analyze</Link>
+          <Link href="/dashboard" onClick={() => setMenuOpen(false)}>Dashboard</Link>
           <Link href="/billing" onClick={() => setMenuOpen(false)}>{t.billing}</Link>
           <Link href="/settings" onClick={() => setMenuOpen(false)}>{t.settings}</Link>
-          <Link href="/login" onClick={() => setMenuOpen(false)}>{t.signIn}</Link>
-          <Link
-            href="/signup"
-            onClick={() => setMenuOpen(false)}
-            className="text-center py-2.5 rounded-full bg-[#6D28D9] text-white font-semibold"
-          >
-            Try For Free
-          </Link>
+          <div className="pt-2 border-t border-gray-100">
+            <select
+              aria-label="Select language"
+              value={lang}
+              onChange={(e) => setLang(e.target.value as LanguageCode)}
+              className="w-full rounded-xl bg-[#F3F4F6] border border-[#E5E7EB] px-3 py-2 text-xs text-[#111827]"
+            >
+              {LANGUAGES.map((item) => (
+                <option key={item.code} value={item.code}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="grid grid-cols-2 gap-2 pt-1">
+            <Link
+              href="/login"
+              onClick={() => setMenuOpen(false)}
+              className="text-center py-2.5 rounded-full border border-purple-200 bg-purple-50 text-[#4C1D95] font-semibold"
+            >
+              {t.signIn}
+            </Link>
+            <Link
+              href="/signup"
+              onClick={() => setMenuOpen(false)}
+              className="text-center py-2.5 rounded-full bg-[#6D28D9] text-white font-semibold"
+            >
+              Try For Free
+            </Link>
+          </div>
         </div>
       )}
     </div>

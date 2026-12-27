@@ -28,6 +28,11 @@ class PublicCommandRequest(BaseModel):
 
 def _check_public_rate_limit(client_key: str) -> None:
     now = time.monotonic()
+    # Prevent unbounded memory growth from distributed IPs
+    if len(_PUBLIC_CMD_BUCKETS) > 1000:
+        stale = [k for k, v in _PUBLIC_CMD_BUCKETS.items() if not v or now - v[-1] > _PUBLIC_CMD_WINDOW_SEC]
+        for k in stale:
+            _PUBLIC_CMD_BUCKETS.pop(k, None)
     bucket = _PUBLIC_CMD_BUCKETS[client_key]
     while bucket and now - bucket[0] > _PUBLIC_CMD_WINDOW_SEC:
         bucket.popleft()

@@ -336,20 +336,27 @@ export function SleekoStage() {
       ref={sectionRef}
       className="relative px-4 sm:px-6 pt-3 pb-16 lg:min-h-[138vh]"
     >
-      {/* Lively Cinematic Background FX Layer */}
+      {/* Lively Lightweight Zero-Lag Background FX Layer (radial-gradient instead of heavy blur filters) */}
       <motion.div
         style={{ y: auraParallaxY }}
         className="pointer-events-none absolute inset-0 overflow-hidden"
         aria-hidden="true"
       >
-        <div className="aurora-orb-a absolute -top-24 -left-24 h-[480px] w-[480px] rounded-full bg-[#7C3AED]/55 blur-[100px]" />
-        <div className="aurora-orb-b absolute top-[14%] -right-28 h-[520px] w-[520px] rounded-full bg-[#C084FC]/48 blur-[110px]" />
-        <div className="aurora-orb-a absolute bottom-[6%] left-[20%] h-[360px] w-[580px] rounded-full bg-[#E879F9]/26 blur-[120px]" />
+        <div
+          className="absolute -top-24 -left-24 h-[520px] w-[520px] rounded-full opacity-75"
+          style={{ background: "radial-gradient(circle, rgba(124,58,237,0.55) 0%, transparent 70%)" }}
+        />
+        <div
+          className="absolute top-[12%] -right-28 h-[560px] w-[560px] rounded-full opacity-70"
+          style={{ background: "radial-gradient(circle, rgba(192,132,252,0.5) 0%, transparent 70%)" }}
+        />
+        <div
+          className="hidden sm:block absolute bottom-[4%] left-[18%] h-[380px] w-[580px] rounded-full opacity-55"
+          style={{ background: "radial-gradient(ellipse, rgba(232,121,249,0.34) 0%, transparent 70%)" }}
+        />
 
-        <div className="cinematic-ray absolute top-8 left-0 h-[180%] w-44 bg-gradient-to-r from-transparent via-[#E9D5FF]/45 to-transparent blur-2xl" />
-        <div className="cinematic-ray-delay absolute -top-10 left-[32%] h-[180%] w-36 bg-gradient-to-r from-transparent via-[#A855F7]/38 to-transparent blur-2xl" />
-
-        <div className="cinematic-grid-floor absolute inset-x-0 top-10 h-[660px]" />
+        <div className="hidden md:block cinematic-ray absolute top-8 left-0 h-[160%] w-44 bg-gradient-to-r from-transparent via-[#E9D5FF]/35 to-transparent" />
+        <div className="hidden md:block cinematic-grid-floor absolute inset-x-0 top-10 h-[660px]" />
 
         {STAR_NODES.map((node, idx) => (
           <span
