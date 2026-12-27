@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { Navigation } from "@/components/navigation"
+import { LoadingPanel } from "@/components/loading-panel"
 import {
   ApiError,
   authApi,
@@ -263,9 +264,11 @@ export default function SettingsPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-obsidian flex items-center justify-center text-gray-400">
-        Loading Settings...
-      </main>
+      <LoadingPanel
+        fullScreen
+        title="Loading Settings..."
+        subtitle="Checking security center, Gmail & studio voices"
+      />
     )
   }
 

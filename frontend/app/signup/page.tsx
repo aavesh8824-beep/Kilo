@@ -1,10 +1,11 @@
 "use client"
 
-import { FormEvent, Suspense, useState } from "react"
+import { FormEvent, Suspense, useEffect, useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Navigation } from "@/components/navigation"
 import { GoogleSignInButton } from "@/components/google-signin-button"
+import { LoadingPanel } from "@/components/loading-panel"
 import { authApi, ApiError } from "@/lib/api"
 
 function SignupForm() {
@@ -18,6 +19,10 @@ function SignupForm() {
   const [password, setPassword] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+    router.prefetch("/dashboard")
+  }, [router])
 
   function toSlug(name: string): string {
     const base = name
@@ -47,13 +52,14 @@ function SignupForm() {
       setError(
         err instanceof ApiError ? err.message : "Could not create workspace"
       )
-    } finally {
       setLoading(false)
     }
   }
 
   return (
-    <div className="w-full max-w-md glass rounded-3xl p-8 text-white">
+    <div className="auth-card-enter cine-laser-violet w-full max-w-md !rounded-[26px]">
+      <div className="relative overflow-hidden rounded-[24px] bg-[#120726]/95 border border-purple-400/20 p-8 text-white shadow-2xl">
+      <span className="agent-signal-rail" aria-hidden="true" />
       <div className="inline-block text-xs font-semibold uppercase tracking-wider text-purple-300 mb-2">
         Selected Plan: {selectedPlan}
       </div>
@@ -140,10 +146,27 @@ function SignupForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3 rounded-xl bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white font-semibold hover:opacity-90 transition disabled:opacity-50 shadow-lg"
+          className="btn-sheen w-full py-3 rounded-xl bg-gradient-to-r from-[#6D28D9] via-[#9333EA] to-[#C026D3] text-white font-semibold hover:brightness-110 transition disabled:opacity-75 shadow-lg inline-flex items-center justify-center gap-2"
         >
-          {loading ? "Creating workspace..." : "Create Account"}
+          {loading ? (
+            <>
+              <span className="btn-spinner" aria-hidden="true" />
+              <span>Launching workspace...</span>
+            </>
+          ) : (
+            <span>Create Account</span>
+          )}
         </button>
+        {loading && (
+          <div className="space-y-1.5 pt-1" role="status" aria-live="polite">
+            <div className="relative h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+              <div className="loading-bar-fast absolute inset-y-0 left-0 w-2/5 rounded-full bg-gradient-to-r from-[#7C3AED] via-[#FF2A55] to-[#FACC15]" />
+            </div>
+            <p className="text-[11px] text-center text-purple-200/80">
+              Provisioning your 20 AI agents &amp; workspace...
+            </p>
+          </div>
+        )}
       </form>
 
       <p className="text-sm text-purple-200/80 mt-6 text-center">
@@ -152,6 +175,7 @@ function SignupForm() {
           Sign in
         </Link>
       </p>
+      </div>
     </div>
   )
 }
@@ -161,7 +185,7 @@ export default function SignupPage() {
     <main className="min-h-screen bg-obsidian flex flex-col">
       <Navigation />
       <div className="flex-1 flex items-center justify-center px-6 pt-8 pb-10">
-        <Suspense fallback={<div className="text-purple-200">Loading...</div>}>
+        <Suspense fallback={<LoadingPanel title="Opening Sign Up..." subtitle="Preparing your AI workspace" />}>
           <SignupForm />
         </Suspense>
       </div>

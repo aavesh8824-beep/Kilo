@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { CheckCircle2, Crown, ShieldCheck, Sparkles } from "lucide-react"
 import { Navigation } from "@/components/navigation"
+import { LoadingPanel } from "@/components/loading-panel"
 import { ApiError, authApi, dashboardApi, PlanInfo, UserProfile } from "@/lib/api"
 import { useI18n } from "@/lib/i18n"
 
@@ -69,7 +70,12 @@ export default function BillingPage() {
     <main className="min-h-screen bg-obsidian text-white">
       <Navigation />
       <div className="max-w-7xl mx-auto px-6 pt-28 pb-16 space-y-8">
-        {!checkingUser && isOwner ? (
+        {checkingUser && plans.length === 0 ? (
+          <LoadingPanel
+            title="Loading Plans & Access..."
+            subtitle="Verifying Owner status & live USD pricing"
+          />
+        ) : !checkingUser && isOwner ? (
           <section className="cine-laser-gold">
             <div className="rounded-[24px] bg-gradient-to-br from-[#230B4E] via-[#14062E] to-[#080214] p-8 sm:p-10 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">

@@ -12,10 +12,11 @@
 - [x] सभी **12/12 रियल टूल्स** रजिस्टर (**20/20 AI एजेंट्स** रेडी!)
 - [x] **20% OFF (पहले 2 महीने)** + सालाना प्राइसिंग सीधे कार्ड पर
 - [x] `backend/.env` में **`OWNER_EMAIL`** और **`OWNER_PASSWORD`** सेव
-- [x] **Neon PostgreSQL (`twilight-salad-56313772`)** लिंक + `alembic upgrade head` + **Owner अकाउंट (`aaweshkarni8@gmail.com`) लाइव DB में बन गया**
+- [x] **Neon PostgreSQL (`twilight-salad-56313772`)** लिंक + `alembic upgrade head` + **Owner अकाउंट लाइव DB में बन गया** (ईमेल सुरक्षित Render Env / DB में सेव)
 - [x] **Upstash Redis (`excited-moose-239110.upstash.io`)** सेव और लाइव **`PING = True`** वेरिफ़ाइड
-- [x] **Google OAuth & Calendar (`Client ID + Secret`)** सेव और वेरिफ़ाइड
-- [x] **PayPal Sandbox USD (`Client ID + Secret`)** सेव और लाइव **`OAuth 200 OK Bearer`** वेरिफ़ाइड
+- [x] **Google OAuth & Gmail (`aavesh.8824@gmail.com`)** लाइव कनेक्टेड & **`Ready`**
+- [x] **Owner Login + Security Center** (`HTTP-only cookies`, `Token revocation`, `Neon DB`) लाइव वेरिफ़ाइड
+- [x] **PayPal Sandbox USD (`Client ID + Secret`)** लाइव **`Ready`** (`OAuth 200 OK Bearer`)
 - [x] **GitHub Fork + PR #1** अपडेटेड (`f4448bb`, https://github.com/aaveshkhan882411-gif/Kilo/pull/1)
 
 ## 2. अभी बाक़ी है (Before Public Launch)
