@@ -77,9 +77,13 @@ export default function TermsPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-lg font-bold text-[#1E0A5E]">6. Privacy &amp; Updates</h2>
+            <h2 className="text-lg font-bold text-[#1E0A5E]">6. Contact, Privacy &amp; Updates</h2>
             <p>
-              Your use of GrowthAI is also governed by our <Link href="/privacy" className="text-[#6D28D9] font-semibold hover:underline">Privacy Policy</Link>. We may update these Terms from time to time; continued use of the platform after updates constitutes acceptance of the revised Terms.
+              Your use of GrowthAI is also governed by our <Link href="/privacy" className="text-[#6D28D9] font-semibold hover:underline">Privacy Policy</Link>. For support or billing questions, contact{" "}
+              <a href="mailto:grotheai20@gmail.com" className="text-[#6D28D9] font-semibold hover:underline">
+                grotheai20@gmail.com
+              </a>
+              . Continued use of the platform after updates constitutes acceptance of the revised Terms.
             </p>
           </section>
         </div>
