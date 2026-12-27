@@ -335,37 +335,78 @@ body {
   pointer-events: none;
 }
 
+/* Pure GPU-accelerated scatter-to-assemble agent icon shards (ZERO lag!) */
+@keyframes shardTL {
+  0% { transform: translate3d(-16px, -14px, 0) rotate(-38deg) scale(0.7); opacity: 0; }
+  55% { opacity: 1; }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; }
+}
+@keyframes shardTR {
+  0% { transform: translate3d(16px, -12px, 0) rotate(36deg) scale(0.7); opacity: 0; }
+  55% { opacity: 1; }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; }
+}
+@keyframes shardBL {
+  0% { transform: translate3d(-14px, 15px, 0) rotate(32deg) scale(0.7); opacity: 0; }
+  55% { opacity: 1; }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; }
+}
+@keyframes shardBR {
+  0% { transform: translate3d(15px, 14px, 0) rotate(-34deg) scale(0.7); opacity: 0; }
+  55% { opacity: 1; }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; }
+}
+@keyframes agentIconSpinPop {
+  0% { transform: scale(0.8) rotate(-14deg); opacity: 0.4; }
+  65% { transform: scale(1.08) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.icon-shard-tl { animation: shardTL 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.icon-shard-tr { animation: shardTR 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.icon-shard-bl { animation: shardBL 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.icon-shard-br { animation: shardBR 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.icon-assemble-pop { animation: agentIconSpinPop 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Re-scatter briefly on hover then snap back! */
+.group:hover .icon-shard-tl { transform: translate3d(-4px, -4px, 0) rotate(-18deg); }
+.group:hover .icon-shard-tr { transform: translate3d(4px, -4px, 0) rotate(18deg); }
+.group:hover .icon-shard-bl { transform: translate3d(-4px, 4px, 0) rotate(18deg); }
+.group:hover .icon-shard-br { transform: translate3d(4px, 4px, 0) rotate(-18deg); }
+
 .cine-card-agent {
   position: relative;
   overflow: hidden;
   background: #ffffff;
-  border: 1.5px solid rgba(168, 85, 247, 0.35);
-  box-shadow: 0 10px 30px rgba(46, 16, 101, 0.08);
-  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+  border: 1.5px solid rgba(168, 85, 247, 0.32);
+  box-shadow: 0 8px 24px rgba(46, 16, 101, 0.08);
+  contain: layout paint;
+  transition: transform 180ms ease, border-color 180ms ease;
 }
 
 .cine-card-agent::after {
   content: "";
   position: absolute;
   top: 0;
-  left: -120%;
-  width: 65%;
+  left: 0;
+  width: 55%;
   height: 100%;
   background: linear-gradient(
     115deg,
     transparent 0%,
-    rgba(192, 132, 252, 0.16) 40%,
-    rgba(254, 240, 138, 0.28) 50%,
-    rgba(192, 132, 252, 0.12) 60%,
+    rgba(192, 132, 252, 0.14) 45%,
+    rgba(254, 240, 138, 0.22) 52%,
     transparent 100%
   );
-  animation: agentShine 5.5s ease-in-out infinite;
+  transform: translate3d(-180%, 0, 0);
+  animation: agentShineGpu 6.2s ease-in-out infinite;
   pointer-events: none;
+  will-change: transform;
 }
 
-@keyframes agentShine {
-  0%, 30% { left: -120%; }
-  65%, 100% { left: 160%; }
+@keyframes agentShineGpu {
+  0%, 35% { transform: translate3d(-180%, 0, 0); }
+  70%, 100% { transform: translate3d(260%, 0, 0); }
 }
 
 .cine-card-agent:hover {
@@ -464,17 +505,26 @@ body {
 .agent-circuit-spark {
   position: absolute;
   top: 50%;
-  width: 18px;
+  left: 0;
+  width: 24px;
   height: 4px;
   border-radius: 999px;
-  transform: translateY(-50%);
   background: linear-gradient(90deg, transparent, #facc15, #ff2a55);
-  box-shadow: 0 0 10px rgba(255, 42, 85, 0.85);
-  animation: circuitTravel 2.4s linear infinite;
+  transform: translate3d(-120%, -50%, 0);
+  animation: circuitTravelGpu 2.4s linear infinite;
+  will-change: transform;
+}
+
+@keyframes circuitTravelGpu {
+  0% { transform: translate3d(-120%, -50%, 0); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate3d(900%, -50%, 0); opacity: 0; }
 }
 
 .agent-orb-icon {
-  animation: iconAuraPulse 3s ease-in-out infinite;
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.28);
+  transition: transform 220ms ease;
 }
 
 .btn-sheen {
@@ -486,13 +536,46 @@ body {
   content: "";
   position: absolute;
   top: 0;
-  left: -90%;
-  width: 55%;
+  left: 0;
+  width: 50%;
   height: 100%;
-  transform: skewX(-22deg);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-  animation: btnSheenSweep 3.8s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: translate3d(-160%, 0, 0) skewX(-22deg);
+  animation: btnSheenGpu 4s ease-in-out infinite;
   pointer-events: none;
+  will-change: transform;
+}
+
+@keyframes btnSheenGpu {
+  0%, 35% { transform: translate3d(-160%, 0, 0) skewX(-22deg); }
+  75%, 100% { transform: translate3d(280%, 0, 0) skewX(-22deg); }
+}
+
+.below-fold-perf {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 750px;
+}
+
+/* Mobile 60fps boost: eliminate heavy concurrent infinite animations on phone GPUs */
+@media (max-width: 767px) {
+  .cine-card-agent::after,
+  .agent-tile-wave,
+  .agent-signal-rail,
+  .btn-sheen::after,
+  .backend-scanline,
+  .aurora-orb-a,
+  .aurora-orb-b,
+  .cinematic-ray,
+  .cinematic-ray-delay {
+    animation: none !important;
+  }
+  .cine-laser-stage {
+    animation: cineBorderRotate 8s linear infinite !important;
+  }
+  .cine-laser-gold,
+  .cine-laser-violet {
+    animation: none !important;
+  }
 }
 
 .banner-shimmer {

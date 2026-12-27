@@ -78,7 +78,7 @@ const FAQS = [
 
 export function CinematicStory() {
   return (
-    <section className="relative overflow-hidden bg-transparent px-5 py-20 border-t border-purple-100/60">
+    <section className="below-fold-perf relative overflow-hidden bg-transparent px-5 py-20 border-t border-purple-100/60">
       <div className="max-w-5xl mx-auto space-y-20">
         {/* 4-Step Animated Cinematic Pipeline */}
         <div>

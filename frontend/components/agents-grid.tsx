@@ -124,12 +124,52 @@ function AgentActivityMeter({ category, idx }: { category: Exclude<Category, "Al
   )
 }
 
+function AssembleAgentIcon({
+  icon: Icon,
+  category,
+  idx,
+}: {
+  icon: LucideIcon
+  category: Exclude<Category, "All">
+  idx: number
+}) {
+  const delay = `${Math.min(idx * 0.04, 0.45)}s`
+  return (
+    <div className="relative h-10 w-10 shrink-0" aria-hidden="true">
+      {/* 4 micro prism shards that scatter outward and magnetically assemble into the icon orb */}
+      <span
+        className="icon-shard-tl absolute top-0 left-0 h-2.5 w-2.5 rounded-tl-md bg-gradient-to-br from-[#FACC15] to-[#A855F7] transition-transform duration-300"
+        style={{ animationDelay: delay }}
+      />
+      <span
+        className="icon-shard-tr absolute top-0 right-0 h-2.5 w-2.5 rounded-tr-md bg-gradient-to-bl from-[#FF2A55] to-[#C084FC] transition-transform duration-300"
+        style={{ animationDelay: delay }}
+      />
+      <span
+        className="icon-shard-bl absolute bottom-0 left-0 h-2.5 w-2.5 rounded-bl-md bg-gradient-to-tr from-[#6D28D9] to-[#E879F9] transition-transform duration-300"
+        style={{ animationDelay: delay }}
+      />
+      <span
+        className="icon-shard-br absolute bottom-0 right-0 h-2.5 w-2.5 rounded-br-md bg-gradient-to-tl from-[#FACC15] to-[#6D28D9] transition-transform duration-300"
+        style={{ animationDelay: delay }}
+      />
+      {/* Core icon badge snapping into place */}
+      <span
+        className={`agent-orb-icon icon-assemble-pop relative z-10 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${CATEGORY_STYLE[category]} text-white group-hover:scale-110 group-hover:rotate-3 transition-transform duration-200`}
+        style={{ animationDelay: delay }}
+      >
+        <Icon className="w-4 h-4" />
+      </span>
+    </div>
+  )
+}
+
 export function AgentsGrid() {
   const [selected, setSelected] = useState<Category>("All")
   const list = selected === "All" ? AGENTS : AGENTS.filter((a) => a.category === selected)
 
   return (
-    <section id="workforce" className="relative z-10 px-5 py-20 scroll-mt-20">
+    <section id="workforce" className="below-fold-perf relative z-10 px-5 py-20 scroll-mt-20">
       <div className="max-w-5xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-6">
           <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#6D28D9] mb-2">
@@ -180,7 +220,7 @@ export function AgentsGrid() {
                 viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.28, delay: Math.min(idx * 0.025, 0.22) }}
                 style={{ animationDelay: `${(idx % 5) * 0.35}s` }}
-                className="cine-card-agent agent-tile-wave rounded-2xl p-4 flex flex-col gap-3"
+                className="group cine-card-agent rounded-2xl p-4 flex flex-col gap-3 hover:-translate-y-1 transition-transform"
               >
                 {/* Animated glowing data pulse rail at the top of every card */}
                 <span
@@ -190,12 +230,7 @@ export function AgentsGrid() {
                 />
 
                 <div className="flex items-start justify-between gap-2 pt-1">
-                  <span
-                    className={`agent-orb-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${CATEGORY_STYLE[agent.category]} text-white shadow-md`}
-                    style={{ animationDelay: `${(idx % 4) * 0.5}s` }}
-                  >
-                    <Icon className="w-4 h-4" />
-                  </span>
+                  <AssembleAgentIcon icon={Icon} category={agent.category} idx={idx} />
                   <span className="inline-flex items-center gap-1.5 rounded-full badge-shimmer border border-rose-200/80 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#5B21B6]">
                     <span className="agent-live-dot h-1.5 w-1.5 rounded-full bg-[#FF2A55]" />
                     Live
