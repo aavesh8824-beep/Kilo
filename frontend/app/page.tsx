@@ -45,6 +45,14 @@ export default function HomePage() {
               <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-purple-100">USD Billing</span>
               <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-purple-100">Gmail OAuth</span>
             </div>
+            <div className="pt-2 flex flex-wrap items-center gap-2.5">
+              <a
+                href="mailto:grotheai20@gmail.com?subject=GrowthAI%20Inquiry"
+                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#6D28D9] to-[#9333EA] px-4 py-2 text-xs font-bold text-white shadow-md hover:brightness-110 transition"
+              >
+                Email Support: grotheai20@gmail.com
+              </a>
+            </div>
           </div>
 
           <div className="space-y-2.5">
@@ -75,6 +83,7 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/privacy" className="hover:text-white transition">Privacy</Link>
             <Link href="/terms" className="hover:text-white transition">Terms</Link>
+            <a href="mailto:grotheai20@gmail.com" className="hover:text-white transition">grotheai20@gmail.com</a>
             <span>Standard $1,999–Autonomous $5,999/mo USD</span>
           </div>
         </div>
