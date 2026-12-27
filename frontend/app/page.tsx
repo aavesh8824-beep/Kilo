@@ -62,15 +62,21 @@ export default function HomePage() {
             <div className="flex flex-col gap-2 text-purple-200/85">
               <Link href="/billing" className="hover:text-white transition">Billing & Checkout</Link>
               <Link href="/settings" className="hover:text-white transition">Security & Gmail Settings</Link>
-              <Link href="/login" className="hover:text-white transition">Owner / Account Sign In</Link>
+              <Link href="/login" className="hover:text-white transition">Sign In</Link>
               <Link href="/signup" className="hover:text-white transition">Start Free Trial</Link>
+              <Link href="/privacy" className="hover:text-white transition">Privacy Policy</Link>
+              <Link href="/terms" className="hover:text-white transition">Terms of Service</Link>
             </div>
           </div>
         </div>
 
         <div className="max-w-5xl mx-auto mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-purple-300/75">
           <span>© 2026 GrowthAI. All rights reserved.</span>
-          <span>20% Off Launch Promo · Standard $1,999–Autonomous $5,999/mo · Annual $25,000–$59,999/yr USD</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/privacy" className="hover:text-white transition">Privacy</Link>
+            <Link href="/terms" className="hover:text-white transition">Terms</Link>
+            <span>Standard $1,999–Autonomous $5,999/mo USD</span>
+          </div>
         </div>
       </footer>
     </main>
