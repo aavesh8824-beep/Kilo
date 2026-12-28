@@ -46,11 +46,11 @@ def _check_public_rate_limit(client_key: str) -> None:
 
 def _pick_recommendation(message: str) -> dict:
     low = message.lower()
-    if any(k in low for k in ("price", "plan", "cost", "buy", "hire", "कीमत", "प्लान", "खरीद")):
+    if any(k in low for k in ("price", "plan", "cost", "buy", "hire", "small", "mini", "कीमत", "प्लान", "खरीद")):
         return {
-            "suggested_plan": "standard",
-            "action_label": "View USD Plans (20% Off 2 Mo)",
-            "action_url": "/billing",
+            "suggested_plan": "small",
+            "action_label": "View Small & Big Biz Plans (USD)",
+            "action_url": "/#pricing",
         }
     if any(k in low for k in ("website", "audit", "analyze", "seo", "वेबसाइट", "स्कैन")):
         return {
@@ -280,14 +280,19 @@ async def public_command_agent(
     rec = _pick_recommendation(payload.message)
     system_prompt = (
         "You are GrowthAI's fast, helpful Voice & Chat Command Concierge. "
+        "CRITICAL FACTS — never hallucinate other URLs: "
+        "The ONLY official website URL is https://growthai.pages.dev (NEVER say growthai.com!). "
+        "The live Website Analyzer is at https://growthai.pages.dev/analyze. "
         "Reply in the same language the user writes (Hindi, Hinglish, or English). "
         "Keep answers concise (max 3 short sentences). "
-        "Plans in USD: Standard $1,599/mo (first 2 mo 20% off, then $1,999/mo, 4 agents), "
-        "Premium $2,399/mo (then $2,999/mo, 7 agents), "
-        "Enterprise $3,199/mo (then $3,999/mo, 13 agents), "
-        "Autonomous $4,799/mo (then $5,999/mo, all 20 agents). "
-        "Annual: $25k / $35k / $45k / $59,999. "
-        "Users connect their own Gmail (500-2,000/day free) in Settings.\n"
+        "Small Business USD Plans (20% off first 2 mo): Mini Starter $79/mo (then $99, 1 agent), "
+        "Small Biz $239/mo (then $299, 2 agents), Growth Lite $479/mo (then $599, 3 agents). "
+        "Big Business USD Plans (20% off first 2 mo): Standard $1,599/mo (then $1,999, 4 agents), "
+        "Premium $2,399/mo (then $2,999, 7 agents), Enterprise $3,199/mo (then $3,999, 13 agents), "
+        "Autonomous $4,799/mo (then $5,999, all 20 agents). "
+        "Features: 20 AI agents, 21 Studio Neural Voices ($0), Gmail OAuth auto-messages & payment due-date reminders, "
+        "Auto Proposal PDF, WhatsApp links, and live Website Scanner at /analyze. "
+        "If the user asks to scan a website, guide them directly to click the Analyze My Website button.\n"
         f"User asks: {payload.message.strip()}"
     )
 
