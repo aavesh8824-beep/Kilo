@@ -31,6 +31,7 @@ import {
 import { FreeBonusTools } from "@/components/free-bonus-tools"
 import { GrowthLogo } from "@/components/growth-logo"
 import { LoadingPanel } from "@/components/loading-panel"
+import { OnePromptBuilder } from "@/components/one-prompt-builder"
 import { OwnerCommandCenter } from "@/components/owner-command-center"
 import { SalesThreadGlobe } from "@/components/sales-thread-globe"
 
@@ -622,6 +623,10 @@ export default function DashboardPage() {
               </div>
             </div>
           </div>
+        </section>
+
+        <section className="scroll-mt-24">
+          <OnePromptBuilder mode="dashboard" />
         </section>
 
         {isOwner && (

@@ -27,6 +27,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import { SalesThreadGlobe } from "@/components/sales-thread-globe"
+import { OnePromptBuilder } from "@/components/one-prompt-builder"
 
 type Category = "All" | "Strategy" | "Sales" | "Channels" | "Automation"
 
@@ -185,8 +186,13 @@ export function AgentsGrid() {
         </div>
 
         {/* 480-Thread Neural & Red Sales-Capture World Globe (replaces old wheel) */}
-        <div className="mb-14">
+        <div className="mb-12">
           <SalesThreadGlobe mode="showcase" />
+        </div>
+
+        {/* Public 1-Prompt AI Team Builder (uses live /api/agents/autopilot-setup) */}
+        <div className="mb-14">
+          <OnePromptBuilder mode="public" />
         </div>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
