@@ -161,7 +161,7 @@ export function FloatingVoiceAgent() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-[60]">
+    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-[60]">
       {open ? (
         <div className="w-[330px] sm:w-[360px] rounded-3xl bg-[#0F0820] border border-purple-400/40 shadow-[0_24px_70px_rgba(15,3,40,0.65)] overflow-hidden text-white flex flex-col">
           <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-[#5B21B6] to-[#9333EA]">
@@ -274,10 +274,11 @@ export function FloatingVoiceAgent() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5B21B6] via-[#7C3AED] to-[#A855F7] px-4 py-3 text-xs font-bold text-white shadow-[0_14px_38px_rgba(109,40,217,0.55)] border border-white/25 hover:scale-105 transition"
+          aria-label="Open Voice AI"
+          className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-gradient-to-r from-[#5B21B6] via-[#7C3AED] to-[#A855F7] h-11 w-11 sm:h-auto sm:w-auto justify-center sm:px-4 sm:py-3 text-xs font-bold text-white shadow-[0_14px_38px_rgba(109,40,217,0.55)] border border-white/25 hover:scale-105 transition"
         >
-          <MessageSquare className="w-4 h-4" />
-          <span>Voice AI</span>
+          <MessageSquare className="w-4 h-4 shrink-0" />
+          <span className="hidden sm:inline">Voice AI</span>
         </button>
       )}
     </div>

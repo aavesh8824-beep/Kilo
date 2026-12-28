@@ -84,7 +84,7 @@ export default function HomePage() {
             <Link href="/privacy" className="hover:text-white transition">Privacy</Link>
             <Link href="/terms" className="hover:text-white transition">Terms</Link>
             <a href="mailto:grotheai20@gmail.com" className="hover:text-white transition">grotheai20@gmail.com</a>
-            <span>Standard $1,999–Autonomous $5,999/mo USD</span>
+            <span>Small Biz $79–$479 · Big Biz $1,599–$4,799/mo promo USD</span>
           </div>
         </div>
       </footer>

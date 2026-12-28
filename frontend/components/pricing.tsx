@@ -409,7 +409,11 @@ export function Pricing() {
                 </div>
               </div>
               <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[10px] font-bold uppercase text-emerald-800">
-                $79 – $479 / mo promo
+                {cycle === "promo"
+                  ? "$79 – $479 / mo promo"
+                  : cycle === "monthly"
+                  ? "$99 – $599 / mo"
+                  : "$999 – $5,999 / yr"}
               </span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -434,7 +438,11 @@ export function Pricing() {
                 </div>
               </div>
               <span className="rounded-full bg-purple-50 border border-purple-200 px-3 py-1 text-[10px] font-bold uppercase text-[#5B21B6]">
-                $1,599 – $4,799 / mo promo
+                {cycle === "promo"
+                  ? "$1,599 – $4,799 / mo promo"
+                  : cycle === "monthly"
+                  ? "$1,999 – $5,999 / mo"
+                  : "$25,000 – $59,999 / yr"}
               </span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">

@@ -149,9 +149,9 @@ export default function BillingPage() {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h1 className="text-4xl font-bold">{t.billingTitle}</h1>
-                <p className="text-gray-400 text-sm mt-2">
-                  Every plan is billed strictly in USD ($). Connect PayPal or Razorpay keys anytime in Settings or your backend .env file.
-                </p>
+                  <span className="inline-flex items-center gap-1.5 text-sm text-gray-400">
+                    Every plan is billed strictly in USD ($) via PayPal or Razorpay.
+                  </span>
               </div>
               <div className="glass inline-flex rounded-xl p-1 gap-1">
                 <button
@@ -237,7 +237,7 @@ export default function BillingPage() {
                         </p>
                       )}
                       <p className="text-xs text-gray-400 mt-1">
-                        Up to {plan.agent_limit} AI agents
+                        Up to {plan.agent_limit} AI {plan.agent_limit === 1 ? "agent" : "agents"}
                       </p>
                     </div>
 
