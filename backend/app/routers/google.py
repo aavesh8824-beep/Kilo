@@ -5,8 +5,9 @@ import json
 import re
 import secrets
 import time
-from datetime import datetime, timezone
-from typing import Optional
+from datetime import date, datetime, timedelta, timezone
+from typing import Literal, Optional
+from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.responses import RedirectResponse
@@ -39,7 +40,16 @@ from app.services.audit_service import AuditService
 
 router = APIRouter()
 
-ALLOWED_PLANS = {"standard", "premium", "enterprise", "autonomous", "membership"}
+ALLOWED_PLANS = {
+    "micro",
+    "small",
+    "growth_sb",
+    "standard",
+    "premium",
+    "enterprise",
+    "autonomous",
+    "membership",
+}
 OAUTH_STATE_TTL_SECONDS = 600
 
 
@@ -48,6 +58,112 @@ class GmailSendRequest(BaseModel):
     subject: str = Field(..., min_length=1, max_length=255)
     body: str = Field(..., min_length=1)
     html: Optional[str] = None
+
+
+class EmailAutoConfigRequest(BaseModel):
+    auto_welcome_enabled: bool = False
+    welcome_subject: str = Field(
+        default="Welcome to GrowthAI — Your AI Team Is Ready",
+        min_length=1,
+        max_length=200,
+    )
+    welcome_body: str = Field(
+        default=(
+            "Hi {{client_name}},\n\n"
+            "Thank you for connecting with us! We received your request and our team is ready to help you launch.\n"
+            "Reply directly to this email anytime with questions.\n\n"
+            "Best regards,\nGrowthAI Team"
+        ),
+        min_length=1,
+        max_length=2000,
+    )
+    payment_reminder_subject: str = Field(
+        default="Payment Due Reminder — {{plan_name}} ({{amount_usd}} USD)",
+        min_length=1,
+        max_length=200,
+    )
+    payment_reminder_body: str = Field(
+        default=(
+            "Hi {{client_name}},\n\n"
+            "This is a friendly reminder that your {{plan_name}} payment of {{amount_usd}} USD is due on {{payment_due_date}}.\n"
+            "Please complete your payment on or before {{payment_due_date}} to keep your AI agents running smoothly.\n\n"
+            "Reply to this email if you need any help.\n\n"
+            "Best regards,\nGrowthAI Team"
+        ),
+        min_length=1,
+        max_length=2000,
+    )
+    default_payment_days: int = Field(default=7, ge=1, le=90)
+
+
+class PaymentReminderRequest(BaseModel):
+    client_name: str = Field(..., min_length=1, max_length=120)
+    client_email: EmailStr
+    plan_name: str = Field(default="Standard (4 AI Agents)", min_length=1, max_length=120)
+    amount_usd: float = Field(default=1599.0, ge=0, le=1000000)
+    payment_due_date: Optional[date] = None
+    whatsapp_phone: Optional[str] = Field(default=None, max_length=32)
+    message_type: Literal["payment_due", "welcome", "followup", "receipt"] = "payment_due"
+    custom_note: Optional[str] = Field(default=None, max_length=500)
+    send_gmail: bool = True
+
+
+DEFAULT_EMAIL_AUTO_CONFIG = EmailAutoConfigRequest().model_dump()
+
+
+def render_email_template(template: str, variables: dict[str, str]) -> str:
+    out = template
+    for key, val in variables.items():
+        out = out.replace("{{" + key + "}}", val)
+    return out
+
+
+def build_auto_email_content(
+    *,
+    message_type: str,
+    client_name: str,
+    plan_name: str,
+    amount_usd: float,
+    payment_due_date: str,
+    custom_note: Optional[str] = None,
+    saved_cfg: Optional[dict] = None,
+) -> tuple[str, str]:
+    cfg = {**DEFAULT_EMAIL_AUTO_CONFIG, **(saved_cfg or {})}
+    amount_str = f"${amount_usd:,.2f}".replace(".00", "")
+    vars_map = {
+        "client_name": client_name.strip(),
+        "plan_name": plan_name.strip(),
+        "amount_usd": amount_str,
+        "payment_due_date": payment_due_date,
+    }
+    note_block = f"\n\nNote: {custom_note.strip()}" if custom_note and custom_note.strip() else ""
+
+    if message_type == "welcome":
+        subject = render_email_template(str(cfg["welcome_subject"]), vars_map)
+        body = render_email_template(str(cfg["welcome_body"]), vars_map) + note_block
+    elif message_type == "followup":
+        subject = f"Quick follow-up — {plan_name.strip()}"
+        body = (
+            f"Hi {client_name.strip()},\n\n"
+            f"Just checking in regarding {plan_name.strip()} ({amount_str} USD). "
+            f"Our next onboarding slot reserves through {payment_due_date}.\n"
+            "Reply anytime and we will set up your AI agents together."
+            f"{note_block}\n\nBest regards,\nGrowthAI Team"
+        )
+    elif message_type == "receipt":
+        subject = f"Payment Received — {plan_name.strip()} ({amount_str} USD)"
+        body = (
+            f"Hi {client_name.strip()},\n\n"
+            f"Thank you! We received your payment of {amount_str} USD for {plan_name.strip()}.\n"
+            f"Reference date: {payment_due_date}.\n"
+            "Your GrowthAI workspace and AI agents are active."
+            f"{note_block}\n\nBest regards,\nGrowthAI Team"
+        )
+    else:
+        subject = render_email_template(str(cfg["payment_reminder_subject"]), vars_map)
+        body = render_email_template(str(cfg["payment_reminder_body"]), vars_map) + note_block
+
+    return subject[:255], body
 
 
 def _utc_now() -> datetime:
@@ -499,3 +615,161 @@ async def google_disconnect(
         await db.commit()
 
     return {"success": True, "connected": False}
+
+
+@router.get("/auto-message")
+async def get_email_auto_message(
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_active_user),
+):
+    result = await db.execute(
+        select(Integration).where(
+            Integration.org_id == current_user.org_id,
+            Integration.provider == "email_automation",
+        )
+    )
+    row = result.scalar_one_or_none()
+    saved = row.config if row and isinstance(row.config, dict) else {}
+    return {**DEFAULT_EMAIL_AUTO_CONFIG, **saved}
+
+
+@router.put("/auto-message")
+async def save_email_auto_message(
+    payload: EmailAutoConfigRequest,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_active_user),
+):
+    result = await db.execute(
+        select(Integration).where(
+            Integration.org_id == current_user.org_id,
+            Integration.provider == "email_automation",
+        )
+    )
+    row = result.scalar_one_or_none()
+    cfg = payload.model_dump()
+    if row is None:
+        row = Integration(
+            org_id=current_user.org_id,
+            provider="email_automation",
+            config=cfg,
+            status="active",
+        )
+        db.add(row)
+    else:
+        row.config = cfg
+        row.status = "active"
+        row.updated_at = _utc_now()
+
+    await AuditService.record(
+        db=db,
+        org_id=current_user.org_id,
+        user_id=current_user.id,
+        action="UPDATE_EMAIL_AUTOMATION",
+        entity_type="integration",
+        entity_id=row.id,
+        changes={
+            "auto_welcome_enabled": payload.auto_welcome_enabled,
+            "default_payment_days": payload.default_payment_days,
+        },
+    )
+    await db.commit()
+    return {"success": True, **cfg}
+
+
+@router.post("/send-payment-reminder")
+async def send_payment_reminder(
+    payload: PaymentReminderRequest,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_active_user),
+):
+    cfg_res = await db.execute(
+        select(Integration).where(
+            Integration.org_id == current_user.org_id,
+            Integration.provider == "email_automation",
+        )
+    )
+    cfg_row = cfg_res.scalar_one_or_none()
+    saved_cfg = cfg_row.config if cfg_row and isinstance(cfg_row.config, dict) else {}
+    default_days = int(saved_cfg.get("default_payment_days") or 7)
+    due = payload.payment_due_date or (
+        datetime.now(timezone.utc).date() + timedelta(days=default_days)
+    )
+    due_label = due.strftime("%B %d, %Y")
+
+    subject, body = build_auto_email_content(
+        message_type=payload.message_type,
+        client_name=payload.client_name,
+        plan_name=payload.plan_name,
+        amount_usd=payload.amount_usd,
+        payment_due_date=due_label,
+        custom_note=payload.custom_note,
+        saved_cfg=saved_cfg,
+    )
+
+    mailto_url = (
+        f"mailto:{quote(str(payload.client_email))}"
+        f"?subject={quote(subject)}&body={quote(body)}"
+    )
+    wa_digits = re.sub(r"\D+", "", payload.whatsapp_phone or "")
+    wa_url = (
+        f"https://wa.me/{wa_digits}?text={quote(body)}"
+        if wa_digits
+        else f"https://wa.me/?text={quote(body)}"
+    )
+
+    if not payload.send_gmail:
+        return {
+            "success": True,
+            "sent_via": "preview",
+            "to": str(payload.client_email),
+            "subject": subject,
+            "body": body,
+            "payment_due_date": due.isoformat(),
+            "payment_due_label": due_label,
+            "mailto_url": mailto_url,
+            "wa_url": wa_url,
+        }
+
+    ok, data = await send_via_tenant_gmail(
+        db=db,
+        org_id=current_user.org_id,
+        to=str(payload.client_email),
+        subject=subject,
+        body=body,
+    )
+    if not ok:
+        error = data.get("error", "GMAIL_SEND_FAILED")
+        code = (
+            status.HTTP_400_BAD_REQUEST
+            if error == "GMAIL_NOT_CONNECTED"
+            else status.HTTP_502_BAD_GATEWAY
+        )
+        raise HTTPException(status_code=code, detail=error)
+
+    await AuditService.record(
+        db=db,
+        org_id=current_user.org_id,
+        user_id=current_user.id,
+        action="SEND_PAYMENT_REMINDER",
+        entity_type="email",
+        entity_id=data.get("message_id"),
+        changes={
+            "to": str(payload.client_email),
+            "message_type": payload.message_type,
+            "payment_due_date": due.isoformat(),
+            "amount_usd": payload.amount_usd,
+        },
+    )
+    await db.commit()
+    return {
+        "success": True,
+        "sent_via": "gmail_oauth",
+        "to": str(payload.client_email),
+        "subject": subject,
+        "body": body,
+        "payment_due_date": due.isoformat(),
+        "payment_due_label": due_label,
+        "mailto_url": mailto_url,
+        "wa_url": wa_url,
+        **data,
+    }

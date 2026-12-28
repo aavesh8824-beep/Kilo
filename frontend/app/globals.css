@@ -11,6 +11,8 @@
 
 html {
   scroll-behavior: smooth;
+  overscroll-behavior-y: none;
+  -webkit-overflow-scrolling: touch;
 }
 
 body {
@@ -19,6 +21,11 @@ body {
   font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a, button {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Signature black -> royal purple -> neon lilac -> pale lavender-white canvas */
@@ -195,7 +202,7 @@ body {
 }
 
 .globe-drift {
-  animation: globeContinentsDrift 10s linear infinite;
+  animation: globeContinentsDrift 13s linear infinite;
   will-change: transform;
 }
 
@@ -478,7 +485,7 @@ body {
   height: 3px;
   background: linear-gradient(90deg, transparent 0%, #7c3aed 22%, #e879f9 42%, #ff2a55 58%, #facc15 78%, transparent 100%);
   background-size: 200% 100%;
-  animation: signalRailSlide 0.95s linear infinite;
+  animation: signalRailSlide 1.3s linear infinite;
   will-change: background-position;
 }
 
@@ -632,21 +639,21 @@ body {
 }
 
 .wheel-orbit {
-  animation: wheelSpin 14s linear infinite;
+  animation: wheelSpin 18s linear infinite;
   will-change: transform;
 }
 
 .wheel-orbit-reverse {
-  animation: wheelSpin 19s linear infinite reverse;
+  animation: wheelSpin 24s linear infinite reverse;
   will-change: transform;
 }
 
 .wheel-node-upright {
-  animation: wheelCounterSpin 14s linear infinite;
+  animation: wheelCounterSpin 18s linear infinite;
 }
 
 .wheel-node-upright-reverse {
-  animation: wheelCounterSpin 19s linear infinite reverse;
+  animation: wheelCounterSpin 24s linear infinite reverse;
 }
 
 .caption-word-active {

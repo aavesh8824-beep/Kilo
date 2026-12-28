@@ -172,9 +172,9 @@ export function SalesThreadGlobe({
       const globeR = Math.min(w, h) * 0.16
       const elapsedSec = prefersReduced ? 0 : (now - start) / 1000
 
-      // Match faster CSS wheel-orbit (14s CW) and wheel-orbit-reverse (19s CCW)
-      const innerSpin = (elapsedSec / 14) * Math.PI * 2
-      const outerSpin = -(elapsedSec / 19) * Math.PI * 2
+      // Match silky-smooth CSS wheel-orbit (18s CW) and wheel-orbit-reverse (24s CCW)
+      const innerSpin = (elapsedSec / 18) * Math.PI * 2
+      const outerSpin = -(elapsedSec / 24) * Math.PI * 2
 
       // Precompute live agent node coordinates
       const innerPts = INNER_RING.map((item) => {

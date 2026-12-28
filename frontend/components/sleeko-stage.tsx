@@ -17,6 +17,7 @@ import {
   Zap,
 } from "lucide-react"
 import { GrowthLogo } from "@/components/growth-logo"
+import { GoogleSignInButton } from "@/components/google-signin-button"
 import { VoiceCommandAgent } from "@/components/voice-command-agent"
 import { playStudioVoice, preloadStudioVoice, stopStudioVoice } from "@/lib/studioVoice"
 
@@ -606,17 +607,20 @@ export function SleekoStage() {
                 <p className="text-sm sm:text-base text-[#1F2937] max-w-md mb-7">
                   20% off your first 2 months in USD. Continue with Google, launch 4–20 AI agents, and install on mobile or desktop.
                 </p>
-                <div className="flex flex-wrap items-center justify-center gap-3">
+                <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 w-full max-w-lg">
+                  <div className="w-full sm:w-auto min-w-[230px]">
+                    <GoogleSignInButton plan="standard" label="Continue with Google" />
+                  </div>
                   <Link
-                    href="/signup?plan=standard"
-                    className="inline-flex items-center gap-1.5 px-7 py-3 rounded-full bg-[#6D28D9] text-white text-sm font-semibold shadow-lg hover:bg-[#5B21B6] transition"
+                    href="/login"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-xl bg-[#6D28D9] text-white text-sm font-semibold shadow-lg hover:bg-[#5B21B6] transition"
                   >
-                    <span>Continue With Google / Start Free</span>
+                    <span>Continue with Login</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
                     href="/#pricing"
-                    className="px-7 py-3 rounded-full bg-white text-[#111827] text-sm font-semibold shadow-md hover:bg-gray-50 transition"
+                    className="px-6 py-2.5 rounded-full bg-white/90 text-[#111827] text-xs font-semibold shadow-sm hover:bg-white transition"
                   >
                     See USD & Annual Pricing
                   </Link>
