@@ -192,14 +192,31 @@ export default function BillingPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {plans.map((plan) => {
                 const amount = cycle === "monthly" ? plan.price_monthly : plan.price_annual
+                const isSmallBiz = plan.id === "micro" || plan.id === "small" || plan.id === "growth_sb"
                 return (
-                  <div key={plan.id} className="glass rounded-2xl p-6 flex flex-col gap-4 border border-purple-400/25">
+                  <div
+                    key={plan.id}
+                    className={`glass rounded-2xl p-6 flex flex-col gap-4 border ${
+                      isSmallBiz ? "border-emerald-400/45" : "border-purple-400/35"
+                    }`}
+                  >
                     <div>
-                      <div className="text-xs uppercase tracking-wider text-purple-300 inline-flex items-center gap-1">
-                        <Sparkles className="w-3 h-3" />
-                        {plan.trial_days}-day trial • USD
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${
+                            isSmallBiz
+                              ? "bg-emerald-500/20 text-emerald-200 border border-emerald-400/40"
+                              : "bg-purple-500/25 text-purple-200 border border-purple-400/40"
+                          }`}
+                        >
+                          {isSmallBiz ? "Small Business" : "Big Business"}
+                        </span>
+                        <div className="text-[11px] uppercase tracking-wider text-purple-300 inline-flex items-center gap-1">
+                          <Sparkles className="w-3 h-3" />
+                          {plan.trial_days}-day trial
+                        </div>
                       </div>
-                      <h2 className="text-2xl font-bold mt-1">{plan.name}</h2>
+                      <h2 className="text-2xl font-bold mt-2">{plan.name}</h2>
                       <div className="text-3xl font-bold mt-2">
                         $
                         {(cycle === "monthly"

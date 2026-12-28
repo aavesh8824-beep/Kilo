@@ -249,6 +249,63 @@ export const dashboardApi = {
       }
     )
   },
+  getEmailAutoMessage() {
+    return apiFetch<{
+      auto_welcome_enabled: boolean
+      welcome_subject: string
+      welcome_body: string
+      payment_reminder_subject: string
+      payment_reminder_body: string
+      default_payment_days: number
+    }>("/google/auto-message")
+  },
+  saveEmailAutoMessage(payload: {
+    auto_welcome_enabled: boolean
+    welcome_subject: string
+    welcome_body: string
+    payment_reminder_subject: string
+    payment_reminder_body: string
+    default_payment_days: number
+  }) {
+    return apiFetch<{
+      success: boolean
+      auto_welcome_enabled: boolean
+      welcome_subject: string
+      welcome_body: string
+      payment_reminder_subject: string
+      payment_reminder_body: string
+      default_payment_days: number
+    }>("/google/auto-message", {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    })
+  },
+  sendPaymentReminder(payload: {
+    client_name: string
+    client_email: string
+    plan_name: string
+    amount_usd: number
+    payment_due_date?: string
+    whatsapp_phone?: string
+    message_type: "payment_due" | "welcome" | "followup" | "receipt"
+    custom_note?: string
+    send_gmail: boolean
+  }) {
+    return apiFetch<{
+      success: boolean
+      sent_via: string
+      to: string
+      subject: string
+      body: string
+      payment_due_date: string
+      payment_due_label: string
+      mailto_url: string
+      wa_url: string
+    }>("/google/send-payment-reminder", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    })
+  },
   createPayPalOrder(plan: string, billing_cycle: "monthly" | "annual") {
     return apiFetch<{ order_id: string; approve_url?: string }>(
       "/paypal/orders",

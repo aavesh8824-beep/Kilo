@@ -6,7 +6,10 @@ from app.database import get_db
 from app.schemas.lead import LeadCreate, LeadUpdate, LeadResponse, LeadScoreResponse
 from app.models.lead import Lead
 from app.auth.dependencies import get_current_active_user
+from datetime import datetime, timedelta, timezone
+from app.models import Integration
 from app.models.user import User
+from app.routers.google import build_auto_email_content, send_via_tenant_gmail
 from app.services.audit_service import AuditService
 from app.services.workflow_execution_service import WorkflowExecutionService
 from app.workers.tasks import process_workflow_task
@@ -64,6 +67,49 @@ async def create_lead(
                         "lead_id": lead.id,
                     },
                 )
+
+    # Best-effort auto-welcome email when tenant enabled email_automation
+    if lead.email:
+        try:
+            auto_res = await db.execute(
+                select(Integration).where(
+                    Integration.org_id == current_user.org_id,
+                    Integration.provider == "email_automation",
+                    Integration.status == "active",
+                )
+            )
+            auto_row = auto_res.scalar_one_or_none()
+            auto_cfg = (
+                auto_row.config
+                if auto_row and isinstance(auto_row.config, dict)
+                else {}
+            )
+            if auto_cfg.get("auto_welcome_enabled"):
+                due_days = int(auto_cfg.get("default_payment_days") or 7)
+                due_label = (
+                    datetime.now(timezone.utc).date() + timedelta(days=due_days)
+                ).strftime("%B %d, %Y")
+                client_name = f"{lead.first_name or ''} {lead.last_name or ''}".strip() or "there"
+                subj, body = build_auto_email_content(
+                    message_type="welcome",
+                    client_name=client_name,
+                    plan_name="GrowthAI Autonomous Workforce",
+                    amount_usd=1599.0,
+                    payment_due_date=due_label,
+                    saved_cfg=auto_cfg,
+                )
+                await send_via_tenant_gmail(
+                    db=db,
+                    org_id=current_user.org_id,
+                    to=str(lead.email),
+                    subject=subj,
+                    body=body,
+                )
+        except Exception:
+            logger.exception(
+                "Auto-welcome email failed (non-blocking)",
+                extra={"org_id": current_user.org_id, "lead_id": lead.id},
+            )
 
     return lead
 

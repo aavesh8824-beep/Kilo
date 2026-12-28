@@ -15,10 +15,13 @@ def test_billing_plans():
     assert response.status_code == 200
 
     plans = response.json()
-    assert len(plans) == 4
+    assert len(plans) == 7
 
     prices = {plan["id"]: plan["price_monthly"] for plan in plans}
 
+    assert prices["micro"] == 99.0
+    assert prices["small"] == 299.0
+    assert prices["growth_sb"] == 599.0
     assert prices["standard"] == 1999.0
     assert prices["premium"] == 2999.0
     assert prices["enterprise"] == 3999.0

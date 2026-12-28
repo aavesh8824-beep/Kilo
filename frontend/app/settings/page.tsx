@@ -53,6 +53,13 @@ export default function SettingsPage() {
   const [studioVoiceId, setStudioVoiceId] = useState<string>("en-US-AriaNeural")
   const [studioRate, setStudioRate] = useState<number>(2)
   const [testingVoice, setTestingVoice] = useState(false)
+  const [autoWelcomeEnabled, setAutoWelcomeEnabled] = useState(false)
+  const [welcomeSubject, setWelcomeSubject] = useState("Welcome to GrowthAI — Your AI Team Is Ready")
+  const [welcomeBody, setWelcomeBody] = useState("")
+  const [payRemSubject, setPayRemSubject] = useState("Payment Due Reminder — {{plan_name}} ({{amount_usd}} USD)")
+  const [payRemBody, setPayRemBody] = useState("")
+  const [defaultPayDays, setDefaultPayDays] = useState(7)
+  const [savingAutoEmail, setSavingAutoEmail] = useState(false)
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
@@ -73,10 +80,11 @@ export default function SettingsPage() {
         const vPrefs = loadStudioVoicePrefs()
         if (vPrefs.voiceId) setStudioVoiceId(vPrefs.voiceId)
         if (typeof vPrefs.ratePercent === "number") setStudioRate(vPrefs.ratePercent)
-        const [h, g, v] = await Promise.all([
+        const [h, g, v, em] = await Promise.all([
           dashboardApi.healthDetailed().catch(() => null),
           dashboardApi.googleStatus().catch(() => ({ connected: false, email: null })),
           dashboardApi.getByoVoice().catch(() => null),
+          dashboardApi.getEmailAutoMessage().catch(() => null),
         ])
         if (mounted) {
           setHealth(h)
@@ -87,6 +95,14 @@ export default function SettingsPage() {
             setVoiceNumber(v.phone_number || "")
             setVoiceSid(v.account_sid || "")
             setVoiceMasked(v.token_masked || "")
+          }
+          if (em) {
+            setAutoWelcomeEnabled(Boolean(em.auto_welcome_enabled))
+            setWelcomeSubject(em.welcome_subject || "")
+            setWelcomeBody(em.welcome_body || "")
+            setPayRemSubject(em.payment_reminder_subject || "")
+            setPayRemBody(em.payment_reminder_body || "")
+            setDefaultPayDays(Number(em.default_payment_days) || 7)
           }
         }
       } catch (err) {
@@ -259,6 +275,30 @@ export default function SettingsPage() {
       window.localStorage.setItem("growthai_niche", value)
     } catch {
       // ignore storage errors
+    }
+  }
+
+  async function handleSaveAutoEmail(event: FormEvent) {
+    event.preventDefault()
+    setSavingAutoEmail(true)
+    setMessage(null)
+    setError(null)
+    try {
+      await dashboardApi.saveEmailAutoMessage({
+        auto_welcome_enabled: autoWelcomeEnabled,
+        welcome_subject: welcomeSubject.trim() || "Welcome to GrowthAI",
+        welcome_body: welcomeBody.trim() || "Hi {{client_name}}, thank you for connecting with us!",
+        payment_reminder_subject: payRemSubject.trim() || "Payment Due Reminder — {{plan_name}}",
+        payment_reminder_body:
+          payRemBody.trim() ||
+          "Hi {{client_name}}, your payment of {{amount_usd}} USD is due on {{payment_due_date}}.",
+        default_payment_days: Math.max(1, Math.min(90, Number(defaultPayDays) || 7)),
+      })
+      setMessage("Auto-Message & Payment Due-Date settings saved!")
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Could not save auto-message settings")
+    } finally {
+      setSavingAutoEmail(false)
     }
   }
 
@@ -448,6 +488,83 @@ export default function SettingsPage() {
               </button>
             </form>
           )}
+        </section>
+
+        <section id="email-auto" className="glass rounded-2xl p-6 space-y-4 scroll-mt-24">
+          <div>
+            <h2 className="text-xl font-bold">Auto-Message &amp; Payment Due-Date Templates</h2>
+            <p className="text-xs text-gray-400 mt-1">
+              Automatically send welcome emails when new leads are saved in CRM, and customize payment-date reminders. Placeholders:{" "}
+              <code className="text-purple-200">{"{{client_name}}"}</code>,{" "}
+              <code className="text-purple-200">{"{{plan_name}}"}</code>,{" "}
+              <code className="text-purple-200">{"{{amount_usd}}"}</code>,{" "}
+              <code className="text-purple-200">{"{{payment_due_date}}"}</code>.
+            </p>
+          </div>
+          <form onSubmit={handleSaveAutoEmail} className="space-y-3">
+            <label className="flex items-center gap-2.5 text-sm text-purple-100 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={autoWelcomeEnabled}
+                onChange={(e) => setAutoWelcomeEnabled(e.target.checked)}
+                className="h-4 w-4 accent-purple-500"
+              />
+              <span>Auto-send Welcome Email via Gmail whenever a new Lead is added</span>
+            </label>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs text-gray-300 mb-1">Welcome Email Subject</label>
+                <input
+                  value={welcomeSubject}
+                  onChange={(e) => setWelcomeSubject(e.target.value)}
+                  className="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-xs text-white"
+                />
+                <label className="block text-xs text-gray-300 mt-2 mb-1">Welcome Auto-Message Body</label>
+                <textarea
+                  rows={4}
+                  value={welcomeBody}
+                  onChange={(e) => setWelcomeBody(e.target.value)}
+                  className="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-xs text-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-gray-300 mb-1">Payment Reminder Subject</label>
+                <input
+                  value={payRemSubject}
+                  onChange={(e) => setPayRemSubject(e.target.value)}
+                  className="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-xs text-white"
+                />
+                <label className="block text-xs text-gray-300 mt-2 mb-1">Payment Due-Date Body</label>
+                <textarea
+                  rows={4}
+                  value={payRemBody}
+                  onChange={(e) => setPayRemBody(e.target.value)}
+                  className="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-xs text-white"
+                />
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex items-center gap-2 text-xs text-gray-300">
+                <span>Default payment due in</span>
+                <input
+                  type="number"
+                  min={1}
+                  max={90}
+                  value={defaultPayDays}
+                  onChange={(e) => setDefaultPayDays(Number(e.target.value))}
+                  className="w-16 rounded-lg bg-white/5 border border-white/10 px-2 py-1.5 text-white text-center"
+                />
+                <span>days</span>
+              </div>
+              <button
+                type="submit"
+                disabled={savingAutoEmail}
+                className="px-5 py-2 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white text-xs font-semibold hover:opacity-90 disabled:opacity-50"
+              >
+                {savingAutoEmail ? "Saving..." : "Save Auto-Message Settings"}
+              </button>
+            </div>
+          </form>
         </section>
 
         <section id="voice" className="glass rounded-2xl p-6 space-y-4 scroll-mt-24">
