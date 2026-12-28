@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: "GrowthAI — Autonomous AI Workforce",
   description: "AI That Works. Systems That Evolve.",
   manifest: "/manifest.webmanifest",
+  verification: {
+    google: "gDjYaOckaHDxDg9nX8g3OcApuZVqTyY8o1TfUvX3reI",
+  },
   icons: {
     icon: [
       { url: "/icon.svg?v=7", type: "image/svg+xml" },
