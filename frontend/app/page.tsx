@@ -63,6 +63,9 @@ export default function HomePage() {
               <Link href="/#workforce" className="hover:text-white transition">20 AI Agents</Link>
               <Link href="/#pricing" className="hover:text-white transition">Pricing & Annual USD</Link>
               <Link href="/analyze" className="hover:text-white transition">Website Analyzer</Link>
+              <Link href="/solutions/dental-clinics" className="hover:text-white transition">For Dental Clinics</Link>
+              <Link href="/solutions/real-estate" className="hover:text-white transition">For Real Estate</Link>
+              <Link href="/solutions/ecommerce" className="hover:text-white transition">For E-Commerce</Link>
               <Link href="/dashboard" className="hover:text-white transition">Live Dashboard</Link>
             </div>
           </div>
