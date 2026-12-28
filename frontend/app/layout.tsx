@@ -4,12 +4,90 @@ import { I18nProvider } from "@/lib/i18n"
 import { PwaRegister } from "@/components/pwa-register"
 import { FloatingVoiceAgent } from "@/components/floating-voice-agent"
 
+const SITE_URL = "https://growthai.pages.dev"
+
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "GrowthAI",
+  url: SITE_URL,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web, iOS, Android (PWA)",
+  description:
+    "Autonomous AI Workforce with 20 specialized AI agents for small and scaling businesses — voice AI, Gmail OAuth outreach, 1-click WhatsApp links, CRM, lead scoring, and live website bottleneck scanning starting at $79/mo USD.",
+  offers: {
+    "@type": "AggregateOffer",
+    lowPrice: "79",
+    highPrice: "4799",
+    priceCurrency: "USD",
+    offerCount: "7",
+  },
+  featureList: [
+    "20 Autonomous AI Agents",
+    "1-Prompt AI Team Builder",
+    "21 Studio Neural Voices (10 languages)",
+    "Gmail OAuth Outreach & Payment Reminders",
+    "Website Intelligence Scanner",
+    "1-Click WhatsApp Follow-Up Links",
+  ],
+  publisher: {
+    "@type": "Organization",
+    name: "GrowthAI",
+    url: SITE_URL,
+    email: "grotheai20@gmail.com",
+    logo: `${SITE_URL}/icon-512.png`,
+  },
+}
+
 export const metadata: Metadata = {
-  title: "GrowthAI — Autonomous AI Workforce",
-  description: "AI That Works. Systems That Evolve.",
+  metadataBase: new URL(SITE_URL),
+  title: "GrowthAI — 20 Autonomous AI Agents for Business Growth",
+  description:
+    "Launch 1 to 20 AI agents in one prompt. Voice AI, Gmail outreach, WhatsApp links, CRM, lead scoring & website scanning for small and big businesses starting at $79/mo USD.",
+  keywords: [
+    "GrowthAI",
+    "AI agents for small business",
+    "autonomous AI workforce",
+    "AI sales agent",
+    "AI CRM automation",
+    "website audit AI",
+    "dental clinic AI automation",
+    "real estate AI leads",
+    "WhatsApp AI follow up",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "GrowthAI — 20 Autonomous AI Agents Starting at $79/mo",
+    description:
+      "Replace slow manual follow-ups with 20 AI agents. Built-in 1-Prompt AI Team Builder, Voice AI, Gmail OAuth, WhatsApp links & free website scanner.",
+    url: SITE_URL,
+    siteName: "GrowthAI",
+    type: "website",
+    locale: "en_US",
+    images: [
+      {
+        url: "/icon-512.png",
+        width: 512,
+        height: 512,
+        alt: "GrowthAI — Autonomous AI Workforce",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "GrowthAI — 20 Autonomous AI Agents Starting at $79/mo",
+    description:
+      "1 prompt launches your AI sales, email, WhatsApp & support team. Try free website scan today.",
+    images: ["/icon-512.png"],
+  },
   manifest: "/manifest.webmanifest",
   verification: {
     google: "gDjYaOckaHDxDg9nX8g3OcApuZVqTyY8o1TfUvX3reI",
+    other: {
+      "msvalidate.01": "54D5A4E5FB516B710CAC64CD76338E7D",
+    },
   },
   icons: {
     icon: [
@@ -32,6 +110,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+        />
         <I18nProvider>
           {children}
           <FloatingVoiceAgent />
