@@ -220,7 +220,7 @@ export default function DashboardPage() {
     )
   }
 
-  const isOwner = user?.role === "owner" || user?.role === "superadmin"
+  const isOwner = Boolean(user?.is_platform_owner)
 
   const kpis = [
     {
@@ -286,7 +286,7 @@ export default function DashboardPage() {
             <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-purple-100 border border-purple-200 px-3 py-1 text-xs font-semibold text-[#5B21B6]">
               <span>{user?.full_name || "Account"}</span>
               <span className="uppercase text-[10px] px-1.5 py-0.5 rounded-full bg-[#6D28D9] text-white">
-                {user?.role}
+                {isOwner ? "Owner" : "Member"}
               </span>
             </span>
             <button
@@ -316,7 +316,7 @@ export default function DashboardPage() {
               { href: "#sales-map", label: "Sales Map" },
               { href: "#ask-ai", label: "Ask AI" },
               { href: "#add-lead", label: "Add Lead" },
-              ...(isOwner || user?.role === "admin" ? [{ href: "#owner-tools", label: "Owner Tools" }] : []),
+              ...(isOwner ? [{ href: "#owner-tools", label: "Owner Tools" }] : []),
               { href: "#bonus-tools", label: "Free Tools" },
               { href: "#team", label: "20 Agents" },
             ].map((item) => (
@@ -615,7 +615,7 @@ export default function DashboardPage() {
           </div>
         </section>
 
-        {(isOwner || user?.role === "admin") && (
+        {isOwner && (
           <div id="owner-tools" className="scroll-mt-24">
             <OwnerCommandCenter />
           </div>

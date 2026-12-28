@@ -14,6 +14,7 @@ from app.config import settings
 from app.database import get_db
 from app.integrations.gateway import gateway as integration_gateway
 from app.models import Deal, Integration, Lead, Organization, Payment, User, Workflow
+from app.routers.auth import is_platform_owner
 from app.routers.google import send_via_tenant_gmail
 from app.services.website_analyzer import WebsiteAnalyzer
 
@@ -34,10 +35,10 @@ class AutopilotSetupRequest(BaseModel):
 
 
 def _require_owner(user: User) -> User:
-    if (user.role or "").lower() not in {"owner", "superadmin", "admin"}:
+    if not is_platform_owner(user):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Owner access required",
+            detail="Platform owner access required",
         )
     return user
 

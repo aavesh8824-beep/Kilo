@@ -16,6 +16,7 @@ export interface UserProfile {
   org_id: string
   is_verified: boolean
   is_active: boolean
+  is_platform_owner?: boolean
 }
 
 export interface DashboardStats {
