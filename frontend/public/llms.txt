@@ -3,8 +3,11 @@
 > GrowthAI is a multi-tenant Autonomous AI Workforce platform with 20 specialized AI agents, 21 Microsoft Neural Studio Voices, Gmail OAuth sending, Website Intelligence scanning, and USD pricing plans for both small and big businesses.
 
 ## Key Pages
-- [Home](https://growthai.pages.dev/): Interactive showcase, 20 AI agents, and USD pricing.
+- [Home](https://growthai.pages.dev/): Interactive showcase, 1-Prompt AI Team Builder, 20 AI agents, and USD pricing.
 - [Website Analyzer](https://growthai.pages.dev/analyze): Scan any public website or store for CTAs, contact links, bottlenecks, and AI opportunities.
+- [AI for Dental Clinics](https://growthai.pages.dev/solutions/dental-clinics): Patient lead follow-up, Gmail confirmations, and 1-click WhatsApp reminders starting at $239/mo promo.
+- [AI for Real Estate](https://growthai.pages.dev/solutions/real-estate): Buyer lead scoring, CRM, proposal PDFs, and WhatsApp follow-ups starting at $479/mo promo.
+- [AI for E-Commerce Stores](https://growthai.pages.dev/solutions/ecommerce): Store bottleneck scan, marketing copy, and WhatsApp order follow-ups starting at $479/mo promo.
 - [Billing & Plans](https://growthai.pages.dev/billing): Small Business ($79-$479/mo promo) and Big Business ($1,599-$4,799/mo promo) USD plans via PayPal and Razorpay.
 - [Dashboard](https://growthai.pages.dev/dashboard): Authenticated CRM, leads, AI agent chat, live sales globe, and bonus growth tools.
 - [Sign In](https://growthai.pages.dev/login): 1-click Google Sign-In or email/password authentication.
