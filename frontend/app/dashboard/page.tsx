@@ -266,11 +266,14 @@ export default function DashboardPage() {
       {/* Crisp High-Contrast Sticky Header */}
       <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-purple-200/80 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-4 sm:gap-6 min-w-0">
-            <Link href="/" className="shrink-0">
+          <div className="flex items-center gap-3 sm:gap-6 min-w-0">
+            <Link href="/" className="shrink-0" aria-label="Go to GrowthAI Homepage">
               <GrowthLogo size={26} darkText />
             </Link>
             <nav className="hidden md:flex items-center gap-5 text-sm font-medium text-[#4C1D95]">
+              <Link href="/" className="hover:text-[#7C3AED] transition font-semibold">
+                Home
+              </Link>
               <Link href="/analyze" className="hover:text-[#7C3AED] transition">
                 Scan Website
               </Link>
@@ -281,6 +284,12 @@ export default function DashboardPage() {
                 Settings
               </Link>
             </nav>
+            <Link
+              href="/"
+              className="md:hidden shrink-0 rounded-full border border-purple-200 bg-purple-50 px-3 py-1 text-xs font-bold text-[#4C1D95]"
+            >
+              Home
+            </Link>
           </div>
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-purple-100 border border-purple-200 px-3 py-1 text-xs font-semibold text-[#5B21B6]">

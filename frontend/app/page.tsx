@@ -6,10 +6,12 @@ import { AgentsGrid } from "@/components/agents-grid"
 import { Pricing } from "@/components/pricing"
 import { GrowthLogo } from "@/components/growth-logo"
 import { CinematicBgCanvas } from "@/components/cinematic-bg-canvas"
+import { LogoIntroSplash } from "@/components/logo-intro-splash"
 
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-[#FAF5FF] text-[#111827]">
+      <LogoIntroSplash />
       {/* Signature black -> royal purple -> neon lilac -> lavender-white showcase wrapper with rich cinematic FX */}
       <div className="sleeko-canvas">
         <Navigation />

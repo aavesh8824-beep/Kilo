@@ -76,7 +76,41 @@ export class ApiError extends Error {
   }
 }
 
-async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
+let refreshInFlight: Promise<boolean> | null = null
+
+async function tryRefreshSession(): Promise<boolean> {
+  if (refreshInFlight) return refreshInFlight
+  refreshInFlight = (async () => {
+    try {
+      const res = await fetch(`${getApiBase()}/auth/refresh`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        cache: "no-store",
+        body: JSON.stringify({}),
+      })
+      return res.ok
+    } catch {
+      return false
+    } finally {
+      refreshInFlight = null
+    }
+  })()
+  return refreshInFlight
+}
+
+const NO_REFRESH_PATHS = new Set([
+  "/auth/login",
+  "/auth/register",
+  "/auth/refresh",
+  "/auth/logout",
+])
+
+async function apiFetch<T>(
+  path: string,
+  init: RequestInit = {},
+  allowRetry = true
+): Promise<T> {
   const headers = new Headers(init.headers)
   if (init.body && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json")
@@ -88,6 +122,13 @@ async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
     credentials: "include",
     cache: "no-store",
   })
+
+  if (response.status === 401 && allowRetry && !NO_REFRESH_PATHS.has(path)) {
+    const refreshed = await tryRefreshSession()
+    if (refreshed) {
+      return apiFetch<T>(path, init, false)
+    }
+  }
 
   if (!response.ok) {
     let message = `Request failed (${response.status})`
