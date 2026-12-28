@@ -57,6 +57,7 @@ export const DEFAULT_VOICE_BY_LANG: Record<string, string> = {
 }
 
 const blobUrlCache = new Map<string, string>()
+const inFlightRequests = new Map<string, Promise<string>>()
 let activeAudio: HTMLAudioElement | null = null
 let activeRequestId = 0
 
@@ -133,41 +134,52 @@ async function fetchStudioAudioUrl(
     return cached
   }
 
-  const controller = new AbortController()
-  const timer = window.setTimeout(() => controller.abort(), 9000)
-  try {
-    const res = await fetch(`${getApiBase()}/voice/tts`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        text: text.trim().slice(0, 600),
-        lang: chosenLang,
-        voice: chosenVoice,
-        rate_percent: chosenRate,
-        pitch_hz: chosenPitch,
-      }),
-      signal: controller.signal,
-    })
-    if (!res.ok) {
-      throw new Error(`TTS HTTP ${res.status}`)
-    }
-    const blob = await res.blob()
-    if (!blob.size) {
-      throw new Error("Empty audio")
-    }
-    const url = URL.createObjectURL(blob)
-    blobUrlCache.set(key, url)
-    while (blobUrlCache.size > MAX_BLOB_CACHE) {
-      const oldestKey = blobUrlCache.keys().next().value
-      if (!oldestKey) break
-      const oldestUrl = blobUrlCache.get(oldestKey)
-      blobUrlCache.delete(oldestKey)
-      if (oldestUrl) URL.revokeObjectURL(oldestUrl)
-    }
-    return url
-  } finally {
-    window.clearTimeout(timer)
+  const inFlight = inFlightRequests.get(key)
+  if (inFlight) {
+    return inFlight
   }
+
+  const requestPromise = (async () => {
+    const controller = new AbortController()
+    const timer = window.setTimeout(() => controller.abort(), 9000)
+    try {
+      const res = await fetch(`${getApiBase()}/voice/tts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: text.trim().slice(0, 600),
+          lang: chosenLang,
+          voice: chosenVoice,
+          rate_percent: chosenRate,
+          pitch_hz: chosenPitch,
+        }),
+        signal: controller.signal,
+      })
+      if (!res.ok) {
+        throw new Error(`TTS HTTP ${res.status}`)
+      }
+      const blob = await res.blob()
+      if (!blob.size) {
+        throw new Error("Empty audio")
+      }
+      const url = URL.createObjectURL(blob)
+      blobUrlCache.set(key, url)
+      while (blobUrlCache.size > MAX_BLOB_CACHE) {
+        const oldestKey = blobUrlCache.keys().next().value
+        if (!oldestKey) break
+        const oldestUrl = blobUrlCache.get(oldestKey)
+        blobUrlCache.delete(oldestKey)
+        if (oldestUrl) URL.revokeObjectURL(oldestUrl)
+      }
+      return url
+    } finally {
+      window.clearTimeout(timer)
+      inFlightRequests.delete(key)
+    }
+  })()
+
+  inFlightRequests.set(key, requestPromise)
+  return requestPromise
 }
 
 export function stopStudioVoice(): void {

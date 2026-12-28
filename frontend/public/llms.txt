@@ -1,0 +1,20 @@
+# GrowthAI
+
+> GrowthAI is a multi-tenant Autonomous AI Workforce platform with 20 specialized AI agents, 21 Microsoft Neural Studio Voices, Gmail OAuth sending, Website Intelligence scanning, and USD pricing plans for both small and big businesses.
+
+## Key Pages
+- [Home](https://growthai.pages.dev/): Interactive showcase, 20 AI agents, and USD pricing.
+- [Website Analyzer](https://growthai.pages.dev/analyze): Scan any public website or store for CTAs, contact links, bottlenecks, and AI opportunities.
+- [Billing & Plans](https://growthai.pages.dev/billing): Small Business ($79-$479/mo promo) and Big Business ($1,599-$4,799/mo promo) USD plans via PayPal and Razorpay.
+- [Dashboard](https://growthai.pages.dev/dashboard): Authenticated CRM, leads, AI agent chat, live sales globe, and bonus growth tools.
+- [Sign In](https://growthai.pages.dev/login): 1-click Google Sign-In or email/password authentication.
+- [Sign Up](https://growthai.pages.dev/signup): Create a new GrowthAI workspace.
+- [Privacy Policy](https://growthai.pages.dev/privacy): Data privacy and Google OAuth usage details.
+- [Terms of Service](https://growthai.pages.dev/terms): Platform terms and USD billing policy.
+
+## Pricing (USD)
+- **Small Business (Short Access):** Mini Starter ($79 promo / $99 mo, 1 agent), Small Biz ($239 promo / $299 mo, 2 agents), Growth Lite ($479 promo / $599 mo, 3 agents).
+- **Big Business (Full Access):** Standard ($1,599 promo / $1,999 mo, 4 agents), Premium ($2,399 promo / $2,999 mo, 7 agents), Enterprise ($3,199 promo / $3,999 mo, 13 agents), Autonomous ($4,799 promo / $5,999 mo, 20 agents).
+
+## Contact
+- Support Email: grotheai20@gmail.com

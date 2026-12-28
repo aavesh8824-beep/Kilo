@@ -194,7 +194,7 @@ export function SleekoStage() {
         return
       }
       const idx = TABS.findIndex((t) => t.id === tabId)
-      if (idx < TABS.length - 1) {
+      if (idx < TABS.length - 1 && startedOnceRef.current) {
         const nextId = TABS[idx + 1].id
         preloadStudioVoice(VOICE_SCRIPT[nextId], "en", INTRO_VOICE_ID)
       }
@@ -239,7 +239,6 @@ export function SleekoStage() {
   useEffect(() => {
     startCaptionCycle("intro")
     preloadStudioVoice(VOICE_SCRIPT.intro, "en", INTRO_VOICE_ID)
-    preloadStudioVoice(VOICE_SCRIPT.problem, "en", INTRO_VOICE_ID)
 
     const tryAutoSpeak = () => {
       if (startedOnceRef.current || mutedRef.current) return
@@ -638,10 +637,10 @@ export function SleekoStage() {
                   {captionWords.map((word, idx) => (
                     <span
                       key={`${idx}-${word}`}
-                      className={`inline-block mr-1 transition-all duration-150 ${
+                      className={`inline-block mr-1 font-semibold transition-colors duration-150 ${
                         idx <= wordIndex
-                          ? "caption-word-active font-semibold"
-                          : "text-purple-200/45"
+                          ? "caption-word-active"
+                          : "text-purple-100/80"
                       }`}
                     >
                       {word}

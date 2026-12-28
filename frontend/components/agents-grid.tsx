@@ -251,6 +251,7 @@ export function AgentsGrid() {
                   </span>
                   <Link
                     href={`/billing?agent=${encodeURIComponent(agent.id)}`}
+                    aria-label={`Hire ${agent.name} (${agent.category})`}
                     className="text-xs font-bold text-[#6D28D9] hover:text-[#FF2A55] transition"
                   >
                     Hire →
