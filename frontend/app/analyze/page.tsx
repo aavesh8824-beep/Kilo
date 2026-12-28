@@ -35,7 +35,7 @@ export default function AnalyzePage() {
   }
 
   return (
-    <main className="min-h-screen bg-obsidian flex flex-col">
+    <main className="min-h-screen bg-obsidian text-white flex flex-col">
       <Navigation />
       <div className="max-w-4xl w-full mx-auto px-6 pt-28 pb-16">
         <h1 className="text-4xl font-bold mb-3">Website Intelligence</h1>

@@ -421,7 +421,7 @@ export function SleekoStage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.28, ease: "easeOut" }}
-                className="mesh-pastel flex-1 flex flex-col items-center justify-center px-6 pt-10 pb-20 text-center relative overflow-hidden"
+                className="mesh-pastel flex-1 flex flex-col items-center justify-center px-5 sm:px-6 pt-8 sm:pt-10 pb-4 sm:pb-24 text-center relative overflow-hidden"
               >
                 <OrbitingPhones />
 
@@ -475,20 +475,14 @@ export function SleekoStage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.28, ease: "easeOut" }}
-                className="wireframe-grid flex-1 flex flex-col items-center justify-center px-6 pt-12 pb-20 text-center relative"
+                className="wireframe-grid flex-1 flex flex-col items-center justify-center px-6 pt-10 pb-4 sm:pb-24 text-center relative"
               >
-                <div className="w-full max-w-3xl flex items-center justify-between text-4xl sm:text-6xl md:text-7xl font-medium text-[#2E1065] tracking-wide mb-8 select-none">
-                  <span>S</span>
-                  <span>i</span>
-                  <span>m</span>
-                  <span className="w-6 sm:w-12" />
-                  <span>p</span>
-                  <span>l</span>
-                  <span>e</span>
+                <div className="text-4xl sm:text-6xl md:text-7xl font-bold text-[#2E1065] tracking-[0.22em] mb-6 select-none">
+                  Simple
                 </div>
                 <p className="text-base sm:text-lg font-medium text-[#2E1065] max-w-xl mb-6">
                   Other agencies charge <span className="font-bold text-[#6D28D9]">$1,500+/mo</span> for a single AI bot.
-                  GrowthAI replaces manual chasing with <span className="font-bold">4–20 real agents</span> in one workspace.
+                  GrowthAI gives you <span className="font-bold">1–20 real agents</span> starting at <span className="font-bold text-emerald-700">$79/mo</span>.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl w-full text-left">
                   {[
@@ -629,8 +623,8 @@ export function SleekoStage() {
             )}
           </AnimatePresence>
 
-          {/* BEAUTIFUL LIVE ANIMATED KARAOKE CAPTIONS BAR */}
-          <div className="pointer-events-none absolute inset-x-4 bottom-3.5 z-20 flex justify-center">
+          {/* BEAUTIFUL LIVE ANIMATED KARAOKE CAPTIONS BAR — sits cleanly below pills on mobile (zero overlap!) */}
+          <div className="pointer-events-none relative px-3.5 pb-3.5 pt-2 sm:p-0 sm:absolute sm:inset-x-4 sm:bottom-3.5 z-20 flex justify-center">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}
@@ -661,7 +655,7 @@ export function SleekoStage() {
         </motion.div>
 
         {/* Exact 4 Bottom Progress Tabs */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 mt-4 sm:mt-5 pr-0">
           {TABS.map((tab) => {
             const active = activeTab === tab.id
             return (
