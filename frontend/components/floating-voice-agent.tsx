@@ -3,7 +3,7 @@
 import { FormEvent, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { MessageSquare, Mic, MicOff, Send, Volume2, VolumeX, X } from "lucide-react"
-import { getApiBase } from "@/lib/api"
+import { ApiError, dashboardApi, getApiBase } from "@/lib/api"
 import { smartLocalIntent } from "@/components/voice-command-agent"
 import { detectVoiceLang, playStudioVoice, stopStudioVoice } from "@/lib/studioVoice"
 
@@ -59,6 +59,37 @@ export function FloatingVoiceAgent() {
     setMessages((prev) => [...prev, { role: "user", text: clean }])
     setBusy(true)
     try {
+      // Live in-chat website scan when user says "scan growthai" or "scan https://..."
+      const low = clean.toLowerCase()
+      const explicitUrl = clean.match(/https?:\/\/[^\s"'<>]+/i)?.[0]
+      const wantsScan = /\b(scan|analyze)\b/.test(low) && (Boolean(explicitUrl) || low.includes("growthai") || low.includes("website") || low.includes("site"))
+      if (wantsScan && (explicitUrl || low.includes("growthai"))) {
+        const target = explicitUrl || "https://growthai.pages.dev/"
+        try {
+          const scan = await dashboardApi.analyzeWebsite(target)
+          const contactCount = scan.contact_methods?.length ?? 0
+          const bCount = scan.bottlenecks?.length ?? 0
+          const summary = `Live scan complete for ${scan.business_name || target}: ${scan.page_count} pages, ${scan.ctas.length} CTAs, ${contactCount} contact channel${contactCount === 1 ? "" : "s"}, and ${bCount === 0 ? "0 major bottlenecks!" : `${bCount} bottleneck(s): ${scan.bottlenecks[0]}`}`
+          const line: ChatLine = {
+            role: "ai",
+            text: summary,
+            actionLabel: "Open Full Analyzer Report",
+            actionUrl: "/analyze",
+          }
+          setMessages((prev) => [...prev, line])
+          speak(summary)
+          return
+        } catch (scanErr) {
+          if (scanErr instanceof ApiError && scanErr.status === 401) {
+            const msg = "Sign in first so I can run a live website scan for you — or open Analyze Website."
+            setMessages((prev) => [...prev, { role: "ai", text: msg, actionLabel: "Sign In", actionUrl: "/login" }])
+            speak(msg)
+            return
+          }
+          // fall through to AI concierge if scan fails
+        }
+      }
+
       const controller = new AbortController()
       const timer = window.setTimeout(() => controller.abort(), 5000)
       const res = await fetch(`${getApiBase()}/agents/public-command`, {
