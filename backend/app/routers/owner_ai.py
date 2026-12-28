@@ -53,16 +53,16 @@ def _utc_now() -> datetime:
 
 def _recommend_plan_from_prompt(prompt: str) -> tuple[str, list[str]]:
     p = prompt.lower()
-    agents = ["AI Lead Intelligence", "AI Sales", "AI Email", "AI CRM"]
-    plan = "standard"
-    if any(k in p for k in ["voice", "call", "phone", "whatsapp", "24/7", "support", "reception"]):
-        agents.extend(["AI Voice", "AI WhatsApp", "AI Appointment"])
-        plan = "premium"
-    if any(k in p for k in ["agency", "team", "enterprise", "multi", "scale", "marketing", "review"]):
-        agents.extend(["AI Marketing", "AI Follow-up", "AI Review Manager", "AI Analytics"])
-        plan = "enterprise"
-    if any(re.search(rf"\b{re.escape(k)}\b", p) for k in ["everything", "autonomous", "all agents", "full workforce", "white label", "ai ceo"]):
-        agents = [
+    # Check Small Business / local / solo intent first when no enterprise scale keywords are present
+    big_intent = any(
+        k in p for k in ["agency", "enterprise", "multi-team", "multi team", "white label", "whitelabel", "20 agents", "all agents", "autonomous", "ai ceo", "full workforce"]
+    )
+    small_intent = any(
+        k in p for k in ["clinic", "salon", "shop", "store", "local", "solo", "small", "dentist", "cafe", "bakery", "coaching", "tuition", "1 agent", "2 agents", "3 agents", "mini", "starter"]
+    )
+
+    if any(re.search(rf"\b{re.escape(k)}\b", p) for k in ["everything", "autonomous", "all agents", "full workforce", "white label", "ai ceo", "20 agents"]):
+        return "autonomous", [
             "AI CEO",
             "AI Orchestrator",
             "AI Sales",
@@ -72,7 +72,22 @@ def _recommend_plan_from_prompt(prompt: str) -> tuple[str, list[str]]:
             "AI Lead Intelligence",
             "AI CRM",
         ]
-        plan = "autonomous"
+
+    if small_intent and not big_intent:
+        if any(k in p for k in ["1 agent", "solo", "just reply", "basic", "mini"]):
+            return "micro", ["AI Support"]
+        if any(k in p for k in ["marketing", "follow-up", "follow up", "scan", "proposal", "3 agents", "ecommerce", "e-commerce", "store"]):
+            return "growth_sb", ["AI Sales", "AI Email", "AI Follow-up"]
+        return "small", ["AI Sales", "AI WhatsApp"]
+
+    agents = ["AI Lead Intelligence", "AI Sales", "AI Email", "AI CRM"]
+    plan = "standard"
+    if any(k in p for k in ["voice", "call", "phone", "whatsapp", "24/7", "support", "reception", "ecommerce", "e-commerce", "store"]):
+        agents.extend(["AI Voice", "AI WhatsApp", "AI Appointment"])
+        plan = "premium"
+    if any(k in p for k in ["agency", "team", "enterprise", "multi", "scale", "marketing", "review"]):
+        agents.extend(["AI Marketing", "AI Follow-up", "AI Review Manager", "AI Analytics"])
+        plan = "enterprise"
     # deduplicate preserving order
     seen = set()
     unique = []

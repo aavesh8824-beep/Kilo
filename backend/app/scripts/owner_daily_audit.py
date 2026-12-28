@@ -48,9 +48,18 @@ async def _send_whatsapp_cloud_text(to_digits: str, message: str) -> bool:
 
 async def run_daily_owner_audit() -> dict:
     async with async_session_factory() as db:
-        owner = (await db.execute(select(User).where(User.role == "owner"))).scalars().first()
+        owner = None
+        owner_email = (settings.OWNER_EMAIL or "").strip().lower()
+        if owner_email:
+            owner = (
+                await db.execute(select(User).where(User.email == owner_email))
+            ).scalar_one_or_none()
         if owner is None:
-            return {"ok": False, "error": "OWNER_NOT_FOUND"}
+            owner = (
+                await db.execute(select(User).where(User.role == "superadmin"))
+            ).scalars().first()
+        if owner is None:
+            return {"ok": False, "error": "PLATFORM_OWNER_NOT_FOUND"}
 
         try:
             await db.execute(text("SELECT 1"))
