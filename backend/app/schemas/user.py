@@ -40,6 +40,7 @@ class UserResponse(BaseModel):
     role: str
     org_id: str
     is_verified: bool
+    is_platform_owner: bool = False
     last_login: Optional[datetime] = None
     created_at: datetime
 

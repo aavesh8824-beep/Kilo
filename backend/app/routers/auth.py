@@ -417,11 +417,21 @@ async def logout(
     return None
 
 
+def is_platform_owner(user: User) -> bool:
+    """Strictly identifies the real GrowthAI platform owner (never a random customer org owner)."""
+    if (user.role or "").strip().lower() == "superadmin":
+        return True
+    owner_email = (settings.OWNER_EMAIL or "").strip().lower()
+    user_email = (user.email or "").strip().lower()
+    return bool(owner_email and user_email and user_email == owner_email)
+
+
 @router.get("/me", response_model=UserResponse)
 async def get_me(
     current_user: User = Depends(get_current_active_user),
 ):
-    return UserResponse.model_validate(current_user)
+    data = UserResponse.model_validate(current_user)
+    return data.model_copy(update={"is_platform_owner": is_platform_owner(current_user)})
 
 
 @router.post("/change-password")

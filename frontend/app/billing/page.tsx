@@ -31,7 +31,7 @@ export default function BillingPage() {
       .catch(() => setError("Could not load live plans from backend API."))
   }, [])
 
-  const isOwner = user?.role === "owner" || user?.role === "superadmin"
+  const isOwner = Boolean(user?.is_platform_owner)
 
   async function handleCheckout(planId: string, provider: "paypal" | "razorpay") {
     setFeedback(null)
@@ -70,12 +70,12 @@ export default function BillingPage() {
     <main className="min-h-screen bg-obsidian text-white">
       <Navigation />
       <div className="max-w-7xl mx-auto px-6 pt-28 pb-16 space-y-8">
-        {checkingUser && plans.length === 0 ? (
+        {checkingUser ? (
           <LoadingPanel
             title="Loading Plans & Access..."
-            subtitle="Verifying Owner status & live USD pricing"
+            subtitle="Verifying account & live USD pricing"
           />
-        ) : !checkingUser && isOwner ? (
+        ) : isOwner ? (
           <section className="cine-laser-gold">
             <div className="rounded-[24px] bg-gradient-to-br from-[#230B4E] via-[#14062E] to-[#080214] p-8 sm:p-10 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
@@ -140,7 +140,7 @@ export default function BillingPage() {
 
               <p className="text-xs text-purple-200/70 inline-flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                Regular customers still see the standard USD plans ($1,599–$4,799/mo promo &amp; annual USD) when they sign in.
+                Regular customers still see all Small Business ($79–$479/mo promo) &amp; Big Business ($1,599–$4,799/mo promo &amp; annual USD) plans when they sign in.
               </p>
             </div>
           </section>

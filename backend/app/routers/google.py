@@ -463,11 +463,13 @@ async def google_callback(
             )
             db.add(org)
             await db.flush()
+            owner_email = (settings.OWNER_EMAIL or "").strip().lower()
+            assigned_role = "superadmin" if (owner_email and user_email == owner_email) else "admin"
             user = User(
                 email=user_email,
                 hashed_password=hash_password(secrets.token_urlsafe(32)),
                 full_name=full_name,
-                role="owner",
+                role=assigned_role,
                 org_id=org.id,
             )
             db.add(user)
