@@ -365,7 +365,7 @@ export function Pricing() {
                   type="button"
                   onClick={() => setSegment(tab.id as "all" | "small" | "big")}
                   className={`px-3 py-1.5 rounded-full text-xs font-bold transition ${
-                    segment === tab.id ? "bg-emerald-600 text-white shadow-sm" : "text-emerald-900 hover:bg-emerald-100"
+                    segment === tab.id ? "bg-emerald-700 text-white shadow-sm" : "text-emerald-900 hover:bg-emerald-100"
                   }`}
                 >
                   {tab.label}

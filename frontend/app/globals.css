@@ -116,8 +116,8 @@ a, button {
 }
 
 @keyframes statusShimmer {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
+  0% { transform: translate3d(-120%, 0, 0) skewX(-20deg); }
+  100% { transform: translate3d(240%, 0, 0) skewX(-20deg); }
 }
 
 @keyframes marqueeLeft {
@@ -424,14 +424,14 @@ a, button {
 
 /* Heavy Agent Card & Payment/Pricing Animation Suite (60fps GPU) */
 @keyframes signalRailSlide {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% { transform: translate3d(-60%, 0, 0); }
+  100% { transform: translate3d(160%, 0, 0); }
 }
 
 @keyframes agentDotPing {
-  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 42, 85, 0.75); }
-  70% { transform: scale(1.15); box-shadow: 0 0 0 7px rgba(255, 42, 85, 0); }
-  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 42, 85, 0); }
+  0% { transform: scale(1); opacity: 1; }
+  70% { transform: scale(1.28); opacity: 0.65; }
+  100% { transform: scale(1); opacity: 1; }
 }
 
 @keyframes agentTileWave {
@@ -483,14 +483,25 @@ a, button {
   left: 0;
   right: 0;
   height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.agent-signal-rail::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 65%;
   background: linear-gradient(90deg, transparent 0%, #7c3aed 22%, #e879f9 42%, #ff2a55 58%, #facc15 78%, transparent 100%);
-  background-size: 200% 100%;
+  transform: translate3d(-60%, 0, 0);
   animation: signalRailSlide 1.3s linear infinite;
-  will-change: background-position;
+  will-change: transform;
 }
 
 .agent-live-dot {
-  animation: agentDotPing 0.78s ease-out infinite;
+  box-shadow: 0 0 6px rgba(255, 42, 85, 0.55);
+  animation: agentDotPing 0.9s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 .agent-tile-wave {
@@ -569,7 +580,8 @@ a, button {
 @media (max-width: 767px) {
   .cine-card-agent::after,
   .agent-tile-wave,
-  .agent-signal-rail,
+  .agent-signal-rail::before,
+  .badge-shimmer::after,
   .btn-sheen::after,
   .backend-scanline,
   .aurora-orb-a,
@@ -662,8 +674,8 @@ a, button {
 }
 
 @keyframes beamSweep {
-  0% { left: -14%; }
-  100% { left: 108%; }
+  0% { transform: translate3d(-60%, 0, 0); }
+  100% { transform: translate3d(60%, 0, 0); }
 }
 
 @keyframes slowSpin {
@@ -788,22 +800,25 @@ a, button {
     linear-gradient(180deg, #5d91b8 0%, #8cb7d4 52%, #dce9f2 100%);
 }
 
-/* Sweeping glowing purple-white vertical energy beam inside active tab */
+/* Sweeping glowing purple-white vertical energy beam inside active tab (GPU transform) */
 .tab-beam {
   position: absolute;
   top: -12%;
   bottom: -12%;
-  width: 24px;
+  left: 0;
+  right: 0;
   background: linear-gradient(
     90deg,
-    transparent 0%,
-    rgba(168, 85, 247, 0.85) 35%,
-    rgba(255, 255, 255, 0.99) 50%,
-    rgba(168, 85, 247, 0.85) 65%,
-    transparent 100%
+    transparent 42%,
+    rgba(168, 85, 247, 0.75) 47%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(168, 85, 247, 0.75) 53%,
+    transparent 58%
   );
-  filter: blur(2px);
+  transform: translate3d(-60%, 0, 0);
   animation: beamSweep 1.35s linear infinite;
+  will-change: transform;
+  pointer-events: none;
 }
 
 .spin-slow {
@@ -820,11 +835,25 @@ a, button {
   animation: eqBar 0.42s ease-in-out infinite;
 }
 
-/* Animated pill shimmer replacing boring green dots */
+/* Animated pill shimmer replacing boring green dots (GPU transform sheen) */
 .badge-shimmer {
-  background: linear-gradient(90deg, #ede9fe, #f5f3ff, #e0e7ff, #ede9fe);
-  background-size: 200% 100%;
-  animation: statusShimmer 1.35s linear infinite;
+  position: relative;
+  overflow: hidden;
+  background: #f5f3ff;
+}
+
+.badge-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(196, 181, 253, 0.55), transparent);
+  transform: translate3d(-120%, 0, 0) skewX(-20deg);
+  animation: statusShimmer 1.6s linear infinite;
+  pointer-events: none;
+  will-change: transform;
 }
 
 /* Keep dark-theme compatibility classes for /login, /signup, /dashboard, /settings, /billing, /analyze */
