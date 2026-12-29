@@ -576,8 +576,12 @@ a, button {
   contain-intrinsic-size: 0 750px;
 }
 
-/* Mobile 60fps boost: eliminate heavy concurrent infinite animations on phone GPUs */
+/* Mobile 60fps boost: eliminate heavy concurrent infinite animations & prevent blank scroll voids on phone GPUs */
 @media (max-width: 767px) {
+  .below-fold-perf {
+    content-visibility: visible;
+    contain-intrinsic-size: none;
+  }
   .cine-card-agent::after,
   .agent-tile-wave,
   .agent-signal-rail::before,
