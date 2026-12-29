@@ -3,4 +3,4 @@ Allow: /
 Disallow: /dashboard
 Disallow: /settings
 
-Sitemap: https://growthai.pages.dev/sitemap.xml
+Sitemap: https://revpilothq.pages.dev/sitemap.xml

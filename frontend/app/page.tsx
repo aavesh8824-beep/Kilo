@@ -4,7 +4,7 @@ import { Navigation } from "@/components/navigation"
 
 export const metadata: Metadata = {
   alternates: {
-    canonical: "https://growthai.pages.dev/",
+    canonical: "https://revpilothq.pages.dev/",
   },
 }
 import { SleekoStage } from "@/components/sleeko-stage"

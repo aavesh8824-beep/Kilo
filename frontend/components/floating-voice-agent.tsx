@@ -64,7 +64,7 @@ export function FloatingVoiceAgent() {
       const explicitUrl = clean.match(/https?:\/\/[^\s"'<>]+/i)?.[0]
       const wantsScan = /\b(scan|analyze)\b/.test(low) && (Boolean(explicitUrl) || low.includes("growthai") || low.includes("website") || low.includes("site"))
       if (wantsScan && (explicitUrl || low.includes("growthai"))) {
-        const target = explicitUrl || "https://growthai.pages.dev/"
+        const target = explicitUrl || "https://revpilothq.pages.dev/"
         try {
           const scan = await dashboardApi.analyzeWebsite(target)
           const contactCount = scan.contact_methods?.length ?? 0

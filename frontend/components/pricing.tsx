@@ -157,7 +157,7 @@ const SMALL_DETAILS = [
   { label: "Small Business Access", value: "$79.20–$479.20/mo (Promo)", note: "1–3 agents · focused short access" },
   { label: "Big Business Access", value: "$1,599.20–$4,799.20/mo (Promo)", note: "4–20 agents · full autonomy & voice" },
   { label: "Membership Club", value: "$150/mo · $700/6mo · $1,000/yr", note: "Templates, playbooks & early drops" },
-  { label: "Checkout Options", value: "PayPal & Razorpay (USD)", note: "Includes auto payment-date reminders" },
+  { label: "Checkout Options", value: "PayPal (USD)", note: "Card coming soon · 7-day refund" },
 ]
 
 function PlanCard({
@@ -538,7 +538,7 @@ export function Pricing() {
             {[
               { title: "Auto-Message & Pay Dates", desc: "Gmail welcome replies & exact payment due reminders" },
               { title: "Auto Proposal PDF", desc: "Instant branded USD PDF + Gmail delivery" },
-              { title: "WhatsApp + Payment Link", desc: "1-click wa.me + PayPal/Razorpay USD link" },
+              { title: "WhatsApp + Payment Link", desc: "1-click wa.me + PayPal USD link" },
               { title: "Browser Voice + BYO Phone", desc: "Unlimited Studio Neural Voices ($0)" },
             ].map((b) => (
               <div key={b.title} className="cine-card-agent rounded-xl p-3.5 shadow-sm">

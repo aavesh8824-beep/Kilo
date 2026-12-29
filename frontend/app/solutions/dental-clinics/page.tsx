@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     title: "AI Agents for Dental Clinics — RevPilot",
     description:
       "Stop losing new patient bookings. AI Sales + Email + WhatsApp reminder workflows built for dental clinics & med spas.",
-    url: "https://growthai.pages.dev/solutions/dental-clinics",
+    url: "https://revpilothq.pages.dev/solutions/dental-clinics",
   },
 }
 

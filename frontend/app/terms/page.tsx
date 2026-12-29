@@ -6,7 +6,7 @@ export const metadata = {
   title: "Terms of Service — RevPilot",
   description: "Terms and conditions for using RevPilot Autonomous AI Workforce, USD billing plans, 7-day trials, refunds, and connected integrations.",
   alternates: {
-    canonical: "https://growthai.pages.dev/terms",
+    canonical: "https://revpilothq.pages.dev/terms",
   },
 }
 
@@ -37,7 +37,7 @@ export default function TermsPage() {
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Terms of Service</h1>
           <p className="text-xs text-[#6B7280]">Last updated: December 29, 2026</p>
           <p className="text-sm text-[#374151] leading-relaxed">
-            By accessing or using RevPilot (<span className="font-semibold text-[#1E0A5E]">https://growthai.pages.dev</span>), you agree to these Terms of Service. Please read them carefully before creating a workspace.
+            By accessing or using RevPilot (<span className="font-semibold text-[#1E0A5E]">https://revpilothq.pages.dev</span>), you agree to these Terms of Service. Please read them carefully before creating a workspace.
           </p>
         </div>
 
@@ -59,7 +59,7 @@ export default function TermsPage() {
           <section className="space-y-2">
             <h2 className="text-lg font-bold text-[#1E0A5E]">3. USD Plans, One-Time Period Billing &amp; 7-Day Refund Policy</h2>
             <ul className="list-disc list-inside space-y-1.5">
-              <li>All paid plans and Membership Club tiers are billed strictly in <strong>United States Dollars (USD)</strong> through supported payment providers (PayPal / Razorpay).</li>
+              <li>All paid plans and Membership Club tiers are billed strictly in <strong>United States Dollars (USD)</strong> through supported payment providers (PayPal USD; card checkout options coming soon).</li>
               <li><strong>No Surprise Auto-Charges:</strong> Each checkout processes a single payment for that billing period (monthly or annual). We send optional reminders before your next period ends so you decide whether to renew.</li>
               <li><strong>7-Day Refund Guarantee:</strong> Initial paid orders are eligible for a full refund within <strong>7 calendar days of purchase</strong> if you are not satisfied or experience technical issues preventing core use. Simply email <a href="mailto:supportrevpilot@gmail.com" className="text-[#6D28D9] font-semibold hover:underline">supportrevpilot@gmail.com</a> with your order ID.</li>
               <li>Launch promotional discounts (20% off your first 2 monthly billing periods) apply automatically at checkout as displayed on the <Link href="/billing" className="text-[#6D28D9] font-semibold hover:underline">Billing page</Link>.</li>

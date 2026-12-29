@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description:
     "Transparent Small Business and Big Business USD pricing plans with 20% off your first 2 monthly billing periods and 7-day refund guarantee.",
   alternates: {
-    canonical: "https://growthai.pages.dev/billing",
+    canonical: "https://revpilothq.pages.dev/billing",
   },
 }
 

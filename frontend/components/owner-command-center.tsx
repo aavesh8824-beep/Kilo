@@ -101,7 +101,7 @@ export function OwnerCommandCenter() {
     setErr(null)
     setMsg(null)
     try {
-      const res = await dashboardApi.analyzeWebsite("https://growthai.pages.dev/")
+      const res = await dashboardApi.analyzeWebsite("https://revpilothq.pages.dev/")
       setSelfScan(res)
       const note = `RevPilot self-scan finished. Found ${res.ctas.length} call-to-actions, ${res.bottlenecks.length} bottlenecks, and ${res.opportunities.length} upgrade opportunities.`
       setMsg(note)

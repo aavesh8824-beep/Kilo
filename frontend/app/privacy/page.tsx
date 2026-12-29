@@ -6,7 +6,7 @@ export const metadata = {
   title: "Privacy Policy — RevPilot",
   description: "How RevPilot handles your account data, Google OAuth Gmail connection, browser chat storage, and USD billing securely.",
   alternates: {
-    canonical: "https://growthai.pages.dev/privacy",
+    canonical: "https://revpilothq.pages.dev/privacy",
   },
 }
 
@@ -48,7 +48,7 @@ export default function PrivacyPage() {
               <li><strong>Account details:</strong> Name, email address, organization name, and hashed password (if using email sign-in).</li>
               <li><strong>CRM &amp; workspace data:</strong> Leads, contacts, deals, notes, and workflows you explicitly save inside your workspace.</li>
               <li><strong>Website scan input:</strong> Public URLs you submit to the Website Intelligence analyzer.</li>
-              <li><strong>Billing records:</strong> Subscription tier, billing cycle, and payment confirmation status in USD (card numbers are processed directly by PayPal or Razorpay, never stored on our servers).</li>
+              <li><strong>Billing records:</strong> Subscription tier, billing cycle, and payment confirmation status in USD (card numbers are processed directly by PayPal (and future card providers), never stored on our servers).</li>
             </ul>
           </section>
 
@@ -69,7 +69,7 @@ export default function PrivacyPage() {
           <section className="space-y-2">
             <h2 className="text-lg font-bold text-[#1E0A5E]">2b. AI Processing &amp; Third-Party Providers</h2>
             <p>
-              Prompts you submit to AI agents are processed through our configured AI inference gateway (OpenAI-compatible LLM provider), database (Neon PostgreSQL), cache (Redis), hosting (Cloudflare Pages &amp; Render), and payment processors (PayPal / Razorpay). We do not use your private workspace records to train public AI models.
+              Prompts you submit to AI agents are processed through our configured AI inference gateway (OpenAI-compatible LLM provider), database (Neon PostgreSQL), cache (Redis), hosting (Cloudflare Pages &amp; Render), and payment processors (PayPal USD; future card providers when enabled). We do not use your private workspace records to train public AI models.
             </p>
           </section>
 
@@ -102,7 +102,7 @@ export default function PrivacyPage() {
                 supportrevpilot@gmail.com
               </a>
               . Updated versions of this policy will always be posted at{" "}
-              <span className="font-semibold text-[#1E0A5E]">https://growthai.pages.dev/privacy</span> with the revised date above.
+              <span className="font-semibold text-[#1E0A5E]">https://revpilothq.pages.dev/privacy</span> with the revised date above.
             </p>
           </section>
         </div>

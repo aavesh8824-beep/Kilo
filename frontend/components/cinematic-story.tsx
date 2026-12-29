@@ -68,7 +68,7 @@ const FAQS = [
   },
   {
     q: "What currency is billing in?",
-    a: "Every plan and Membership Club tier is billed strictly in USD ($), with PayPal and Razorpay USD checkout options.",
+    a: "Every plan and Membership Club tier is billed strictly in USD ($), via PayPal (USD) checkout — card / Razorpay coming soon.",
   },
   {
     q: "Can I install RevPilot on my phone like an app?",

@@ -40,7 +40,7 @@ const COMPARE_BEATS = [
  *   flying crystal shards and slams together magnetically with dual energy shockwaves & specular flare.
  * - Act 2 (2.05–8.1s): Ultra-clean top stage with ONE luminous glass showcase box animating
  *   GIANT kinetic comparison captions (Other Companies vs. RevPilot).
- * - Video replay URL: https://growthai.pages.dev/?intro=1
+ * - Video replay URL: https://revpilothq.pages.dev/?intro=1
  */
 export function LogoIntroSplash() {
   const [visible, setVisible] = useState(false)
@@ -337,7 +337,7 @@ export function LogoIntroSplash() {
                   className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-[36px] sm:rounded-[42px]"
                 >
                   <img
-                    src="/growthai-logo.jpg?v=9"
+                    src="/revpilot-logo.jpg?v=10"
                     alt="RevPilot Apex HD Emblem"
                     width={180}
                     height={180}

@@ -1,51 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0B2A4A"/>
-      <stop offset="48%" stop-color="#061426"/>
-      <stop offset="100%" stop-color="#042622"/>
-    </linearGradient>
-    <radialGradient id="aura1" cx="20%" cy="18%" r="65%">
-      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.45"/>
+    <linearGradient id="rpBg" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#08162A"/>
+      <stop offset="100%" stop-color="#041218"/>
+    </radialGradient>
+    <radialGradient id="rpSky" cx="20%" cy="18%" r="62%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.46"/>
       <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="aura2" cx="84%" cy="84%" r="65%">
+    <radialGradient id="rpEm" cx="80%" cy="82%" r="62%">
       <stop offset="0%" stop-color="#10B981" stop-opacity="0.42"/>
       <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="auraGold" cx="50%" cy="46%" r="36%">
-      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="leftBlade" x1="18" y1="78" x2="52" y2="16" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1D4ED8"/>
-      <stop offset="45%" stop-color="#0EA5E9"/>
-      <stop offset="82%" stop-color="#38BDF8"/>
+    <linearGradient id="rpStroke" x1="24" y1="78" x2="76" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
       <stop offset="100%" stop-color="#F0F9FF"/>
     </linearGradient>
-    <linearGradient id="rightBlade" x1="82" y1="78" x2="48" y2="16" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#047857"/>
-      <stop offset="48%" stop-color="#10B981"/>
-      <stop offset="84%" stop-color="#34D399"/>
-      <stop offset="100%" stop-color="#ECFDF5"/>
-    </linearGradient>
-    <linearGradient id="coreL" x1="38" y1="68" x2="50" y2="38" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#CBD5E1"/>
-      <stop offset="100%" stop-color="#FFFFFF"/>
-    </linearGradient>
-    <linearGradient id="coreR" x1="62" y1="68" x2="50" y2="38" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#D97706"/>
-      <stop offset="55%" stop-color="#FBBF24"/>
-      <stop offset="100%" stop-color="#FEF9C3"/>
+    <linearGradient id="rpLeg" x1="48" y1="53" x2="72" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
     </linearGradient>
   </defs>
-  <rect width="100" height="100" rx="22" fill="url(#bg)"/>
-  <rect width="100" height="100" rx="22" fill="url(#aura1)"/>
-  <rect width="100" height="100" rx="22" fill="url(#aura2)"/>
-  <rect width="100" height="100" rx="22" fill="url(#auraGold)"/>
+  <rect width="100" height="100" rx="22" fill="url(#rpBg)"/>
+  <rect width="100" height="100" rx="22" fill="url(#rpSky)"/>
+  <rect width="100" height="100" rx="22" fill="url(#rpEm)"/>
+  <circle cx="50" cy="50" r="36" stroke="#BAE6FD" stroke-opacity="0.14" stroke-width="0.9"/>
   <rect x="1" y="1" width="98" height="98" rx="21" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.2"/>
-  <path d="M50 15L19 77H34.5L50 43.5V15Z" fill="url(#leftBlade)"/>
-  <path d="M50 15L81 77H65.5L50 43.5V15Z" fill="url(#rightBlade)"/>
-  <path d="M50 49L39 74L50 67.5V49Z" fill="url(#coreL)"/>
-  <path d="M50 49L61 74L50 67.5V49Z" fill="url(#coreR)"/>
+  <path d="M31 75V28H54C61.5 28 68 33.6 68 40.5C68 47.4 61.5 53 54 53H39.5" stroke="url(#rpStroke)" stroke-width="8.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M51.5 54.5L69.8 74.8" stroke="url(#rpLeg)" stroke-width="8.8" stroke-linecap="round"/>
+  <path d="M59 29.1A13.5 12.5 0 0 1 67.6 38.4" stroke="#FDE047" stroke-width="2.2" stroke-linecap="round"/>
 </svg>

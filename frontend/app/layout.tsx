@@ -4,7 +4,7 @@ import { I18nProvider } from "@/lib/i18n"
 import { PwaRegister } from "@/components/pwa-register"
 import { FloatingVoiceAgent } from "@/components/floating-voice-agent"
 
-const SITE_URL = "https://growthai.pages.dev"
+const SITE_URL = "https://revpilothq.pages.dev"
 
 const JSON_LD = {
   "@context": "https://schema.org",
@@ -35,7 +35,7 @@ const JSON_LD = {
     name: "RevPilot",
     url: SITE_URL,
     email: "supportrevpilot@gmail.com",
-    logo: `${SITE_URL}/icon-512.png?v=9`,
+    logo: `${SITE_URL}/icon-512.png?v=10`,
   },
 }
 
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/icon-512.png?v=9",
+        url: "/icon-512.png?v=10",
         width: 512,
         height: 512,
         alt: "RevPilot — Autonomous AI Workforce",
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
     title: "RevPilot — 20 Autonomous AI Agents Starting at $79/mo",
     description:
       "1 prompt launches your AI sales, email, WhatsApp & support team. Try free website scan today.",
-    images: ["/icon-512.png?v=9"],
+    images: ["/icon-512.png?v=10"],
   },
   manifest: "/manifest.webmanifest",
   verification: {
@@ -88,12 +88,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/icon.svg?v=9", type: "image/svg+xml" },
-      { url: "/icon-192.png?v=9", sizes: "192x192", type: "image/png" },
-      { url: "/icon-512.png?v=9", sizes: "512x512", type: "image/png" },
+      { url: "/icon.svg?v=10", type: "image/svg+xml" },
+      { url: "/icon-192.png?v=10", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png?v=10", sizes: "512x512", type: "image/png" },
     ],
-    shortcut: "/icon-192.png?v=9",
-    apple: "/icon-192.png?v=9",
+    shortcut: "/icon-192.png?v=10",
+    apple: "/icon-192.png?v=10",
   },
 }
 
