@@ -382,7 +382,7 @@ export function Pricing() {
   }, [])
 
   return (
-    <section id="pricing" className="below-fold-perf relative z-10 px-5 py-20 scroll-mt-20 bg-white/75 border-t border-[#EDE9FE]">
+    <section id="pricing" className="below-fold-perf relative z-10 px-5 py-20 scroll-mt-20 bg-white/80 border-t border-cyan-100">
       <div className="max-w-5xl mx-auto">
         {/* Limited-Time Sale Banner */}
         <motion.div
@@ -390,7 +390,7 @@ export function Pricing() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-8 rounded-2xl banner-shimmer p-4 sm:px-6 text-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-[0_14px_38px_rgba(109,40,217,0.3)]"
+          className="mb-8 rounded-2xl banner-shimmer p-4 sm:px-6 text-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-[0_14px_38px_rgba(14,165,233,0.28)]"
         >
           <div className="flex items-center gap-2.5 text-sm font-semibold">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/15 shrink-0 agent-orb-icon">
@@ -408,11 +408,11 @@ export function Pricing() {
 
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
           <div>
-            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#6D28D9] mb-1.5">
-              <Sparkles className="w-3.5 h-3.5" />
+            <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0284C7] mb-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-[#10B981]" />
               Small Business &amp; Big Business Plans (USD)
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#1E0A5E]">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#061426]">
               Simple pricing for every business size.
             </h2>
           </div>

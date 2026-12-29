@@ -378,12 +378,40 @@ _BAD_PRODUCT_TOKENS = (
     "contact us",
     "follow us",
     "english",
+    "scroll to preview",
+    "skip to content",
+    "powered by",
+    "click here",
+    "learn more",
+    "get started",
+    "sign in",
+    "sign up",
+    "try for free",
+    "start free trial",
+    "no login needed",
+    "watch demo",
+    "see pricing",
+    "view pricing",
+    "book a call",
+    "voice prompt",
+    "preview each chapter",
+    "free live preview",
+    "autonomous revenue",
 )
 
 
 def _clean_product_label(raw: str, business_name: Optional[str] = None) -> Optional[str]:
     clean = " ".join(raw.replace("\\u0026", "&").replace("\\/", "/").split()).strip(" -|•,:")
     if len(clean) < 12 or len(clean) > 120:
+        return None
+    # Skip UI directional / helper prompts (e.g. "Scroll to preview each chapter ↓")
+    if any(arrow in clean for arrow in ("↓", "→", "←", "↑", "▸", "▾", "❯")):
+        return None
+    # Skip trailing em-dash / incomplete clause fragments (e.g. "20 AI agent roles powered by 12 live tools —")
+    if raw.strip().endswith(("—", "–", "...", "…")):
+        return None
+    # Skip full marketing tagline sentences (6+ words ending with a period or exclamation mark)
+    if clean.endswith((".", "!")) and len(clean.split()) >= 6:
         return None
     low = clean.lower()
     if business_name and low == business_name.strip().lower():
