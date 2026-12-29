@@ -3,7 +3,13 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { GrowthLogo } from "@/components/growth-logo"
-import { authApi, UserProfile } from "@/lib/api"
+import {
+  ApiError,
+  AUTH_CHANGE_EVENT,
+  authApi,
+  getCachedUser,
+  UserProfile,
+} from "@/lib/api"
 import { LANGUAGES, LanguageCode, useI18n } from "@/lib/i18n"
 
 export function Navigation() {
@@ -13,16 +19,30 @@ export function Navigation() {
 
   useEffect(() => {
     let active = true
+    const cached = getCachedUser()
+    if (cached) setUser(cached)
+
+    const onAuthChange = (event: Event) => {
+      if (!active) return
+      const next = (event as CustomEvent<UserProfile | null>).detail ?? null
+      setUser(next)
+    }
+    window.addEventListener(AUTH_CHANGE_EVENT, onAuthChange)
+
     authApi
       .me()
       .then((me) => {
         if (active) setUser(me)
       })
-      .catch(() => {
-        if (active) setUser(null)
+      .catch((err) => {
+        if (!active) return
+        if (err instanceof ApiError && err.status === 401) {
+          setUser(null)
+        }
       })
     return () => {
       active = false
+      window.removeEventListener(AUTH_CHANGE_EVENT, onAuthChange)
     }
   }, [])
 

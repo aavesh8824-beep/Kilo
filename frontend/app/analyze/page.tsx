@@ -1,17 +1,52 @@
 "use client"
 
-import { FormEvent, useState } from "react"
+import { FormEvent, useEffect, useState } from "react"
 import Link from "next/link"
 import { ArrowRight, Globe, Mail, MessageCircle, Phone, Sparkles } from "lucide-react"
 import { Navigation } from "@/components/navigation"
 import { LoadingPanel } from "@/components/loading-panel"
-import { ApiError, dashboardApi, WebsiteAnalysisResult } from "@/lib/api"
+import {
+  ApiError,
+  AUTH_CHANGE_EVENT,
+  authApi,
+  dashboardApi,
+  getCachedUser,
+  UserProfile,
+  WebsiteAnalysisResult,
+} from "@/lib/api"
 
 export default function AnalyzePage() {
   const [url, setUrl] = useState("")
+  const [user, setUser] = useState<UserProfile | null>(null)
   const [result, setResult] = useState<WebsiteAnalysisResult | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    const cached = getCachedUser()
+    if (cached) setUser(cached)
+    const onAuthChange = (event: Event) => {
+      if (!active) return
+      setUser((event as CustomEvent<UserProfile | null>).detail ?? null)
+    }
+    window.addEventListener(AUTH_CHANGE_EVENT, onAuthChange)
+    authApi
+      .me()
+      .then((me) => {
+        if (active) setUser(me)
+      })
+      .catch((err) => {
+        if (!active) return
+        if (err instanceof ApiError && err.status === 401) {
+          setUser(null)
+        }
+      })
+    return () => {
+      active = false
+      window.removeEventListener(AUTH_CHANGE_EVENT, onAuthChange)
+    }
+  }, [])
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
@@ -43,17 +78,31 @@ export default function AnalyzePage() {
           Enter any public website or e-commerce store URL to scan CTAs, buttons, WhatsApp/email/phone channels, structured data, bottlenecks, and AI automation opportunities.
         </p>
 
-        <div className="mb-6 rounded-xl border border-cyan-400/25 bg-cyan-500/10 px-4 py-3 text-xs sm:text-sm text-cyan-100 flex flex-wrap items-center justify-between gap-3">
-          <span>
-            Free live scan included with any free GrowthAI account — 1-click Google Sign-In takes ~5 seconds.
-          </span>
-          <Link
-            href="/login"
-            className="shrink-0 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 px-3.5 py-1 text-xs font-semibold text-white transition"
-          >
-            Sign In Free →
-          </Link>
-        </div>
+        {user ? (
+          <div className="mb-6 rounded-xl border border-emerald-400/25 bg-emerald-500/10 px-4 py-3 text-xs sm:text-sm text-emerald-100 flex flex-wrap items-center justify-between gap-3">
+            <span>
+              Signed in as <strong className="text-white">{user.email}</strong> — ready to run live AI website scans.
+            </span>
+            <Link
+              href="/dashboard"
+              className="shrink-0 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 px-3.5 py-1 text-xs font-semibold text-white transition"
+            >
+              Dashboard →
+            </Link>
+          </div>
+        ) : (
+          <div className="mb-6 rounded-xl border border-cyan-400/25 bg-cyan-500/10 px-4 py-3 text-xs sm:text-sm text-cyan-100 flex flex-wrap items-center justify-between gap-3">
+            <span>
+              Free live scan included with any free GrowthAI account — 1-click Google Sign-In takes ~5 seconds.
+            </span>
+            <Link
+              href="/login"
+              className="shrink-0 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 px-3.5 py-1 text-xs font-semibold text-white transition"
+            >
+              Sign In Free →
+            </Link>
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="glass rounded-2xl p-6 flex flex-col md:flex-row gap-4 mb-8">
           <input
