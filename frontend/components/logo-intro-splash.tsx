@@ -34,12 +34,12 @@ const COMPARE_BEATS = [
 ]
 
 /**
- * Cinema-grade 8.2s 60fps GPU GrowthAI Apex Delta Logo Intro (Zero Purple!):
+ * Cinema-grade 8.2s 60fps GPU RevPilot Apex Delta Logo Intro (Zero Purple!):
  * - Multi-tone luxury backdrop: Midnight Carbon-Navy + Electric Sapphire-Cyan + Rich Emerald + Gold sparks.
  * - Act 1 (0–1.95s): The BRAND-NEW solid Apex Delta logo starts shattered into 6 razor-sharp
  *   flying crystal shards and slams together magnetically with dual energy shockwaves & specular flare.
  * - Act 2 (2.05–8.1s): Ultra-clean top stage with ONE luminous glass showcase box animating
- *   GIANT kinetic comparison captions (Other Companies vs. GrowthAI).
+ *   GIANT kinetic comparison captions (Other Companies vs. RevPilot).
  * - Video replay URL: https://growthai.pages.dev/?intro=1
  */
 export function LogoIntroSplash() {
@@ -95,7 +95,7 @@ export function LogoIntroSplash() {
             background:
               "linear-gradient(135deg, #071E36 0%, #030A16 48%, #042220 100%)",
           }}
-          aria-label="GrowthAI Apex Logo Animation"
+          aria-label="RevPilot Apex Logo Animation"
           role="presentation"
         >
           {/* Multi-tone dynamic moving aurora spotlights (Cyan + Emerald + Warm Gold) */}
@@ -338,7 +338,7 @@ export function LogoIntroSplash() {
                 >
                   <img
                     src="/growthai-logo.jpg?v=9"
-                    alt="GrowthAI Apex HD Emblem"
+                    alt="RevPilot Apex HD Emblem"
                     width={180}
                     height={180}
                     className="h-full w-full object-cover"
@@ -375,9 +375,9 @@ export function LogoIntroSplash() {
                 className="mt-4 text-center"
               >
                 <div className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-                  Growth
+                  Rev
                   <span className="bg-gradient-to-r from-[#38BDF8] via-[#34D399] to-[#FDE68A] bg-clip-text text-transparent">
-                    AI
+                    Pilot
                   </span>
                 </div>
               </motion.div>

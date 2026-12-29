@@ -14,7 +14,7 @@ export function Hero() {
 
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.08] mb-5">
           Run your entire business with{" "}
-          <span className="text-sky-400">GrowthAI</span>
+          <span className="text-sky-400">RevPilot</span>
         </h1>
 
         <p className="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto mb-8 leading-relaxed">

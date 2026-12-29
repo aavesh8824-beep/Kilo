@@ -6,9 +6,9 @@ export function Solution() {
   return (
     <section className="py-24 px-6">
       <div className="max-w-5xl mx-auto text-center">
-        <h2 className="text-4xl font-bold mb-8">The GrowthAI Solution</h2>
+        <h2 className="text-4xl font-bold mb-8">The RevPilot Solution</h2>
         <p className="text-xl text-gray-300 mb-12">
-          GrowthAI is not a chatbot. It is an autonomous AI workforce and business operating system
+          RevPilot is not a chatbot. It is an autonomous AI workforce and business operating system
           that observes, understands, recommends, builds, deploys, acts, verifies, measures, optimizes, and evolves.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

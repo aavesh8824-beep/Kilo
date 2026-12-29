@@ -4,7 +4,7 @@ export default function AppLoading() {
   return (
     <LoadingPanel
       fullScreen
-      title="Loading GrowthAI..."
+      title="Loading RevPilot..."
       subtitle="Launching autonomous AI workforce"
     />
   )

@@ -9,7 +9,7 @@ const SITE_URL = "https://growthai.pages.dev"
 const JSON_LD = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "GrowthAI",
+  name: "RevPilot",
   url: SITE_URL,
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web, iOS, Android (PWA)",
@@ -32,7 +32,7 @@ const JSON_LD = {
   ],
   publisher: {
     "@type": "Organization",
-    name: "GrowthAI",
+    name: "RevPilot",
     url: SITE_URL,
     email: "grotheai20@gmail.com",
     logo: `${SITE_URL}/icon-512.png?v=9`,
@@ -41,11 +41,11 @@ const JSON_LD = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "GrowthAI — 20 Autonomous AI Agents for Business Growth",
+  title: "RevPilot — 20 Autonomous AI Agents for Business Growth",
   description:
     "Launch 1 to 20 AI agents in one prompt. Voice AI, Gmail outreach, WhatsApp links, CRM, lead scoring & website scanning for small and big businesses starting at $79/mo USD.",
   keywords: [
-    "GrowthAI",
+    "RevPilot",
     "AI agents for small business",
     "autonomous AI workforce",
     "AI sales agent",
@@ -56,11 +56,11 @@ export const metadata: Metadata = {
     "WhatsApp AI follow up",
   ],
   openGraph: {
-    title: "GrowthAI — 20 Autonomous AI Agents Starting at $79/mo",
+    title: "RevPilot — 20 Autonomous AI Agents Starting at $79/mo",
     description:
       "Replace slow manual follow-ups with 20 AI agents. Built-in 1-Prompt AI Team Builder, Voice AI, Gmail OAuth, WhatsApp links & free website scanner.",
     url: SITE_URL,
-    siteName: "GrowthAI",
+    siteName: "RevPilot",
     type: "website",
     locale: "en_US",
     images: [
@@ -68,13 +68,13 @@ export const metadata: Metadata = {
         url: "/icon-512.png?v=9",
         width: 512,
         height: 512,
-        alt: "GrowthAI — Autonomous AI Workforce",
+        alt: "RevPilot — Autonomous AI Workforce",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "GrowthAI — 20 Autonomous AI Agents Starting at $79/mo",
+    title: "RevPilot — 20 Autonomous AI Agents Starting at $79/mo",
     description:
       "1 prompt launches your AI sales, email, WhatsApp & support team. Try free website scan today.",
     images: ["/icon-512.png?v=9"],

@@ -6,7 +6,7 @@ export function Control() {
   return (
     <section className="py-24 px-6">
       <div className="max-w-5xl mx-auto text-center">
-        <h2 className="text-4xl font-bold mb-8">GrowthAI Control</h2>
+        <h2 className="text-4xl font-bold mb-8">RevPilot Control</h2>
         <p className="text-xl text-gray-300 mb-12">
           Owner/admin dashboard with real backend-backed views for system health, users, organizations,
           agents, billing, subscriptions, revenue, audit logs, integrations, AI runtime, queues, database health,

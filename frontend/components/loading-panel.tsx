@@ -9,7 +9,7 @@ interface LoadingPanelProps {
 }
 
 export function LoadingPanel({
-  title = "Loading GrowthAI...",
+  title = "Loading RevPilot...",
   subtitle = "Syncing live AI agents & workspace",
   fullScreen = false,
 }: LoadingPanelProps) {

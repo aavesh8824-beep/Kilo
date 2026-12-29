@@ -48,7 +48,7 @@ export function PwaRegister() {
   return (
     <div className="fixed bottom-4 right-4 z-50 glass rounded-2xl px-4 py-3 flex items-center gap-3 shadow-2xl border border-cyan/40 max-w-xs">
       <div className="flex-1 min-w-0">
-        <div className="text-xs font-semibold text-white">Install GrowthAI App</div>
+        <div className="text-xs font-semibold text-white">Install RevPilot App</div>
         <div className="text-[11px] text-gray-300">Add to phone or desktop home screen.</div>
       </div>
       <button

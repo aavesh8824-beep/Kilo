@@ -8,7 +8,7 @@ export function WebsiteIntelligence() {
       <div className="max-w-5xl mx-auto text-center">
         <h2 className="text-4xl font-bold mb-8">Website Intelligence</h2>
         <p className="text-xl text-gray-300 mb-12">
-          Enter your website URL and GrowthAI will analyze your business, extract intelligence,
+          Enter your website URL and RevPilot will analyze your business, extract intelligence,
           and recommend the perfect AI workforce.
         </p>
         <div className="glass rounded-2xl p-8 max-w-2xl mx-auto">

@@ -215,7 +215,7 @@ export default function DashboardPage() {
     return (
       <LoadingPanel
         fullScreen
-        title="Loading GrowthAI Workspace..."
+        title="Loading RevPilot Workspace..."
         subtitle="Syncing live AI agents, CRM & revenue globe"
       />
     )
@@ -268,7 +268,7 @@ export default function DashboardPage() {
       <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-purple-200/80 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 sm:gap-6 min-w-0">
-            <Link href="/" className="shrink-0" aria-label="Go to GrowthAI Homepage">
+            <Link href="/" className="shrink-0" aria-label="Go to RevPilot Homepage">
               <GrowthLogo size={26} darkText />
             </Link>
             <nav className="hidden md:flex items-center gap-5 text-sm font-medium text-[#4C1D95]">

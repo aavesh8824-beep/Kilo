@@ -1,7 +1,7 @@
 {
-  "name": "GrowthAI — Autonomous AI Workforce",
-  "short_name": "GrowthAI",
-  "description": "AI That Works. Systems That Evolve. Install GrowthAI on desktop or mobile.",
+  "name": "RevPilot — Autonomous AI Workforce",
+  "short_name": "RevPilot",
+  "description": "AI That Works. Systems That Evolve. Install RevPilot on desktop or mobile.",
   "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",

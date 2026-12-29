@@ -36,7 +36,7 @@ export function FloatingVoiceAgent() {
   const [messages, setMessages] = useState<ChatLine[]>([
     {
       role: "ai",
-      text: "Hi! I am your GrowthAI Studio Voice Agent. Ask me about our 20 AI Agents, USD Pricing, Dashboard, Settings, or scan any website.",
+      text: "Hi! I am your RevPilot Studio Voice Agent. Ask me about our 20 AI Agents, USD Pricing, Dashboard, Settings, or scan any website.",
     },
   ])
   const recRef = useRef<SpeechRecLike | null>(null)
@@ -168,7 +168,7 @@ export function FloatingVoiceAgent() {
             <div className="flex items-center gap-2">
               <Mic className="w-4 h-4 text-white" />
               <span className="text-sm font-bold">
-                {speaking ? "Speaking (Neural Voice)" : "GrowthAI Voice Agent"}
+                {speaking ? "Speaking (Neural Voice)" : "RevPilot Voice Agent"}
               </span>
             </div>
             <div className="flex items-center gap-1">

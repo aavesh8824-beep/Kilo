@@ -1,7 +1,7 @@
 "use client"
 
 /**
- * High-definition GrowthAI Apex Delta agency mark (Sapphire-Cyan, Emerald & Liquid Gold).
+ * High-definition RevPilot Apex Delta agency mark (Sapphire-Cyan, Emerald & Liquid Gold).
  * Uses the crisp 256px retina emblem so navbar, footer, dashboard & auth marks
  * match the brand-new solid stylish social avatar.
  */
@@ -18,7 +18,7 @@ export function GrowthLogo({
     <span className="inline-flex items-center gap-2.5 select-none">
       <img
         src="/growthai-mark.jpg?v=9"
-        alt="GrowthAI logo"
+        alt="RevPilot logo"
         width={size}
         height={size}
         decoding="async"
@@ -31,7 +31,7 @@ export function GrowthLogo({
             darkText ? "text-[#061426]" : "text-white"
           }`}
         >
-          Growth
+          Rev
           <span
             className={
               darkText
@@ -39,7 +39,7 @@ export function GrowthLogo({
                 : "bg-gradient-to-r from-[#38BDF8] via-[#34D399] to-[#FDE68A] bg-clip-text text-transparent"
             }
           >
-            AI
+            Pilot
           </span>
         </span>
       )}

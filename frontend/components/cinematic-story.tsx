@@ -21,7 +21,7 @@ const PIPELINE = [
   {
     step: "01",
     title: "Speak or Type",
-    desc: "Tell GrowthAI your business goal using voice or text in English or 9 other global languages.",
+    desc: "Tell RevPilot your business goal using voice or text in English or 9 other global languages.",
     icon: Mic,
     badge: "Voice + Chat",
   },
@@ -71,8 +71,8 @@ const FAQS = [
     a: "Every plan and Membership Club tier is billed strictly in USD ($), with PayPal and Razorpay USD checkout options.",
   },
   {
-    q: "Can I install GrowthAI on my phone like an app?",
-    a: "Yes. GrowthAI is a full installable PWA — add it to your Android, iPhone, or Chrome desktop home screen directly from your browser.",
+    q: "Can I install RevPilot on my phone like an app?",
+    a: "Yes. RevPilot is a full installable PWA — add it to your Android, iPhone, or Chrome desktop home screen directly from your browser.",
   },
 ]
 
@@ -91,7 +91,7 @@ export function CinematicStory() {
           >
             <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#6D28D9] mb-3">
               <Sparkles className="w-3 h-3" />
-              How GrowthAI Works
+              How RevPilot Works
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#1E0A5E] tracking-tight">
               From one voice prompt to autonomous revenue.
@@ -151,7 +151,7 @@ export function CinematicStory() {
                 Live Backend & Value Engine
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold leading-tight mb-3">
-                Competitors sell 1 agent for $1,500/mo. GrowthAI gives you 4–20 real agents.
+                Competitors sell 1 agent for $1,500/mo. RevPilot gives you 4–20 real agents.
               </h3>
               <p className="text-sm text-purple-100/90 mb-6">
                 Lower cost per agent, real multi-tenant FastAPI + Neon Postgres + Redis backend, and your own Gmail OAuth sending built right in.
@@ -186,7 +186,7 @@ export function CinematicStory() {
               </div>
               <div className="cine-laser-gold">
               <div className="h-full rounded-[24px] bg-white text-[#1E0A5E] p-5 shadow-xl">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#6D28D9]">GrowthAI Autonomous</div>
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#6D28D9]">RevPilot Autonomous</div>
                 <div className="text-3xl font-bold mt-2">$240</div>
                 <div className="text-xs text-[#6B7280] mt-1">per agent / mo (promo, 20 agents)</div>
                 <ul className="mt-4 space-y-1.5 text-xs text-[#374151] font-medium">

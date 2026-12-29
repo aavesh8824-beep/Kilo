@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Sign In — GrowthAI",
+  title: "Sign In — RevPilot",
   robots: { index: false, follow: true },
   alternates: { canonical: "https://growthai.pages.dev/login" },
 }
