@@ -103,11 +103,11 @@ export function OwnerCommandCenter() {
     try {
       const res = await dashboardApi.analyzeWebsite("https://growthai.pages.dev/")
       setSelfScan(res)
-      const note = `GrowthAI self-scan finished. Found ${res.ctas.length} call-to-actions, ${res.bottlenecks.length} bottlenecks, and ${res.opportunities.length} upgrade opportunities.`
+      const note = `RevPilot self-scan finished. Found ${res.ctas.length} call-to-actions, ${res.bottlenecks.length} bottlenecks, and ${res.opportunities.length} upgrade opportunities.`
       setMsg(note)
       speakOwner(note)
     } catch (error) {
-      setErr(error instanceof ApiError ? error.message : "GrowthAI self-scan failed")
+      setErr(error instanceof ApiError ? error.message : "RevPilot self-scan failed")
     } finally {
       setSelfScanBusy(false)
     }
@@ -187,7 +187,7 @@ export function OwnerCommandCenter() {
           </span>
           <h2 className="text-xl font-bold mt-2">Owner Voice &amp; Self-Audit Command Center</h2>
           <p className="text-xs text-purple-200/80 mt-0.5">
-            Speak one command to audit GrowthAI itself, detect weak spots, email reports to your Gmail &amp; prep WhatsApp alerts.
+            Speak one command to audit RevPilot itself, detect weak spots, email reports to your Gmail &amp; prep WhatsApp alerts.
           </p>
         </div>
 
@@ -248,9 +248,9 @@ export function OwnerCommandCenter() {
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* Owner Self-Audit & GrowthAI Auto-Scan */}
+        {/* Owner Self-Audit & RevPilot Auto-Scan */}
         <div className="rounded-2xl bg-white text-[#1E0A5E] border border-purple-200 p-4 space-y-3 shadow-sm">
-          <h3 className="text-sm font-bold text-[#1E0A5E]">1. AI Self-Audit + Scan GrowthAI Itself</h3>
+          <h3 className="text-sm font-bold text-[#1E0A5E]">1. AI Self-Audit + Scan RevPilot Itself</h3>
           <form onSubmit={handleSaveWa} className="flex gap-2">
             <input
               required
@@ -291,7 +291,7 @@ export function OwnerCommandCenter() {
               className="py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold hover:bg-rose-100 disabled:opacity-50 inline-flex items-center justify-center gap-1"
             >
               <Globe className="w-3.5 h-3.5" />
-              {selfScanBusy ? "Scanning..." : "Scan GrowthAI"}
+              {selfScanBusy ? "Scanning..." : "Scan RevPilot"}
             </button>
           </div>
 
@@ -304,7 +304,7 @@ export function OwnerCommandCenter() {
           {selfScan && (
             <div className="rounded-xl bg-rose-50 border border-rose-200 p-3 text-[11px] space-y-2 text-[#1E0A5E]">
               <div className="font-bold text-rose-800">
-                GrowthAI Live Self-Scan: {selfScan.ctas.length} CTAs · {selfScan.bottlenecks.length} Bottlenecks · {selfScan.opportunities.length} Ideas
+                RevPilot Live Self-Scan: {selfScan.ctas.length} CTAs · {selfScan.bottlenecks.length} Bottlenecks · {selfScan.opportunities.length} Ideas
               </div>
               {selfScan.bottlenecks.length > 0 && (
                 <ul className="list-disc list-inside text-rose-700 space-y-0.5">

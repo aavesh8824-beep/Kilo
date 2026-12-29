@@ -553,7 +553,7 @@ export function Pricing() {
           </div>
         </div>
 
-        {/* GrowthAI Membership Club */}
+        {/* RevPilot Membership Club */}
         <div className="mt-7 cine-laser-violet">
           <div className="rounded-[24px] bg-gradient-to-r from-[#FAF5FF] via-white to-[#F5D0FE]/40 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="space-y-1 text-center sm:text-left">
@@ -561,7 +561,7 @@ export function Pricing() {
                 <Crown className="w-3.5 h-3.5 crown-float" />
                 Optional Add-On
               </div>
-              <h3 className="text-lg font-bold text-[#1E0A5E]">GrowthAI Membership Club</h3>
+              <h3 className="text-lg font-bold text-[#1E0A5E]">RevPilot Membership Club</h3>
               <p className="text-xs text-[#6B7280]">
                 AI templates, winning playbooks, voice prompts &amp; early features —{" "}
                 <span className="font-semibold text-[#1E0A5E]">$150/mo · $700/6 mo · $1,000/yr (USD)</span>

@@ -56,7 +56,7 @@ export default function HomePage() {
             </div>
             <div className="pt-2 flex flex-wrap items-center gap-2.5">
               <a
-                href="mailto:grotheai20@gmail.com?subject=GrowthAI%20Inquiry"
+                href="mailto:grotheai20@gmail.com?subject=RevPilot%20Inquiry"
                 className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#6D28D9] to-[#9333EA] px-4 py-2 text-xs font-bold text-white shadow-md hover:brightness-110 transition"
               >
                 Email Support: grotheai20@gmail.com
@@ -91,7 +91,7 @@ export default function HomePage() {
         </div>
 
         <div className="max-w-5xl mx-auto mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-purple-300/75">
-          <span>© 2026 GrowthAI. All rights reserved.</span>
+          <span>© 2026 RevPilot. All rights reserved.</span>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/privacy" className="hover:text-white transition">Privacy</Link>
             <Link href="/terms" className="hover:text-white transition">Terms</Link>

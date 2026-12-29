@@ -119,7 +119,7 @@ export default function BillingPage() {
           key: res.key_id,
           amount: res.amount_cents,
           currency: res.currency || "USD",
-          name: "GrowthAI",
+          name: "RevPilot",
           description: `${planId.toUpperCase()} Plan (${cycle})`,
           order_id: res.order_id,
           prefill: {
@@ -205,7 +205,7 @@ export default function BillingPage() {
                 {[
                   "All 20 / 20 Autonomous AI Agents",
                   "Live Global Sales Thread Globe",
-                  "Self-Audit + GrowthAI Auto-Scan",
+                  "Self-Audit + RevPilot Auto-Scan",
                   "21 Studio Neural Voices (Edge TTS · $0)",
                   "4 Bonus Tools (PDF, WhatsApp, Brief, Voice)",
                   "Your Own Gmail OAuth (Safe Limits)",

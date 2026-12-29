@@ -35,7 +35,7 @@ export function smartLocalIntent(raw: string): {
   if (/(owner|login|sign in|signin|account|password|email login)/.test(q)) {
     return {
       reply:
-        "Sign in with Continue with Google or your email & password to open your GrowthAI workspace.",
+        "Sign in with Continue with Google or your email & password to open your RevPilot workspace.",
       actionLabel: "Open Sign In",
       actionUrl: "/login",
     }
@@ -43,7 +43,7 @@ export function smartLocalIntent(raw: string): {
   if (/(agent|workforce|team|20|hire|global|globe)/.test(q)) {
     return {
       reply:
-        "GrowthAI includes 20 connected AI agents — AI Sales, AI Voice, AI Email, AI WhatsApp, AI CRM, AI Analytics & more — capturing leads 24/7 worldwide.",
+        "RevPilot includes 20 connected AI agents — AI Sales, AI Voice, AI Email, AI WhatsApp, AI CRM, AI Analytics & more — capturing leads 24/7 worldwide.",
       actionLabel: "Explore 20 Agents",
       actionUrl: "/#workforce",
     }
@@ -82,7 +82,7 @@ export function smartLocalIntent(raw: string): {
   }
   return {
     reply:
-      "I can help you launch GrowthAI! Explore 20 AI agents, view 20%-off USD pricing, scan a website, or sign in as Owner to run your AI Self-Audit.",
+      "I can help you launch RevPilot! Explore 20 AI agents, view 20%-off USD pricing, scan a website, or sign in as Owner to run your AI Self-Audit.",
     actionLabel: "Start / Sign In",
     actionUrl: "/login",
   }
@@ -190,7 +190,7 @@ export function VoiceCommandAgent() {
         <button
           type="button"
           onClick={toggleVoice}
-          aria-label={listening ? "Stop voice" : "Speak to GrowthAI"}
+          aria-label={listening ? "Stop voice" : "Speak to RevPilot"}
           className={`p-2.5 rounded-xl border transition shrink-0 ${
             listening
               ? "bg-red-500 text-white border-red-500"
@@ -204,7 +204,7 @@ export function VoiceCommandAgent() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           maxLength={500}
-          placeholder={listening ? "Listening..." : "Ask GrowthAI anything — e.g. '20 Agents', 'Show pricing'..."}
+          placeholder={listening ? "Listening..." : "Ask RevPilot anything — e.g. '20 Agents', 'Show pricing'..."}
           className="flex-1 bg-transparent px-2 py-2 text-sm text-[#111827] placeholder:text-[#6B7280] focus:outline-none"
         />
 

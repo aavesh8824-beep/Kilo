@@ -8,7 +8,7 @@ export function BusinessBrain() {
       <div className="max-w-5xl mx-auto text-center">
         <h2 className="text-4xl font-bold mb-8">Business Brain</h2>
         <p className="text-xl text-gray-300 mb-12">
-          GrowthAI builds a normalized business intelligence model covering industry, products,
+          RevPilot builds a normalized business intelligence model covering industry, products,
           services, target customers, locations, pricing, lead channels, sales process, customer journey,
           business goals, opportunities, risks, and bottlenecks.
         </p>

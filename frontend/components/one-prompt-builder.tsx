@@ -130,7 +130,7 @@ export function OnePromptBuilder({
     ? PLAN_LABELS[result.recommended_plan] || {
         name: result.recommended_plan,
         price: "USD Plan",
-        segment: "GrowthAI",
+        segment: "RevPilot",
       }
     : null
 
@@ -153,7 +153,7 @@ export function OnePromptBuilder({
               Describe your business in 1 prompt — build your entire AI team.
             </h3>
             <p className="text-xs sm:text-sm text-[#5B4E7A]">
-              Type what you need (and optionally your website). GrowthAI picks the right agents, explains each agent&apos;s exact job, maps your launch workflow, and recommends the best USD plan.
+              Type what you need (and optionally your website). RevPilot picks the right agents, explains each agent&apos;s exact job, maps your launch workflow, and recommends the best USD plan.
             </p>
           </div>
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-bold text-emerald-800 shrink-0">
@@ -260,7 +260,7 @@ export function OnePromptBuilder({
                     <div className="min-w-0">
                       <div className="text-xs font-bold text-[#1E0A5E]">{name}</div>
                       <p className="text-[11px] text-[#5B4E7A] leading-snug mt-0.5">
-                        {AGENT_ROLES[name] || "Executes your automated GrowthAI tasks."}
+                        {AGENT_ROLES[name] || "Executes your automated RevPilot tasks."}
                       </p>
                     </div>
                   </div>

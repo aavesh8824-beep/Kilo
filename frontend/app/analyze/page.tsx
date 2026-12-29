@@ -93,7 +93,7 @@ export default function AnalyzePage() {
         ) : (
           <div className="mb-6 rounded-xl border border-cyan-400/25 bg-cyan-500/10 px-4 py-3 text-xs sm:text-sm text-cyan-100 flex flex-wrap items-center justify-between gap-3">
             <span>
-              Free live scan included with any free GrowthAI account — 1-click Google Sign-In takes ~5 seconds.
+              Free live scan included with any free RevPilot account — 1-click Google Sign-In takes ~5 seconds.
             </span>
             <Link
               href="/login"

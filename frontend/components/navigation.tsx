@@ -49,7 +49,7 @@ export function Navigation() {
   return (
     <div className="w-full px-3 sm:px-6 pt-3 sm:pt-4 pb-2 relative z-50">
       <header className="max-w-5xl mx-auto rounded-full bg-white text-[#111827] shadow-[0_10px_35px_rgba(15,3,40,0.22)] border border-white/80 px-3 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
-        <Link href="/" className="shrink-0" aria-label="GrowthAI Home">
+        <Link href="/" className="shrink-0" aria-label="RevPilot Home">
           <GrowthLogo size={24} darkText />
         </Link>
 

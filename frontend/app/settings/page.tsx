@@ -54,7 +54,7 @@ export default function SettingsPage() {
   const [studioRate, setStudioRate] = useState<number>(2)
   const [testingVoice, setTestingVoice] = useState(false)
   const [autoWelcomeEnabled, setAutoWelcomeEnabled] = useState(false)
-  const [welcomeSubject, setWelcomeSubject] = useState("Welcome to GrowthAI — Your AI Team Is Ready")
+  const [welcomeSubject, setWelcomeSubject] = useState("Welcome to RevPilot — Your AI Team Is Ready")
   const [welcomeBody, setWelcomeBody] = useState("")
   const [payRemSubject, setPayRemSubject] = useState("Payment Due Reminder — {{plan_name}} ({{amount_usd}} USD)")
   const [payRemBody, setPayRemBody] = useState("")
@@ -185,8 +185,8 @@ export default function SettingsPage() {
     try {
       await dashboardApi.sendGmail({
         to: testTo.trim(),
-        subject: "GrowthAI Gmail Test",
-        body: "Hello from your connected GrowthAI AI Email Agent!",
+        subject: "RevPilot Gmail Test",
+        body: "Hello from your connected RevPilot AI Email Agent!",
       })
       setMessage(`Test email sent from your Gmail to ${testTo.trim()}!`)
       setTestTo("")
@@ -250,10 +250,10 @@ export default function SettingsPage() {
     const voiceLang = chosen?.lang || "en"
     const sample =
       voiceLang === "hi"
-        ? "नमस्ते! मैं GrowthAI की नई स्टूडियो न्यूरल आवाज़ हूँ — बिल्कुल इंसान जैसी, तेज़ और फ्री।"
+        ? "नमस्ते! मैं RevPilot की नई स्टूडियो न्यूरल आवाज़ हूँ — बिल्कुल इंसान जैसी, तेज़ और फ्री।"
         : voiceLang === "ar"
-        ? "مرحباً! أنا صوت GrowthAI الاحترافي، جاهز للعمل على مدار الساعة."
-        : "Hello! This is your GrowthAI Microsoft Neural Studio Voice — unlimited, natural, and completely free."
+        ? "مرحباً! أنا صوت RevPilot الاحترافي، جاهز للعمل على مدار الساعة."
+        : "Hello! This is your RevPilot Microsoft Neural Studio Voice — unlimited, natural, and completely free."
     setTestingVoice(true)
     const mode = await playStudioVoice({
       text: sample,
@@ -286,7 +286,7 @@ export default function SettingsPage() {
     try {
       await dashboardApi.saveEmailAutoMessage({
         auto_welcome_enabled: autoWelcomeEnabled,
-        welcome_subject: welcomeSubject.trim() || "Welcome to GrowthAI",
+        welcome_subject: welcomeSubject.trim() || "Welcome to RevPilot",
         welcome_body: welcomeBody.trim() || "Hi {{client_name}}, thank you for connecting with us!",
         payment_reminder_subject: payRemSubject.trim() || "Payment Due Reminder — {{plan_name}}",
         payment_reminder_body:
@@ -367,7 +367,7 @@ export default function SettingsPage() {
           <div className="glass rounded-2xl p-6 space-y-4">
             <h2 className="text-xl font-bold">Target Launch Niche</h2>
             <p className="text-xs text-gray-400">
-              Tailor GrowthAI agent playbooks and website audits for faster conversions.
+              Tailor RevPilot agent playbooks and website audits for faster conversions.
             </p>
             <div className="flex flex-wrap gap-2">
               {NICHES.map((item) => (

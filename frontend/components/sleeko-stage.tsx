@@ -34,13 +34,13 @@ const TABS: Array<{ id: TabId; label: string }> = [
 
 const VOICE_SCRIPT: Record<TabId, string> = {
   intro:
-    "Welcome to GrowthAI. Twenty autonomous AI agents talk by voice, send emails from your Gmail, score leads, and book meetings around the clock.",
+    "Welcome to RevPilot. Twenty autonomous AI agents talk by voice, send emails from your Gmail, score leads, and book meetings around the clock.",
   problem:
-    "Agencies charge fifteen hundred dollars for a single bot. GrowthAI gives you up to twenty real agents in one clean workspace with zero missed leads.",
+    "Agencies charge fifteen hundred dollars for a single bot. RevPilot gives you up to twenty real agents in one clean workspace with zero missed leads.",
   "use-case":
     "One prompt launches your entire sales team. Scan any website, trigger Gmail outreach, follow up on WhatsApp, and track live deals automatically.",
   cta:
-    "Claim twenty percent off your first two months in U S dollars, sign in with Google in one click, and install GrowthAI on mobile or desktop.",
+    "Claim twenty percent off your first two months in U S dollars, sign in with Google in one click, and install RevPilot on mobile or desktop.",
 }
 
 const TICKS = Array.from({ length: 36 })
@@ -378,7 +378,7 @@ export function SleekoStage() {
         <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3.5 px-1">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#F3E8FF] shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
             <GrowthLogo size={18} showText={false} />
-            <span>GrowthAI Interactive Showcase</span>
+            <span>RevPilot Interactive Showcase</span>
           </span>
 
           <div className="inline-flex items-center rounded-full bg-white/10 border border-white/20 backdrop-blur-md p-1 shadow-[0_4px_20px_rgba(0,0,0,0.28)]">
@@ -433,7 +433,7 @@ export function SleekoStage() {
                   <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#1E0A5E] leading-[1.06] mb-4">
                     Run Everything With{" "}
                     <span className="bg-gradient-to-r from-[#6D28D9] via-[#9333EA] to-[#E879F9] bg-clip-text text-transparent">
-                      GrowthAI
+                      RevPilot
                     </span>
                   </h1>
 
@@ -496,7 +496,7 @@ export function SleekoStage() {
                 </div>
                 <p className="text-base sm:text-lg font-medium text-[#2E1065] max-w-xl mb-6">
                   Other agencies charge <span className="font-bold text-[#6D28D9]">$1,500+/mo</span> for a single AI bot.
-                  GrowthAI gives you <span className="font-bold">1–20 real agents</span> starting at <span className="font-bold text-emerald-700">$79/mo</span>.
+                  RevPilot gives you <span className="font-bold">1–20 real agents</span> starting at <span className="font-bold text-emerald-700">$79/mo</span>.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl w-full text-left">
                   {[
@@ -610,7 +610,7 @@ export function SleekoStage() {
                   <GrowthLogo size={84} showText={false} />
                 </div>
                 <h2 className="text-3xl sm:text-5xl font-bold text-[#1E0A5E] tracking-tight mb-3">
-                  Ready to deploy GrowthAI?
+                  Ready to deploy RevPilot?
                 </h2>
                 <p className="text-sm sm:text-base text-[#1F2937] max-w-md mb-7">
                   20% off your first 2 months in USD. Continue with Google, launch 4–20 AI agents, and install on mobile or desktop.

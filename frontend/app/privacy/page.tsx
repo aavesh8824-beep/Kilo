@@ -3,8 +3,8 @@ import { ArrowLeft, ShieldCheck } from "lucide-react"
 import { GrowthLogo } from "@/components/growth-logo"
 
 export const metadata = {
-  title: "Privacy Policy — GrowthAI",
-  description: "How GrowthAI handles your account data, Google OAuth Gmail connection, browser chat storage, and USD billing securely.",
+  title: "Privacy Policy — RevPilot",
+  description: "How RevPilot handles your account data, Google OAuth Gmail connection, browser chat storage, and USD billing securely.",
   alternates: {
     canonical: "https://growthai.pages.dev/privacy",
   },
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Privacy Policy</h1>
           <p className="text-xs text-[#6B7280]">Last updated: December 29, 2026</p>
           <p className="text-sm text-[#374151] leading-relaxed">
-            GrowthAI (&ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;us&rdquo;) respects your privacy and keeps your business data strictly isolated inside your own workspace. This Privacy Policy explains what information we collect, how we use it, and the controls you have.
+            RevPilot (&ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;us&rdquo;) respects your privacy and keeps your business data strictly isolated inside your own workspace. This Privacy Policy explains what information we collect, how we use it, and the controls you have.
           </p>
         </div>
 
@@ -55,10 +55,10 @@ export default function PrivacyPage() {
           <section className="space-y-2">
             <h2 className="text-lg font-bold text-[#1E0A5E]">2. Google OAuth &amp; Gmail Integration (Limited Use)</h2>
             <p>
-              When you choose <strong>Continue with Google</strong> or connect Gmail in Settings, GrowthAI uses Google OAuth 2.0 to authenticate your account and send emails <strong>only when explicitly requested by your workspace actions</strong>. We never sell, rent, or share Google user data with advertisers or data brokers, and you can disconnect your Gmail access anytime from Settings or your Google Account permissions page.
+              When you choose <strong>Continue with Google</strong> or connect Gmail in Settings, RevPilot uses Google OAuth 2.0 to authenticate your account and send emails <strong>only when explicitly requested by your workspace actions</strong>. We never sell, rent, or share Google user data with advertisers or data brokers, and you can disconnect your Gmail access anytime from Settings or your Google Account permissions page.
             </p>
             <p className="text-xs bg-purple-50 border border-purple-200 rounded-xl p-3 text-[#4C1D95]">
-              <strong>Google API Services Limited Use Disclosure:</strong> GrowthAI&rsquo;s use and transfer to any other app of information received from Google APIs will adhere to the{" "}
+              <strong>Google API Services Limited Use Disclosure:</strong> RevPilot&rsquo;s use and transfer to any other app of information received from Google APIs will adhere to the{" "}
               <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" className="underline font-semibold">
                 Google API Services User Data Policy
               </a>
@@ -108,7 +108,7 @@ export default function PrivacyPage() {
         </div>
 
         <footer className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#6B7280] pt-2">
-          <span>© 2026 GrowthAI. All rights reserved.</span>
+          <span>© 2026 RevPilot. All rights reserved.</span>
           <div className="flex gap-4">
             <Link href="/terms" className="hover:text-[#6D28D9] font-semibold">Terms of Service</Link>
             <Link href="/login" className="hover:text-[#6D28D9] font-semibold">Sign In</Link>

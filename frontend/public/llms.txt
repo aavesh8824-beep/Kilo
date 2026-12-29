@@ -1,6 +1,6 @@
-# GrowthAI
+# RevPilot
 
-> GrowthAI is a multi-tenant Autonomous AI Workforce platform with 20 specialized AI agents, 21 Microsoft Neural Studio Voices, Gmail OAuth sending, Website Intelligence scanning, and USD pricing plans for both small and big businesses.
+> RevPilot is a multi-tenant Autonomous AI Workforce platform with 20 specialized AI agents, 21 Microsoft Neural Studio Voices, Gmail OAuth sending, Website Intelligence scanning, and USD pricing plans for both small and big businesses.
 
 ## Key Pages
 - [Home](https://growthai.pages.dev/): Interactive showcase, 1-Prompt AI Team Builder, 20 AI agents, and USD pricing.
@@ -11,7 +11,7 @@
 - [Billing & Plans](https://growthai.pages.dev/billing): Small Business ($79-$479/mo promo) and Big Business ($1,599-$4,799/mo promo) USD plans via PayPal and Razorpay.
 - [Dashboard](https://growthai.pages.dev/dashboard): Authenticated CRM, leads, AI agent chat, live sales globe, and bonus growth tools.
 - [Sign In](https://growthai.pages.dev/login): 1-click Google Sign-In or email/password authentication.
-- [Sign Up](https://growthai.pages.dev/signup): Create a new GrowthAI workspace.
+- [Sign Up](https://growthai.pages.dev/signup): Create a new RevPilot workspace.
 - [Privacy Policy](https://growthai.pages.dev/privacy): Data privacy and Google OAuth usage details.
 - [Terms of Service](https://growthai.pages.dev/terms): Platform terms and USD billing policy.
 

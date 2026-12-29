@@ -135,7 +135,7 @@ function LoginForm() {
       </form>
 
       <p className="text-sm text-purple-200/80 mt-6 text-center">
-        New to GrowthAI?{" "}
+        New to RevPilot?{" "}
         <Link href="/signup" className="text-white font-semibold hover:underline">
           Create your workspace
         </Link>

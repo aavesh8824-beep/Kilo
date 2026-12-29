@@ -2,12 +2,12 @@ import type { Metadata } from "next"
 import { SolutionPageTemplate } from "@/components/solution-page-template"
 
 export const metadata: Metadata = {
-  title: "AI Agents for Dental Clinics — Lead Follow-Up & Reminders | GrowthAI",
+  title: "AI Agents for Dental Clinics — Lead Follow-Up & Reminders | RevPilot",
   description:
     "Automate patient inquiries, missed-lead follow-ups, Gmail confirmations & 1-click WhatsApp appointment reminders for dental clinics starting at $239/mo USD.",
   alternates: { canonical: "/solutions/dental-clinics" },
   openGraph: {
-    title: "AI Agents for Dental Clinics — GrowthAI",
+    title: "AI Agents for Dental Clinics — RevPilot",
     description:
       "Stop losing new patient bookings. AI Sales + Email + WhatsApp reminder workflows built for dental clinics & med spas.",
     url: "https://growthai.pages.dev/solutions/dental-clinics",
@@ -46,18 +46,18 @@ export default function DentalClinicsPage() {
           "Manual reminder texts get forgotten, causing preventable no-shows.",
         ],
         workflows: [
-          "Scan your clinic website with GrowthAI's free Website Analyzer to spot missed patient CTAs.",
+          "Scan your clinic website with RevPilot's free Website Analyzer to spot missed patient CTAs.",
           "Save every inquiry into your private CRM so no consultation lead slips away.",
           "Use Auto-Message & Payment Due-Date Reminders plus 1-click WhatsApp links in seconds.",
         ],
         faqs: [
           {
-            q: "How much does GrowthAI cost for a small dental clinic?",
+            q: "How much does RevPilot cost for a small dental clinic?",
             a: "Our Small Biz promo plan starts at $239/mo USD (2 AI agents, up to 1,000 leads, Gmail auto-messages, and 1-click WhatsApp links). Solo clinics can also start with Mini Starter at $79/mo promo.",
           },
           {
             q: "Do I need a paid WhatsApp API or coding skills?",
-            a: "No. GrowthAI includes 1-click WhatsApp links and uses your own Gmail OAuth with zero extra API setup required.",
+            a: "No. RevPilot includes 1-click WhatsApp links and uses your own Gmail OAuth with zero extra API setup required.",
           },
           {
             q: "Can I check what my clinic website is missing first?",

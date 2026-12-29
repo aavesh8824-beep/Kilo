@@ -3,8 +3,8 @@ import { ArrowLeft, FileText } from "lucide-react"
 import { GrowthLogo } from "@/components/growth-logo"
 
 export const metadata = {
-  title: "Terms of Service — GrowthAI",
-  description: "Terms and conditions for using GrowthAI Autonomous AI Workforce, USD billing plans, 7-day trials, refunds, and connected integrations.",
+  title: "Terms of Service — RevPilot",
+  description: "Terms and conditions for using RevPilot Autonomous AI Workforce, USD billing plans, 7-day trials, refunds, and connected integrations.",
   alternates: {
     canonical: "https://growthai.pages.dev/terms",
   },
@@ -37,7 +37,7 @@ export default function TermsPage() {
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Terms of Service</h1>
           <p className="text-xs text-[#6B7280]">Last updated: December 29, 2026</p>
           <p className="text-sm text-[#374151] leading-relaxed">
-            By accessing or using GrowthAI (<span className="font-semibold text-[#1E0A5E]">https://growthai.pages.dev</span>), you agree to these Terms of Service. Please read them carefully before creating a workspace.
+            By accessing or using RevPilot (<span className="font-semibold text-[#1E0A5E]">https://growthai.pages.dev</span>), you agree to these Terms of Service. Please read them carefully before creating a workspace.
           </p>
         </div>
 
@@ -45,7 +45,7 @@ export default function TermsPage() {
           <section className="space-y-2">
             <h2 className="text-lg font-bold text-[#1E0A5E]">1. Service Overview</h2>
             <p>
-              GrowthAI provides an AI workforce automation platform including up to 20 specialized AI agents, website intelligence scanning, CRM lead management, voice commands, and optional connected messaging/email channels.
+              RevPilot provides an AI workforce automation platform including up to 20 specialized AI agents, website intelligence scanning, CRM lead management, voice commands, and optional connected messaging/email channels.
             </p>
           </section>
 
@@ -83,7 +83,7 @@ export default function TermsPage() {
           <section className="space-y-2">
             <h2 className="text-lg font-bold text-[#1E0A5E]">6. Governing Law, Contact &amp; Updates</h2>
             <p>
-              These Terms are operated by <strong>GrowthAI</strong> (Rajasthan, India) and governed by the applicable laws of India, without limiting mandatory consumer rights in your jurisdiction. Your use of GrowthAI is also governed by our <Link href="/privacy" className="text-[#6D28D9] font-semibold hover:underline">Privacy Policy</Link>. For support, billing, or refund requests, contact{" "}
+              These Terms are operated by <strong>RevPilot</strong> (Rajasthan, India) and governed by the applicable laws of India, without limiting mandatory consumer rights in your jurisdiction. Your use of RevPilot is also governed by our <Link href="/privacy" className="text-[#6D28D9] font-semibold hover:underline">Privacy Policy</Link>. For support, billing, or refund requests, contact{" "}
               <a href="mailto:grotheai20@gmail.com" className="text-[#6D28D9] font-semibold hover:underline">
                 grotheai20@gmail.com
               </a>
@@ -93,7 +93,7 @@ export default function TermsPage() {
         </div>
 
         <footer className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#6B7280] pt-2">
-          <span>© 2026 GrowthAI. All rights reserved.</span>
+          <span>© 2026 RevPilot. All rights reserved.</span>
           <div className="flex gap-4">
             <Link href="/privacy" className="hover:text-[#6D28D9] font-semibold">Privacy Policy</Link>
             <Link href="/login" className="hover:text-[#6D28D9] font-semibold">Sign In</Link>

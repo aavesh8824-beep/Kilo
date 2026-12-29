@@ -191,7 +191,7 @@ export function CinematicAIBg() {
         ctx.fill()
       }
 
-      // Draw central GrowthAI core ring
+      // Draw central RevPilot core ring
       const coreR = 38 + Math.sin(t * 2) * 5
       const coreGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, coreR * 2.5)
       coreGrad.addColorStop(0, "rgba(0, 245, 255, 0.32)")

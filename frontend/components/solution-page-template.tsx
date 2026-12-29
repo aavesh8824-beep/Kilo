@@ -90,7 +90,7 @@ export function SolutionPageTemplate({ data }: { data: SolutionPageData }) {
           </div>
           <div className="rounded-3xl bg-white border border-emerald-200 p-6 shadow-sm">
             <h2 className="text-xl font-extrabold text-[#064E3B] mb-3">
-              How GrowthAI Automates It
+              How RevPilot Automates It
             </h2>
             <ul className="space-y-2.5 text-sm text-[#374151]">
               {data.workflows.map((w) => (
