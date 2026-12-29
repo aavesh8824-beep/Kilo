@@ -249,7 +249,7 @@ export function FloatingVoiceAgent() {
               onClick={toggleMic}
               aria-label="Speak command"
               className={`p-2 rounded-full transition shrink-0 ${
-                listening ? "bg-red-500 text-white" : "bg-purple-600/40 text-purple-100 hover:bg-purple-600/70"
+                listening ? "bg-red-500 text-white" : "bg-cyan-500/30 text-cyan-50 hover:bg-cyan-500/50"
               }`}
             >
               {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -258,13 +258,13 @@ export function FloatingVoiceAgent() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={listening ? "Listening..." : "Speak or type command..."}
-              className="flex-1 bg-transparent px-2 text-xs text-white placeholder:text-purple-200/50 focus:outline-none"
+              className="flex-1 bg-transparent px-2 text-xs text-white placeholder:text-cyan-200/55 focus:outline-none"
             />
             <button
               type="submit"
               disabled={busy || !input.trim()}
               aria-label="Send command"
-              className="p-2 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white disabled:opacity-40 shrink-0"
+              className="p-2 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white disabled:opacity-40 shrink-0"
             >
               <Send className="w-3.5 h-3.5" />
             </button>
@@ -275,7 +275,7 @@ export function FloatingVoiceAgent() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open Voice AI"
-          className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-gradient-to-r from-[#5B21B6] via-[#7C3AED] to-[#A855F7] h-11 w-11 sm:h-auto sm:w-auto justify-center sm:px-4 sm:py-3 text-xs font-bold text-white shadow-[0_14px_38px_rgba(109,40,217,0.55)] border border-white/25 hover:scale-105 transition"
+          className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-gradient-to-r from-[#0369A1] via-[#0284C7] to-[#10B981] h-11 w-11 sm:h-auto sm:w-auto justify-center sm:px-4 sm:py-3 text-xs font-bold text-white shadow-[0_14px_38px_rgba(14,165,233,0.48)] border border-cyan-200/35 hover:scale-105 transition"
         >
           <MessageSquare className="w-4 h-4 shrink-0" />
           <span className="hidden sm:inline">Voice AI</span>

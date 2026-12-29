@@ -676,7 +676,7 @@ a, button {
 
 .caption-word-active {
   color: #ffffff;
-  text-shadow: 0 0 14px rgba(192, 132, 252, 0.95);
+  text-shadow: 0 0 14px rgba(56, 189, 248, 0.95);
 }
 
 @keyframes beamSweep {
@@ -724,7 +724,7 @@ a, button {
   left: 50%;
   top: 50%;
   border-radius: 9999px;
-  border: 1px dashed rgba(124, 58, 237, 0.26);
+  border: 1px dashed rgba(14, 165, 233, 0.34);
   animation: orbitRingSpin 9s linear infinite;
   pointer-events: none;
 }
@@ -780,9 +780,9 @@ a, button {
 /* Soft dual-corner ambient mesh (lavender left + peach right) */
 .mesh-pastel {
   background:
-    radial-gradient(ellipse 65% 80% at 14% 24%, rgba(192, 132, 252, 0.72), transparent 62%),
-    radial-gradient(ellipse 60% 75% at 88% 72%, rgba(254, 215, 170, 0.88), transparent 60%),
-    radial-gradient(ellipse 52% 62% at 50% 96%, rgba(196, 181, 253, 0.56), transparent 62%),
+    radial-gradient(ellipse 65% 80% at 14% 24%, rgba(56, 189, 248, 0.42), transparent 62%),
+    radial-gradient(ellipse 60% 75% at 88% 72%, rgba(52, 211, 153, 0.38), transparent 60%),
+    radial-gradient(ellipse 52% 62% at 50% 96%, rgba(253, 224, 71, 0.28), transparent 62%),
     #ffffff;
 }
 
@@ -790,10 +790,10 @@ a, button {
 .wireframe-grid {
   background-color: #ffffff;
   background-image:
-    linear-gradient(to right, rgba(167, 139, 250, 0.25) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(167, 139, 250, 0.25) 1px, transparent 1px),
-    radial-gradient(ellipse 55% 65% at 18% 82%, rgba(196, 181, 253, 0.58), transparent 65%),
-    radial-gradient(ellipse 55% 65% at 85% 85%, rgba(254, 215, 170, 0.68), transparent 65%);
+    linear-gradient(to right, rgba(14, 165, 233, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.14) 1px, transparent 1px),
+    radial-gradient(ellipse 55% 65% at 18% 82%, rgba(56, 189, 248, 0.32), transparent 65%),
+    radial-gradient(ellipse 55% 65% at 85% 85%, rgba(52, 211, 153, 0.32), transparent 65%);
   background-size: 96px 96px, 96px 96px, 100% 100%, 100% 100%;
 }
 
@@ -806,7 +806,7 @@ a, button {
     linear-gradient(180deg, #5d91b8 0%, #8cb7d4 52%, #dce9f2 100%);
 }
 
-/* Sweeping glowing purple-white vertical energy beam inside active tab (GPU transform) */
+/* Sweeping glowing cyan-emerald-white vertical energy beam inside active tab (GPU transform) */
 .tab-beam {
   position: absolute;
   top: -12%;
@@ -816,9 +816,9 @@ a, button {
   background: linear-gradient(
     90deg,
     transparent 42%,
-    rgba(168, 85, 247, 0.75) 47%,
+    rgba(56, 189, 248, 0.78) 47%,
     rgba(255, 255, 255, 0.95) 50%,
-    rgba(168, 85, 247, 0.75) 53%,
+    rgba(52, 211, 153, 0.78) 53%,
     transparent 58%
   );
   transform: translate3d(-60%, 0, 0);
