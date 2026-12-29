@@ -343,16 +343,16 @@ export function SleekoStage() {
         aria-hidden="true"
       >
         <div
-          className="absolute -top-24 -left-24 h-[520px] w-[520px] rounded-full opacity-75"
-          style={{ background: "radial-gradient(circle, rgba(124,58,237,0.55) 0%, transparent 70%)" }}
+          className="absolute -top-24 -left-24 h-[560px] w-[560px] rounded-full opacity-80"
+          style={{ background: "radial-gradient(circle, rgba(14,165,233,0.58) 0%, transparent 70%)" }}
         />
         <div
-          className="absolute top-[12%] -right-28 h-[560px] w-[560px] rounded-full opacity-70"
-          style={{ background: "radial-gradient(circle, rgba(192,132,252,0.5) 0%, transparent 70%)" }}
+          className="absolute top-[10%] -right-28 h-[600px] w-[600px] rounded-full opacity-75"
+          style={{ background: "radial-gradient(circle, rgba(16,185,129,0.52) 0%, transparent 70%)" }}
         />
         <div
-          className="hidden sm:block absolute bottom-[4%] left-[18%] h-[380px] w-[580px] rounded-full opacity-55"
-          style={{ background: "radial-gradient(ellipse, rgba(232,121,249,0.34) 0%, transparent 70%)" }}
+          className="hidden sm:block absolute bottom-[4%] left-[18%] h-[420px] w-[620px] rounded-full opacity-50"
+          style={{ background: "radial-gradient(ellipse, rgba(250,204,21,0.28) 0%, transparent 70%)" }}
         />
 
         <div className="hidden md:block cinematic-ray absolute top-8 left-0 h-[160%] w-44 bg-gradient-to-r from-transparent via-[#E9D5FF]/35 to-transparent" />
@@ -425,14 +425,14 @@ export function SleekoStage() {
                 <OrbitingPhones />
 
                 <div className="relative z-10 flex flex-col items-center max-w-2xl">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-purple-200 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6D28D9] mb-4 shadow-sm">
-                    <Sparkles className="w-3.5 h-3.5" />
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-cyan-300/80 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0284C7] mb-4 shadow-sm">
+                    <Sparkles className="w-3.5 h-3.5 text-[#10B981]" />
                     <span>Autonomous AI Workforce</span>
                   </div>
 
-                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#1E0A5E] leading-[1.06] mb-4">
+                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#061426] leading-[1.06] mb-4">
                     Run Everything With{" "}
-                    <span className="bg-gradient-to-r from-[#6D28D9] via-[#9333EA] to-[#E879F9] bg-clip-text text-transparent">
+                    <span className="bg-gradient-to-r from-[#0284C7] via-[#10B981] to-[#F59E0B] bg-clip-text text-transparent">
                       RevPilot
                     </span>
                   </h1>

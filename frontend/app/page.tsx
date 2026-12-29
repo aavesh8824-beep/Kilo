@@ -17,7 +17,7 @@ import { LogoIntroSplash } from "@/components/logo-intro-splash"
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[#FAF5FF] text-[#111827]">
+    <main className="min-h-screen bg-[#F0F9FF] text-[#0B192C]">
       <LogoIntroSplash />
       {/* Signature black -> royal purple -> neon lilac -> lavender-white showcase wrapper with rich cinematic FX */}
       <div className="sleeko-canvas">
@@ -26,7 +26,7 @@ export default function HomePage() {
       </div>
 
       {/* Full-depth cinematic animated background (robots, circuits, data packets & growth bars) */}
-      <div className="relative overflow-hidden bg-gradient-to-b from-[#FAF5FF] via-white to-[#F5F3FF]">
+      <div className="relative overflow-hidden bg-gradient-to-b from-[#F0F9FF] via-white to-[#ECFDF5]">
         <CinematicBgCanvas />
         <div className="relative z-10">
           {/* Scroll-revealed cinematic workflow pipeline, ROI comparison & security stack */}
@@ -40,7 +40,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      <footer className="bg-[#050507] text-purple-100 px-5 py-14 border-t border-purple-900/40">
+      <footer className="bg-[#030812] text-cyan-50 px-5 py-14 border-t border-cyan-500/20">
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 text-xs">
           <div className="md:col-span-2 space-y-3">
             <GrowthLogo size={28} />
@@ -57,7 +57,7 @@ export default function HomePage() {
             <div className="pt-2 flex flex-wrap items-center gap-2.5">
               <a
                 href="mailto:supportrevpilot@gmail.com?subject=RevPilot%20Inquiry"
-                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#6D28D9] to-[#9333EA] px-4 py-2 text-xs font-bold text-white shadow-md hover:brightness-110 transition"
+                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#10B981] px-4 py-2 text-xs font-bold text-white shadow-md hover:brightness-110 transition"
               >
                 Email Support: supportrevpilot@gmail.com
               </a>
