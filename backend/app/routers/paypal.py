@@ -4,21 +4,30 @@ from decimal import Decimal
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.dependencies import get_current_active_user
+from app.config import settings
 from app.database import get_db
 from app.integrations.paypal import PayPalIntegration
 from app.models import Payment, Subscription, PayPalWebhookEvent
 from app.models.user import User
-from app.schemas.payment import PayPalCaptureResponse, PayPalOrderResponse
-from app.services.pricing import get_plan, get_price
+from app.schemas.payment import (
+    PayPalCaptureResponse,
+    PayPalOrderCreateRequest,
+    PayPalOrderResponse,
+)
+from app.services.pricing import get_checkout_price, get_plan, get_price
 
 router = APIRouter()
 
 
-def _validate_plan_price(plan: str, billing_cycle: str) -> tuple[dict, Decimal]:
+def _validate_plan_price(
+    plan: str,
+    billing_cycle: str,
+    completed_monthly_payments: int = 0,
+) -> tuple[dict, Decimal]:
     if billing_cycle not in {"monthly", "annual"}:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -33,7 +42,11 @@ def _validate_plan_price(plan: str, billing_cycle: str) -> tuple[dict, Decimal]:
             detail="Invalid plan",
         )
 
-    price = get_price(plan, billing_cycle)
+    price = get_checkout_price(
+        plan,
+        billing_cycle,
+        completed_monthly_payments=completed_monthly_payments,
+    )
 
     if price is None or price <= 0:
         raise HTTPException(
@@ -42,6 +55,17 @@ def _validate_plan_price(plan: str, billing_cycle: str) -> tuple[dict, Decimal]:
         )
 
     return plan_data, Decimal(str(price)).quantize(Decimal("0.01"))
+
+
+def _frontend_origin() -> str:
+    for origin in settings.cors_origins_list:
+        if origin.startswith("https://"):
+            return origin.rstrip("/")
+    return (
+        settings.cors_origins_list[0].rstrip("/")
+        if settings.cors_origins_list
+        else "https://growthai.pages.dev"
+    )
 
 
 def _add_period(start: datetime, billing_cycle: str) -> datetime:
@@ -110,12 +134,27 @@ async def _activate_subscription(
 
 @router.post("/orders", response_model=PayPalOrderResponse)
 async def create_order(
-    plan: str,
-    billing_cycle: str,
+    payload: PayPalOrderCreateRequest,
     current_user: User = Depends(get_current_active_user),
     db: AsyncSession = Depends(get_db),
 ):
-    _, expected_amount = _validate_plan_price(plan, billing_cycle)
+    plan = payload.plan.strip()
+    billing_cycle = payload.billing_cycle.strip().lower()
+
+    count_result = await db.execute(
+        select(func.count(Payment.id)).where(
+            Payment.org_id == current_user.org_id,
+            Payment.status == "completed",
+            Payment.billing_cycle == "monthly",
+        )
+    )
+    completed_monthly = int(count_result.scalar() or 0)
+
+    _, expected_amount = _validate_plan_price(
+        plan,
+        billing_cycle,
+        completed_monthly_payments=completed_monthly,
+    )
 
     paypal = PayPalIntegration()
 
@@ -125,9 +164,12 @@ async def create_order(
             detail="PayPal not configured",
         )
 
+    origin = _frontend_origin()
     result = await paypal.create_order(
         amount=float(expected_amount),
         currency="USD",
+        return_url=f"{origin}/billing?paypal=return",
+        cancel_url=f"{origin}/billing?paypal=cancel",
     )
 
     if not result.success:
@@ -157,7 +199,7 @@ async def create_order(
     db.add(payment)
     await db.commit()
 
-    return PayPalOrderResponse(**result.data)
+    return PayPalOrderResponse(**result.data, amount_usd=float(expected_amount))
 
 
 @router.post(

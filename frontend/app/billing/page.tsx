@@ -8,6 +8,28 @@ import { LoadingPanel } from "@/components/loading-panel"
 import { ApiError, authApi, dashboardApi, PlanInfo, UserProfile } from "@/lib/api"
 import { useI18n } from "@/lib/i18n"
 
+declare global {
+  interface Window {
+    Razorpay?: new (options: Record<string, unknown>) => {
+      open: () => void
+      on: (event: string, cb: (resp: { error?: { description?: string } }) => void) => void
+    }
+  }
+}
+
+function loadRazorpayCheckout(): Promise<boolean> {
+  if (typeof window === "undefined") return Promise.resolve(false)
+  if (window.Razorpay) return Promise.resolve(true)
+  return new Promise((resolve) => {
+    const script = document.createElement("script")
+    script.src = "https://checkout.razorpay.com/v1/checkout.js"
+    script.async = true
+    script.onload = () => resolve(Boolean(window.Razorpay))
+    script.onerror = () => resolve(false)
+    document.body.appendChild(script)
+  })
+}
+
 export default function BillingPage() {
   const { t } = useI18n()
   const [user, setUser] = useState<UserProfile | null>(null)
@@ -17,6 +39,7 @@ export default function BillingPage() {
   const [feedback, setFeedback] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busyPlan, setBusyPlan] = useState<string | null>(null)
+  const [capturing, setCapturing] = useState(false)
 
   useEffect(() => {
     authApi
@@ -29,6 +52,37 @@ export default function BillingPage() {
       .plans()
       .then(setPlans)
       .catch(() => setError("Could not load live plans from backend API."))
+
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search)
+      const ppState = params.get("paypal")
+      const token = params.get("token")
+
+      if (ppState === "cancel") {
+        setError("PayPal checkout was canceled. No charge was made.")
+        window.history.replaceState({}, "", "/billing")
+      } else if (ppState === "return" && token) {
+        setCapturing(true)
+        dashboardApi
+          .capturePayPalOrder(token)
+          .then((res) => {
+            setFeedback(
+              `Payment confirmed! $${Number(res.amount).toFixed(2)} ${res.currency} captured (ID: ${res.capture_id}). Your plan is now active.`
+            )
+          })
+          .catch((err) => {
+            setError(
+              err instanceof ApiError
+                ? err.message
+                : "Could not finalize PayPal capture. Please contact support."
+            )
+          })
+          .finally(() => {
+            setCapturing(false)
+            window.history.replaceState({}, "", "/billing")
+          })
+      }
+    }
   }, [])
 
   const isOwner = Boolean(user?.is_platform_owner)
@@ -40,16 +94,65 @@ export default function BillingPage() {
     try {
       if (provider === "paypal") {
         const res = await dashboardApi.createPayPalOrder(planId, cycle)
-        if (res.approve_url) {
-          window.location.href = res.approve_url
+        const redirectUrl =
+          res.approve_url ||
+          res.links?.find(
+            (l) => (l.rel === "approve" || l.rel === "payer-action") && l.href
+          )?.href
+
+        if (redirectUrl) {
+          window.location.href = redirectUrl
           return
         }
-        setFeedback(`PayPal USD order created: ${res.order_id}`)
+        setError(
+          `PayPal order ${res.order_id} was created, but PayPal did not return an approval link.`
+        )
       } else {
         const res = await dashboardApi.createRazorpayOrder(planId, cycle)
-        setFeedback(
-          `Razorpay USD order created: ${res.order_id} ($${(res.amount_cents / 100).toFixed(2)} USD)`
-        )
+        const loaded = await loadRazorpayCheckout()
+        if (!loaded || !window.Razorpay) {
+          setError("Could not load Razorpay checkout popup. Please retry or use PayPal.")
+          return
+        }
+
+        const rzp = new window.Razorpay({
+          key: res.key_id,
+          amount: res.amount_cents,
+          currency: res.currency || "USD",
+          name: "GrowthAI",
+          description: `${planId.toUpperCase()} Plan (${cycle})`,
+          order_id: res.order_id,
+          prefill: {
+            email: user?.email || "",
+            name: user?.full_name || "",
+          },
+          theme: { color: "#0ea5e9" },
+          handler: async (resp: Record<string, string>) => {
+            try {
+              const verified = await dashboardApi.verifyRazorpayPayment({
+                razorpay_order_id: resp.razorpay_order_id,
+                razorpay_payment_id: resp.razorpay_payment_id,
+                razorpay_signature: resp.razorpay_signature,
+              })
+              if (verified.success) {
+                setFeedback(
+                  `Payment verified! Your ${verified.plan} plan is now active ($${(res.amount_cents / 100).toFixed(2)} USD).`
+                )
+              }
+            } catch (verErr) {
+              setError(
+                verErr instanceof ApiError
+                  ? verErr.message
+                  : "Payment verification failed. Please contact support."
+              )
+            }
+          },
+        })
+
+        rzp.on("payment.failed", (resp) => {
+          setError(resp?.error?.description || "Razorpay payment failed or was canceled.")
+        })
+        rzp.open()
       }
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
@@ -105,7 +208,7 @@ export default function BillingPage() {
                   "Self-Audit + GrowthAI Auto-Scan",
                   "21 Studio Neural Voices (Edge TTS · $0)",
                   "4 Bonus Tools (PDF, WhatsApp, Brief, Voice)",
-                  "Your Own Gmail OAuth (500–2k/day free)",
+                  "Your Own Gmail OAuth (Safe Limits)",
                 ].map((feat) => (
                   <div
                     key={feat}
@@ -140,7 +243,7 @@ export default function BillingPage() {
 
               <p className="text-xs text-purple-200/70 inline-flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                Regular customers still see all Small Business ($79–$479/mo promo) &amp; Big Business ($1,599–$4,799/mo promo &amp; annual USD) plans when they sign in.
+                Regular customers still see all Small Business ($79.20–$479.20/mo promo) &amp; Big Business ($1,599.20–$4,799.20/mo promo &amp; annual USD) plans when they sign in.
               </p>
             </div>
           </section>
@@ -149,9 +252,13 @@ export default function BillingPage() {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h1 className="text-4xl font-bold">{t.billingTitle}</h1>
-                  <span className="inline-flex items-center gap-1.5 text-sm text-gray-400">
-                    Every plan is billed strictly in USD ($) via PayPal or Razorpay.
-                  </span>
+                <span className="inline-flex items-center gap-1.5 text-sm text-gray-400 mt-1">
+                  Billed strictly in USD ($) per billing period — no surprise auto-charges. Eligible first purchases include our{" "}
+                  <Link href="/terms" className="text-cyan-300 hover:underline">
+                    7-day refund guarantee
+                  </Link>
+                  .
+                </span>
               </div>
               <div className="glass inline-flex rounded-xl p-1 gap-1">
                 <button
@@ -175,6 +282,12 @@ export default function BillingPage() {
               </div>
             </div>
 
+            {capturing && (
+              <LoadingPanel
+                title="Confirming PayPal Payment..."
+                subtitle="Verifying capture & activating your plan"
+              />
+            )}
             {feedback && (
               <div className="rounded-xl border border-green-500/40 bg-green-500/10 p-4 text-sm text-green-200">
                 {feedback}
@@ -192,7 +305,10 @@ export default function BillingPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {plans.map((plan) => {
                 const amount = cycle === "monthly" ? plan.price_monthly : plan.price_annual
-                const isSmallBiz = plan.id === "micro" || plan.id === "small" || plan.id === "growth_sb"
+                const promoAmount =
+                  cycle === "monthly" ? Number((amount * 0.8).toFixed(2)) : amount
+                const isSmallBiz =
+                  plan.id === "micro" || plan.id === "small" || plan.id === "growth_sb"
                 return (
                   <div
                     key={plan.id}
@@ -213,16 +329,12 @@ export default function BillingPage() {
                         </span>
                         <div className="text-[11px] uppercase tracking-wider text-purple-300 inline-flex items-center gap-1">
                           <Sparkles className="w-3 h-3" />
-                          {plan.trial_days}-day trial
+                          {plan.trial_days}-day refund window
                         </div>
                       </div>
                       <h2 className="text-2xl font-bold mt-2">{plan.name}</h2>
                       <div className="text-3xl font-bold mt-2">
-                        $
-                        {(cycle === "monthly"
-                          ? Math.round(amount * 0.8)
-                          : amount
-                        ).toLocaleString("en-US")}
+                        ${promoAmount.toLocaleString("en-US", { minimumFractionDigits: cycle === "monthly" ? 2 : 0, maximumFractionDigits: 2 })}
                         <span className="text-sm text-gray-400">
                           {" "}USD / {cycle === "monthly" ? "mo" : "yr"}
                         </span>
@@ -257,7 +369,7 @@ export default function BillingPage() {
                         onClick={() => handleCheckout(plan.id, "paypal")}
                         className="py-2.5 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white text-xs font-semibold hover:opacity-90 transition disabled:opacity-50"
                       >
-                        PayPal (USD)
+                        {busyPlan === `${plan.id}-paypal` ? "Opening..." : "PayPal (USD)"}
                       </button>
                       <button
                         type="button"
@@ -265,7 +377,7 @@ export default function BillingPage() {
                         onClick={() => handleCheckout(plan.id, "razorpay")}
                         className="py-2.5 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-100 text-xs font-semibold hover:bg-purple-500/30 transition disabled:opacity-50"
                       >
-                        Razorpay (USD)
+                        {busyPlan === `${plan.id}-razorpay` ? "Opening..." : "Razorpay (USD)"}
                       </button>
                     </div>
                   </div>
