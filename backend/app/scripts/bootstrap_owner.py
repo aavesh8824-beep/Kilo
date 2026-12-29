@@ -43,7 +43,7 @@ async def bootstrap_owner() -> int:
 
         if owner_org is None:
             owner_org = Organization(
-                name="GrowthAI Owner",
+                name="RevPilot Owner",
                 slug="growthai-owner",
                 plan="autonomous",
                 is_active=True,
@@ -60,7 +60,7 @@ async def bootstrap_owner() -> int:
             owner_user = User(
                 email=owner_email,
                 hashed_password=hash_password(owner_password),
-                full_name="GrowthAI Owner",
+                full_name="RevPilot Owner",
                 role="owner",
                 org_id=owner_org.id,
                 is_verified=True,

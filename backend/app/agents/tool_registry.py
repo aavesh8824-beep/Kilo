@@ -270,7 +270,7 @@ async def _crm_lead_tool(params: Dict[str, Any]) -> Dict[str, Any]:
 
 async def _calendar_tool(params: Dict[str, Any]) -> Dict[str, Any]:
     """
-    Production GrowthAI calendar tool backed by the tenant-safe
+    Production RevPilot calendar tool backed by the tenant-safe
     appointments table.
 
     Security boundary:

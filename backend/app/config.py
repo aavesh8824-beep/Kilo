@@ -72,7 +72,7 @@ class Settings(BaseSettings):
     SMTP_USER: str = ""
     SMTP_PASSWORD: str = ""
     SMTP_FROM: str = ""
-    EMAIL_FROM_NAME: str = "GrowthAI"
+    EMAIL_FROM_NAME: str = "RevPilot"
 
     # Voice
     VOICE_API_KEY: str = ""

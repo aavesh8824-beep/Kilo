@@ -93,7 +93,7 @@ async def create_lead(
                 subj, body = build_auto_email_content(
                     message_type="welcome",
                     client_name=client_name,
-                    plan_name="GrowthAI Autonomous Workforce",
+                    plan_name="RevPilot Autonomous Workforce",
                     amount_usd=1599.0,
                     payment_due_date=due_label,
                     saved_cfg=auto_cfg,

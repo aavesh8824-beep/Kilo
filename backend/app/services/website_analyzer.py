@@ -535,7 +535,7 @@ class WebsiteAnalyzer:
                     raise ValueError("Redirect URL is not allowed for analysis")
                 response = await client.get(
                     current_url,
-                    headers={"User-Agent": "GrowthAI-WebsiteAnalyzer/1.0"},
+                    headers={"User-Agent": "RevPilot-WebsiteAnalyzer/1.0"},
                 )
                 if response.is_redirect:
                     location = response.headers.get("location")

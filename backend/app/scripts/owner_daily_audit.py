@@ -142,7 +142,7 @@ async def run_daily_owner_audit() -> dict:
 
         ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
         lines = [
-            f"GrowthAI Daily AI Ops Report ({ts})",
+            f"RevPilot Daily AI Ops Report ({ts})",
             f"Uptime: Frontend={frontend_status} | Backend={backend_status} | DB={'OK' if db_ok else 'FAIL'} | AI={ai_status}",
             f"Stats: Orgs={orgs} | Users={users} | Leads={leads} | Deals={deals} | Workflows={workflows} | Paid=${paid_usd:,.2f} USD",
             "Action Items:",
@@ -169,7 +169,7 @@ async def run_daily_owner_audit() -> dict:
             db=db,
             org_id=owner.org_id,
             to=owner.email,
-            subject=f"GrowthAI Daily AI Ops Report — {ts[:10]}",
+            subject=f"RevPilot Daily AI Ops Report — {ts[:10]}",
             body=report,
         )
         encoded = quote(report, safe="")

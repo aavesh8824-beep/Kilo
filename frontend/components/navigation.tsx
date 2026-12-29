@@ -54,11 +54,10 @@ export function Navigation() {
         </Link>
 
         <nav className="hidden md:flex items-center gap-6 text-[13px] font-medium text-[#374151]">
-          <Link href="/" className="hover:text-[#6D28D9] transition">Home</Link>
-          <Link href="/#workforce" className="hover:text-[#6D28D9] transition">{t.workforce}</Link>
-          <Link href="/#pricing" className="hover:text-[#6D28D9] transition">{t.pricing}</Link>
-          <Link href="/analyze" className="hover:text-[#6D28D9] transition">Analyze</Link>
-          <Link href="/settings" className="hover:text-[#6D28D9] transition">{t.settings}</Link>
+          <Link href="/" className="hover:text-[#0284C7] transition font-semibold">Home</Link>
+          <Link href="/#workforce" className="hover:text-[#0284C7] transition">{t.workforce}</Link>
+          <Link href="/#pricing" className="hover:text-[#0284C7] transition">{t.pricing}</Link>
+          <Link href="/analyze" className="hover:text-[#0284C7] transition">Analyze</Link>
           <select
             aria-label="Select language"
             value={lang}
@@ -78,26 +77,32 @@ export function Navigation() {
           {user ? (
             <>
               <Link
+                href="/settings"
+                className="text-[12px] font-semibold text-[#4B5563] hover:text-[#0284C7] transition whitespace-nowrap border-r border-gray-200 pr-3"
+              >
+                {t.settings}
+              </Link>
+              <Link
                 href="/billing"
-                className="text-[13px] font-semibold text-[#374151] hover:text-[#6D28D9] transition whitespace-nowrap"
+                className="text-[13px] font-semibold text-[#374151] hover:text-[#0284C7] transition whitespace-nowrap"
               >
                 {user.is_platform_owner ? "Free Plan" : "Billing"}
               </Link>
               <Link
                 href="/dashboard"
-                className="btn-sheen px-4 py-2 rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-[12px] font-semibold transition shadow-sm whitespace-nowrap"
+                className="btn-sheen px-4 py-2 rounded-full bg-gradient-to-r from-[#0284C7] to-[#10B981] hover:brightness-105 text-white text-[12px] font-semibold transition shadow-sm whitespace-nowrap"
               >
                 Dashboard
               </Link>
             </>
           ) : (
             <>
-              <Link href="/login" className="text-[13px] font-semibold text-[#374151] hover:text-[#6D28D9] transition whitespace-nowrap">
+              <Link href="/login" className="text-[13px] font-semibold text-[#374151] hover:text-[#0284C7] transition whitespace-nowrap">
                 {t.signIn}
               </Link>
               <Link
                 href="/signup"
-                className="btn-sheen px-4 py-2 rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-[12px] font-semibold transition shadow-sm whitespace-nowrap"
+                className="btn-sheen px-4 py-2 rounded-full bg-gradient-to-r from-[#0284C7] to-[#10B981] hover:brightness-105 text-white text-[12px] font-semibold transition shadow-sm whitespace-nowrap"
               >
                 Try For Free
               </Link>

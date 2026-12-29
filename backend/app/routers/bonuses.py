@@ -105,7 +105,7 @@ def build_proposal_pdf_bytes(
     """Pure-Python valid PDF 1.4 generator with zero external dependencies."""
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     lines: list[tuple[str, int, str]] = [
-        ("F2", 22, "GrowthAI - Autonomous AI Workforce"),
+        ("F2", 22, "RevPilot - Autonomous AI Workforce"),
         ("F1", 11, f"Custom USD Proposal  |  Date: {today}"),
         ("F1", 10, "----------------------------------------------------------------------------"),
         ("F2", 14, f"Prepared For: {client_name} ({company_name})"),
@@ -236,10 +236,10 @@ async def generate_proposal(
                 status_code=400,
                 detail="client_email is required when send_gmail is true",
             )
-        subject = f"GrowthAI USD Proposal for {payload.company_name} ({plan['name']} Plan)"
+        subject = f"RevPilot USD Proposal for {payload.company_name} ({plan['name']} Plan)"
         body = (
             f"Hi {payload.client_name},\n\n"
-            f"Here is your custom GrowthAI proposal for {payload.company_name}.\n\n"
+            f"Here is your custom RevPilot proposal for {payload.company_name}.\n\n"
             f"Recommended Plan: {plan['name']} ({plan['agent_limit']} AI Agents)\n"
             f"Launch Promo (First {PROMO_MONTHS} mo, 20% off): ${promo_monthly:,.2f}/mo USD\n"
             f"Regular Monthly: ${plan['price_monthly']:,.2f}/mo USD\n"
@@ -319,7 +319,7 @@ async def generate_whatsapp_followup_link(
         else f"${plan['price_annual']:,.2f}/yr USD"
     )
     message = (
-        f"Hi {payload.client_name}! Here is your GrowthAI {plan['name']} plan "
+        f"Hi {payload.client_name}! Here is your RevPilot {plan['name']} plan "
         f"({plan['agent_limit']} AI Agents): {price_line}.\n"
         f"Includes 4 FREE bonuses: Auto Proposal PDF, WhatsApp Payment Link, Daily Morning Brief & Unlimited Browser Voice.\n"
         + (f"{payload.custom_note.strip()}\n" if payload.custom_note else "")
@@ -364,7 +364,7 @@ async def _collect_morning_brief(db: AsyncSession, org_id: str) -> dict:
 
     date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     summary_lines = [
-        f"GrowthAI Daily Owner Morning Brief ({date_str})",
+        f"RevPilot Daily Owner Morning Brief ({date_str})",
         f"- Total Leads: {int(leads_count)} | Customers: {int(customers_count)}",
         f"- Active Deals: {int(deals_count)} | Pipeline Value: ${float(pipeline_value):,.2f} USD",
         f"- Pending Tasks: {int(open_tasks)} | Scheduled Calls: {int(upcoming_appts)}",
@@ -401,7 +401,7 @@ async def morning_brief_send(
         db=db,
         org_id=current_user.org_id,
         to=current_user.email,
-        subject=f"GrowthAI Morning Brief — {brief['date']}",
+        subject=f"RevPilot Morning Brief — {brief['date']}",
         body=brief["summary_text"] + "\n\nOpen Dashboard: " + f"{_frontend_base_url()}/dashboard",
     )
     if not ok:
