@@ -13,17 +13,17 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    logger.info("Starting GrowthAI application")
+    logger.info("Starting RevPilot application")
     logger.info("Database schema is managed by Alembic migrations")
     yield
-    logger.info("Shutting down GrowthAI application")
+    logger.info("Shutting down RevPilot application")
     await close_db()
     logger.info("Database connections closed")
 
 
 app = FastAPI(
     title=settings.APP_NAME,
-    description="GrowthAI — Autonomous AI Workforce for Every Business",
+    description="RevPilot — Autonomous AI Workforce for Every Business",
     version=settings.APP_VERSION,
     lifespan=lifespan,
     docs_url=None if settings.APP_ENV == "production" else "/docs",
@@ -55,7 +55,7 @@ async def health_check():
 @app.get("/")
 async def root():
     return {
-        "product": "GrowthAI",
+        "product": "RevPilot",
         "tagline": "AI That Works. Systems That Evolve.",
         "version": settings.APP_VERSION,
     }
