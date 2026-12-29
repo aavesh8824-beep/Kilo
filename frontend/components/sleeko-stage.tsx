@@ -438,12 +438,27 @@ export function SleekoStage() {
                   </h1>
 
                   {/* HIGHLIGHTED Hero Subtitle Pill */}
-                  <p className="text-sm sm:text-[15px] font-semibold text-[#1E0A5E] max-w-xl mb-6 rounded-2xl bg-white/85 backdrop-blur-md border border-purple-300/80 px-5 py-2.5 shadow-[0_10px_30px_rgba(124,58,237,0.16)] leading-relaxed">
-                    20 specialized AI agents that{" "}
-                    <span className="text-[#6D28D9]">talk by voice</span>, send emails from{" "}
-                    <span className="text-[#6D28D9]">your own Gmail</span>, score leads &amp;{" "}
-                    <span className="text-[#6D28D9]">book meetings 24/7</span>.
+                  <p className="text-sm sm:text-[15px] font-semibold text-[#1E0A5E] max-w-xl mb-5 rounded-2xl bg-white/85 backdrop-blur-md border border-purple-300/80 px-5 py-2.5 shadow-[0_10px_30px_rgba(124,58,237,0.16)] leading-relaxed">
+                    20 AI agent roles powered by 12 live tools —{" "}
+                    <span className="text-[#0284C7]">scan your website</span>, reply via{" "}
+                    <span className="text-[#047857]">your own Gmail</span>, score leads &amp;{" "}
+                    <span className="text-[#0284C7]">automate follow-ups</span>.
                   </p>
+
+                  <div className="mb-4 flex flex-wrap items-center justify-center gap-2.5">
+                    <Link
+                      href="/analyze"
+                      className="btn-sheen px-6 py-2.5 rounded-full bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#10B981] text-white text-sm font-bold shadow-[0_12px_30px_rgba(14,165,233,0.35)] hover:brightness-105 transition"
+                    >
+                      Scan My Website Free →
+                    </Link>
+                    <Link
+                      href="/#pricing"
+                      className="px-5 py-2.5 rounded-full bg-white/90 border border-emerald-300/80 text-[#065F46] text-xs font-bold shadow-sm hover:bg-emerald-50 transition"
+                    >
+                      Small Biz Plans from $79.20/mo
+                    </Link>
+                  </div>
 
                   <div className="w-full max-w-xl rounded-2xl bg-white/90 backdrop-blur-md border border-white shadow-[0_16px_48px_rgba(109,40,217,0.18)] p-2">
                     <VoiceCommandAgent />

@@ -341,7 +341,7 @@ function PlanCard({
 
 export function Pricing() {
   const [cycle, setCycle] = useState<"promo" | "monthly" | "annual">("promo")
-  const [segment, setSegment] = useState<"all" | "small" | "big">("all")
+  const [segment, setSegment] = useState<"all" | "small" | "big">("small")
   const [isSignedIn, setIsSignedIn] = useState(false)
   const [isOwner, setIsOwner] = useState(false)
 
@@ -397,7 +397,7 @@ export function Pricing() {
               <Flame className="w-4 h-4 text-amber-300 crown-float" />
             </span>
             <span>
-              Launch Sale: <span className="text-amber-200 font-bold">20% OFF</span> first 2 months — Small Business from <strong className="text-emerald-200">$79/mo</strong> &amp; Big Business from <strong className="text-amber-200">$1,599/mo</strong>!
+              Launch Sale: <span className="text-amber-200 font-bold">20% OFF</span> first 2 months — Small Business starts at <strong className="text-emerald-200">$79.20/mo</strong> (7-day refund guarantee)!
             </span>
           </div>
           <span className="inline-flex items-center gap-1 rounded-full bg-white/15 border border-white/25 px-3 py-1 text-[11px] font-bold uppercase tracking-wide shrink-0">
@@ -421,9 +421,9 @@ export function Pricing() {
             {/* Business Size Switcher */}
             <div className="inline-flex rounded-full bg-emerald-50 border border-emerald-200 p-1 gap-1">
               {[
-                { id: "all", label: "All Plans" },
                 { id: "small", label: "Small Biz" },
                 { id: "big", label: "Big Biz" },
+                { id: "all", label: "All Plans" },
               ].map((tab) => (
                 <button
                   key={tab.id}

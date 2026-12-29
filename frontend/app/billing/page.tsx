@@ -362,23 +362,18 @@ export default function BillingPage() {
                       ))}
                     </ul>
 
-                    <div className="grid grid-cols-2 gap-2">
+                    <div className="space-y-2">
                       <button
                         type="button"
                         disabled={busyPlan !== null}
                         onClick={() => handleCheckout(plan.id, "paypal")}
-                        className="py-2.5 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white text-xs font-semibold hover:opacity-90 transition disabled:opacity-50"
+                        className="w-full py-2.5 rounded-lg bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#10B981] text-white text-xs font-bold hover:brightness-105 transition disabled:opacity-50 shadow-md"
                       >
-                        {busyPlan === `${plan.id}-paypal` ? "Opening..." : "PayPal (USD)"}
+                        {busyPlan === `${plan.id}-paypal` ? "Opening PayPal..." : "Pay with PayPal (USD) →"}
                       </button>
-                      <button
-                        type="button"
-                        disabled={busyPlan !== null}
-                        onClick={() => handleCheckout(plan.id, "razorpay")}
-                        className="py-2.5 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-100 text-xs font-semibold hover:bg-purple-500/30 transition disabled:opacity-50"
-                      >
-                        {busyPlan === `${plan.id}-razorpay` ? "Opening..." : "Razorpay (USD)"}
-                      </button>
+                      <p className="text-[11px] text-gray-400 text-center leading-snug">
+                        One-time USD charge per period · No auto-renewal · 7-day refund guarantee. Card / Razorpay coming soon.
+                      </p>
                     </div>
                   </div>
                 )
