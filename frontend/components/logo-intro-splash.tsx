@@ -337,7 +337,7 @@ export function LogoIntroSplash() {
                   className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-[36px] sm:rounded-[42px]"
                 >
                   <img
-                    src="/revpilot-logo.jpg?v=10"
+                    src="/revpilot-logo.jpg?v=11"
                     alt="RevPilot Apex HD Emblem"
                     width={180}
                     height={180}

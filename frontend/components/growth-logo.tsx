@@ -17,7 +17,7 @@ export function GrowthLogo({
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
       <img
-        src="/revpilot-mark.jpg?v=10"
+        src="/revpilot-mark.jpg?v=11"
         alt="RevPilot logo"
         width={size}
         height={size}

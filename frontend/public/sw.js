@@ -1,5 +1,5 @@
-const CACHE_NAME = "revpilot-shell-v10"
-const STATIC_ASSETS = ["/", "/manifest.webmanifest", "/revpilot-mark.jpg?v=10", "/icon.svg?v=10", "/icon-192.png?v=10", "/icon-512.png?v=10"]
+const CACHE_NAME = "revpilot-shell-v11"
+const STATIC_ASSETS = ["/", "/manifest.webmanifest", "/revpilot-mark.jpg?v=11", "/icon.svg?v=11", "/icon-192.png?v=11", "/icon-512.png?v=11"]
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

@@ -1,32 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
   <defs>
     <linearGradient id="rpBg" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#08162A"/>
-      <stop offset="100%" stop-color="#041218"/>
-    </radialGradient>
-    <radialGradient id="rpSky" cx="20%" cy="18%" r="62%">
-      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.46"/>
+      <stop offset="0%" stop-color="#060F1E"/>
+      <stop offset="100%" stop-color="#031318"/>
+    </linearGradient>
+    <radialGradient id="rpSky" cx="20%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.5"/>
       <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="rpEm" cx="80%" cy="82%" r="62%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.42"/>
+    <radialGradient id="rpEm" cx="80%" cy="80%" r="62%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.46"/>
       <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="rpStroke" x1="24" y1="78" x2="76" y2="22" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#F0F9FF"/>
+    <linearGradient id="rp20" x1="12" y1="18" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0F9FF"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
     </linearGradient>
-    <linearGradient id="rpLeg" x1="48" y1="53" x2="72" y2="76" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#34D399"/>
+    <linearGradient id="rpBar" x1="16" y1="0" x2="42" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="rpR" x1="48" y1="24" x2="88" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D1FAE5"/>
       <stop offset="100%" stop-color="#059669"/>
     </linearGradient>
   </defs>
   <rect width="100" height="100" rx="22" fill="url(#rpBg)"/>
   <rect width="100" height="100" rx="22" fill="url(#rpSky)"/>
   <rect width="100" height="100" rx="22" fill="url(#rpEm)"/>
-  <circle cx="50" cy="50" r="36" stroke="#BAE6FD" stroke-opacity="0.14" stroke-width="0.9"/>
-  <rect x="1" y="1" width="98" height="98" rx="21" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.2"/>
-  <path d="M31 75V28H54C61.5 28 68 33.6 68 40.5C68 47.4 61.5 53 54 53H39.5" stroke="url(#rpStroke)" stroke-width="8.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M51.5 54.5L69.8 74.8" stroke="url(#rpLeg)" stroke-width="8.8" stroke-linecap="round"/>
-  <path d="M59 29.1A13.5 12.5 0 0 1 67.6 38.4" stroke="#FDE047" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="50" cy="50" r="42" stroke="#BAE6FD" stroke-opacity="0.16" stroke-width="0.8"/>
+  <rect x="1" y="1" width="98" height="98" rx="21" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.2"/>
+  <text x="14" y="48" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="30" fill="url(#rp20)">20</text>
+  <line x1="16" y1="57" x2="41" y2="57" stroke="url(#rpBar)" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="46" y="76" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="56" fill="url(#rpR)">R</text>
 </svg>
