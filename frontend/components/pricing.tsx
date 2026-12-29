@@ -1,7 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
+import { authApi } from "@/lib/api"
 import { motion } from "framer-motion"
 import { Building2, Check, Crown, Flame, ShieldCheck, Sparkles, Store, Tag, Zap } from "lucide-react"
 
@@ -153,7 +154,17 @@ const SMALL_DETAILS = [
   { label: "Checkout Options", value: "PayPal & Razorpay (USD)", note: "Includes auto payment-date reminders" },
 ]
 
-function PlanCard({ plan, cycle }: { plan: PricingPlan; cycle: "promo" | "monthly" | "annual" }) {
+function PlanCard({
+  plan,
+  cycle,
+  isSignedIn,
+  isOwner,
+}: {
+  plan: PricingPlan
+  cycle: "promo" | "monthly" | "annual"
+  isSignedIn: boolean
+  isOwner: boolean
+}) {
   const savingsTwoMo = (plan.monthly - plan.promoMonthly) * 2
   const perAgent =
     cycle === "promo"
@@ -302,10 +313,20 @@ function PlanCard({ plan, cycle }: { plan: PricingPlan; cycle: "promo" | "monthl
         </ul>
 
         <Link
-          href={`/signup?plan=${plan.id}&cycle=${cycle === "annual" ? "annual" : "monthly"}`}
+          href={
+            isOwner
+              ? "/dashboard"
+              : isSignedIn
+                ? `/billing?plan=${plan.id}&cycle=${cycle === "annual" ? "annual" : "monthly"}`
+                : `/signup?plan=${plan.id}&cycle=${cycle === "annual" ? "annual" : "monthly"}`
+          }
           className={`btn-sheen w-full py-2.5 rounded-full text-xs font-bold text-center transition ${btnTheme}`}
         >
-          Try {plan.name} ({plan.agents} {plan.agents === 1 ? "Agent" : "Agents"})
+          {isOwner
+            ? "Included Free · Dashboard →"
+            : isSignedIn
+              ? `Go to Checkout (${plan.name}) →`
+              : `Try ${plan.name} (${plan.agents} ${plan.agents === 1 ? "Agent" : "Agents"})`}
         </Link>
       </div>
     </div>
@@ -315,6 +336,27 @@ function PlanCard({ plan, cycle }: { plan: PricingPlan; cycle: "promo" | "monthl
 export function Pricing() {
   const [cycle, setCycle] = useState<"promo" | "monthly" | "annual">("promo")
   const [segment, setSegment] = useState<"all" | "small" | "big">("all")
+  const [isSignedIn, setIsSignedIn] = useState(false)
+  const [isOwner, setIsOwner] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    authApi
+      .me()
+      .then((me) => {
+        if (!active) return
+        setIsSignedIn(true)
+        setIsOwner(Boolean(me?.is_platform_owner))
+      })
+      .catch(() => {
+        if (!active) return
+        setIsSignedIn(false)
+        setIsOwner(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [])
 
   return (
     <section id="pricing" className="below-fold-perf relative z-10 px-5 py-20 scroll-mt-20 bg-white/75 border-t border-[#EDE9FE]">
@@ -418,7 +460,7 @@ export function Pricing() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {SMALL_PLANS.map((plan) => (
-                <PlanCard key={plan.id} plan={plan} cycle={cycle} />
+                <PlanCard key={plan.id} plan={plan} cycle={cycle} isSignedIn={isSignedIn} isOwner={isOwner} />
               ))}
             </div>
           </div>
@@ -447,7 +489,7 @@ export function Pricing() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {BIG_PLANS.map((plan) => (
-                <PlanCard key={plan.id} plan={plan} cycle={cycle} />
+                <PlanCard key={plan.id} plan={plan} cycle={cycle} isSignedIn={isSignedIn} isOwner={isOwner} />
               ))}
             </div>
           </div>
@@ -503,7 +545,7 @@ export function Pricing() {
               </p>
             </div>
             <Link
-              href="/signup?plan=membership"
+              href={isOwner ? "/dashboard" : isSignedIn ? "/billing?plan=membership" : "/signup?plan=membership"}
               className="btn-sheen px-6 py-2.5 rounded-full bg-gradient-to-r from-[#1E0A5E] to-[#6D28D9] text-white text-xs font-semibold hover:opacity-95 transition shrink-0 shadow-lg"
             >
               Join Club →

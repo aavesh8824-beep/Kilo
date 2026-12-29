@@ -28,7 +28,16 @@ function LoginForm() {
     const code = searchParams.get("error")
     if (code && ERROR_MESSAGES[code]) {
       setError(ERROR_MESSAGES[code])
+      return
     }
+    authApi
+      .me()
+      .then(() => {
+        router.replace("/dashboard")
+      })
+      .catch(() => {
+        // Not signed in — stay on login page
+      })
   }, [router, searchParams])
 
   async function handleSubmit(event: FormEvent) {

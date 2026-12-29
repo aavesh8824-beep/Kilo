@@ -33,7 +33,26 @@ function SignupForm() {
 
   useEffect(() => {
     router.prefetch("/dashboard")
-  }, [router])
+    const hasExplicitPlan = Boolean(searchParams.get("plan"))
+    authApi
+      .me()
+      .then((me) => {
+        if (me?.is_platform_owner) {
+          router.replace("/dashboard")
+        } else if (hasExplicitPlan) {
+          const cycleParam = searchParams.get("cycle")
+          const q = cycleParam
+            ? `?plan=${encodeURIComponent(selectedPlan)}&cycle=${encodeURIComponent(cycleParam)}`
+            : `?plan=${encodeURIComponent(selectedPlan)}`
+          router.replace(`/billing${q}`)
+        } else {
+          router.replace("/dashboard")
+        }
+      })
+      .catch(() => {
+        // Not signed in — stay on signup page
+      })
+  }, [router, searchParams, selectedPlan])
 
   function toSlug(name: string): string {
     const base = name
