@@ -77,9 +77,9 @@ def _pick_recommendation(message: str) -> dict:
             "action_url": "/billing?plan=autonomous",
         }
     return {
-        "suggested_plan": "standard",
-        "action_label": "Get Started (4 AI Agents)",
-        "action_url": "/signup?plan=standard",
+        "suggested_plan": "small",
+        "action_label": "Start Small Biz ($79.20–$239.20/mo)",
+        "action_url": "/billing?plan=micro",
     }
 
 _BLOCKED_CONTEXT_KEYS = {
@@ -243,9 +243,12 @@ async def ai_completion(
     if request.stream:
         prompt = request.prompt
         if request.agent_id:
-            from app.ai.prompts import get_prompt
+            from app.ai.prompts import get_assistant_prompt, get_prompt
 
-            prompt = get_prompt(request.agent_id, {**safe_context, "prompt": request.prompt})
+            if isinstance(request.prompt, str) and request.prompt.strip():
+                prompt = get_assistant_prompt(request.agent_id, request.prompt, safe_context)
+            else:
+                prompt = get_prompt(request.agent_id, safe_context)
 
         async def event_stream():
             try:
@@ -335,19 +338,19 @@ async def public_command_agent(
 
     rec = _pick_recommendation(payload.message)
     system_prompt = (
-        "You are GrowthAI's fast, helpful Voice & Chat Command Concierge. "
+        "You are RevPilot's fast, helpful Voice & Chat Command Concierge. "
         "CRITICAL FACTS — never hallucinate other URLs: "
         "The ONLY official website URL is https://growthai.pages.dev (NEVER say growthai.com!). "
         "The live Website Analyzer is at https://growthai.pages.dev/analyze. "
         "Reply in the same language the user writes (Hindi, Hinglish, or English). "
         "Keep answers concise (max 3 short sentences). "
-        "Small Business USD Plans (20% off first 2 mo): Mini Starter $79/mo (then $99, 1 agent), "
-        "Small Biz $239/mo (then $299, 2 agents), Growth Lite $479/mo (then $599, 3 agents). "
-        "Big Business USD Plans (20% off first 2 mo): Standard $1,599/mo (then $1,999, 4 agents), "
-        "Premium $2,399/mo (then $2,999, 7 agents), Enterprise $3,199/mo (then $3,999, 13 agents), "
-        "Autonomous $4,799/mo (then $5,999, all 20 agents). "
-        "Features: 20 AI agents, 21 Studio Neural Voices ($0), Gmail OAuth auto-messages & payment due-date reminders, "
-        "Auto Proposal PDF, WhatsApp links, and live Website Scanner at /analyze. "
+        "Small Business USD Plans (20% off first 2 mo): Mini Starter $79.20/mo (then $99, 1 agent), "
+        "Small Biz $239.20/mo (then $299, 2 agents), Growth Lite $479.20/mo (then $599, 3 agents). "
+        "Big Business USD Plans (20% off first 2 mo): Standard $1,599.20/mo (then $1,999, 4 agents), "
+        "Premium $2,399.20/mo (then $2,999, 7 agents), Enterprise $3,199.20/mo (then $3,999, 13 agents), "
+        "Autonomous $4,799.20/mo (then $5,999, all 20 agents). "
+        "Features: 20 AI agent roles powered by 12 live tools, 21 Studio Neural Voices ($0), Gmail OAuth auto-messages & payment due-date reminders, "
+        "Auto Proposal PDF, 1-click WhatsApp links, and live AI Website Scanner at /analyze. "
         "If the user asks to scan a website, guide them directly to click the Analyze My Website button.\n"
         f"User asks: {payload.message.strip()}"
     )
@@ -388,9 +391,9 @@ async def public_command_agent(
 
     if not reply_text:
         reply_text = (
-            "I can help you hire the right AI team in 1 step! "
-            "Start with Standard ($1,599/mo for first 2 months, 4 AI agents) "
-            "or analyze your website for free first."
+            "I can help you launch RevPilot in 1 step! "
+            "Start with Mini Starter ($79.20/mo promo, 1 AI agent) or Small Biz ($239.20/mo promo, 2 agents), "
+            "or run a free website scan first."
         )
 
     return {

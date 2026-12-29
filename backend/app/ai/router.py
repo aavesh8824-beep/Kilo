@@ -7,6 +7,10 @@ class ModelRouter:
     @staticmethod
     async def complete(prompt: str, agent_id: Optional[str] = None, model: Optional[str] = None, max_tokens: int = 1024, temperature: float = 0.7, context: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
         if agent_id:
-            from app.ai.prompts import get_prompt
-            prompt = get_prompt(agent_id, context or {})
+            from app.ai.prompts import get_assistant_prompt, get_prompt
+
+            if isinstance(prompt, str) and prompt.strip():
+                prompt = get_assistant_prompt(agent_id, prompt, context or {})
+            else:
+                prompt = get_prompt(agent_id, context or {})
         return await ai_gateway.generate(prompt, model, max_tokens, temperature, context)
