@@ -9,13 +9,13 @@ import { LoadingPanel } from "@/components/loading-panel"
 import { authApi, ApiError } from "@/lib/api"
 
 const PLAN_DISPLAY: Record<string, string> = {
-  micro: "Mini Starter — $79/mo promo",
-  small: "Small Biz — $239/mo promo",
-  growth_sb: "Growth Lite — $479/mo promo",
-  standard: "Standard — $1,599/mo promo",
-  premium: "Premium — $2,399/mo promo",
-  enterprise: "Enterprise — $3,199/mo promo",
-  autonomous: "Autonomous — $4,799/mo promo",
+  micro: "Mini Starter — $79.20/mo promo",
+  small: "Small Biz — $239.20/mo promo",
+  growth_sb: "Growth Lite — $479.20/mo promo",
+  standard: "Standard — $1,599.20/mo promo",
+  premium: "Premium — $2,399.20/mo promo",
+  enterprise: "Enterprise — $3,199.20/mo promo",
+  autonomous: "Autonomous — $4,799.20/mo promo",
 }
 
 function SignupForm() {

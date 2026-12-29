@@ -26,10 +26,10 @@ const SMALL_PLANS: PricingPlan[] = [
     name: "Mini Starter",
     segment: "small",
     monthly: 99,
-    promoMonthly: 79,
+    promoMonthly: 79.2,
     annual: 999,
     agents: 1,
-    trial: "7-Day Trial",
+    trial: "7-Day Refund",
     scopeNote: "Short Access · Solo Shops",
     features: [
       "1 AI Agent (Lead / Reply)",
@@ -43,11 +43,11 @@ const SMALL_PLANS: PricingPlan[] = [
     name: "Small Biz",
     segment: "small",
     monthly: 299,
-    promoMonthly: 239,
+    promoMonthly: 239.2,
     annual: 2999,
     agents: 2,
     popular: true,
-    trial: "7-Day Trial",
+    trial: "7-Day Refund",
     scopeNote: "Short Access · Clinics & Local",
     features: [
       "2 AI Agents (Sales + Email)",
@@ -61,10 +61,10 @@ const SMALL_PLANS: PricingPlan[] = [
     name: "Growth Lite",
     segment: "small",
     monthly: 599,
-    promoMonthly: 479,
+    promoMonthly: 479.2,
     annual: 5999,
     agents: 3,
-    trial: "7-Day Trial",
+    trial: "7-Day Refund",
     scopeNote: "Short Access · Growing Teams",
     features: [
       "3 AI Agents (Sales + Email + Follow-Up)",
@@ -81,10 +81,10 @@ const BIG_PLANS: PricingPlan[] = [
     name: "Standard",
     segment: "big",
     monthly: 1999,
-    promoMonthly: 1599,
-    annual: 25000,
+    promoMonthly: 1599.2,
+    annual: 19990,
     agents: 4,
-    trial: "7-Day Free Trial",
+    trial: "7-Day Refund",
     scopeNote: "Full Access · Agencies",
     features: [
       "4 AI Agents",
@@ -98,11 +98,11 @@ const BIG_PLANS: PricingPlan[] = [
     name: "Premium",
     segment: "big",
     monthly: 2999,
-    promoMonthly: 2399,
-    annual: 35000,
+    promoMonthly: 2399.2,
+    annual: 29990,
     agents: 7,
     popular: true,
-    trial: "7-Day Free Trial",
+    trial: "7-Day Refund",
     scopeNote: "Full Access · Scaling Brands",
     features: [
       "7 AI Agents",
@@ -116,10 +116,10 @@ const BIG_PLANS: PricingPlan[] = [
     name: "Enterprise",
     segment: "big",
     monthly: 3999,
-    promoMonthly: 3199,
-    annual: 45000,
+    promoMonthly: 3199.2,
+    annual: 39990,
     agents: 13,
-    trial: "7-Day Free Trial",
+    trial: "7-Day Refund",
     scopeNote: "Full Access · Multi-Team",
     features: [
       "13 AI Agents",
@@ -133,10 +133,10 @@ const BIG_PLANS: PricingPlan[] = [
     name: "Autonomous",
     segment: "big",
     monthly: 5999,
-    promoMonthly: 4799,
-    annual: 59999,
+    promoMonthly: 4799.2,
+    annual: 59990,
     agents: 20,
-    trial: "7-Day Free Trial",
+    trial: "7-Day Refund",
     scopeNote: "Unlimited · White-Label",
     features: [
       "All 20 AI Agents",
@@ -148,8 +148,8 @@ const BIG_PLANS: PricingPlan[] = [
 ]
 
 const SMALL_DETAILS = [
-  { label: "Small Business Access", value: "$79–$479/mo (Promo)", note: "1–3 agents · focused short access" },
-  { label: "Big Business Access", value: "$1,599–$4,799/mo (Promo)", note: "4–20 agents · full autonomy & voice" },
+  { label: "Small Business Access", value: "$79.20–$479.20/mo (Promo)", note: "1–3 agents · focused short access" },
+  { label: "Big Business Access", value: "$1,599.20–$4,799.20/mo (Promo)", note: "4–20 agents · full autonomy & voice" },
   { label: "Membership Club", value: "$150/mo · $700/6mo · $1,000/yr", note: "Templates, playbooks & early drops" },
   { label: "Checkout Options", value: "PayPal & Razorpay (USD)", note: "Includes auto payment-date reminders" },
 ]
@@ -256,12 +256,12 @@ function PlanCard({
         {cycle === "promo" && (
           <>
             <div className="text-3xl font-extrabold flex items-baseline gap-0.5">
-              <span className={priceClass}>${plan.promoMonthly.toLocaleString("en-US")}</span>
+              <span className={priceClass}>${plan.promoMonthly.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
               <span className={`text-sm font-medium ${isDark ? "text-white/80" : "text-gray-600"}`}>/mo</span>
             </div>
             <p className={`text-xs mt-1 ${isDark ? "text-amber-100/90" : isSmall ? "text-emerald-900" : "text-[#4C1D95]"}`}>
               <span className="line-through opacity-70">${plan.monthly.toLocaleString("en-US")}</span>{" "}
-              · Save <strong className={isDark ? "text-amber-300" : "text-emerald-600"}>${savingsTwoMo.toLocaleString("en-US")}</strong> (2 mo)
+              · Save <strong className={isDark ? "text-amber-300" : "text-emerald-600"}>${savingsTwoMo.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> (2 mo)
             </p>
           </>
         )}
@@ -481,10 +481,10 @@ export function Pricing() {
               </div>
               <span className="rounded-full bg-purple-50 border border-purple-200 px-3 py-1 text-[10px] font-bold uppercase text-[#5B21B6]">
                 {cycle === "promo"
-                  ? "$1,599 – $4,799 / mo promo"
+                  ? "$1,599.20 – $4,799.20 / mo promo"
                   : cycle === "monthly"
                   ? "$1,999 – $5,999 / mo"
-                  : "$25,000 – $59,999 / yr"}
+                  : "$19,990 – $59,990 / yr"}
               </span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
