@@ -61,6 +61,12 @@ class _SimpleHTMLAnalyzer(HTMLParser):
         self.in_nav = False
         self.in_anchor = False
         self.in_button = False
+        self.in_heading = False
+        self.current_heading_text: List[str] = []
+        self.headings: List[str] = []
+        self.image_alts: List[str] = []
+        self._seen_headings: set[str] = set()
+        self._seen_alts: set[str] = set()
         self.current_href: Optional[str] = None
         self.current_anchor_text: List[str] = []
         self.current_button_text: List[str] = []
@@ -110,6 +116,18 @@ class _SimpleHTMLAnalyzer(HTMLParser):
 
         if t == "title":
             self.in_title = True
+        elif t in {"h1", "h2", "h3"}:
+            self.in_heading = True
+            self.current_heading_text = []
+        elif t == "img":
+            alt = " ".join((attr_map.get("alt") or "").split()).strip()
+            if 3 <= len(alt) <= 90 and len(self.image_alts) < 30:
+                norm_alt = alt.lower()
+                if norm_alt not in self._seen_alts and not any(
+                    junk in norm_alt for junk in ("logo", "icon", "banner", "avatar", "arrow", "placeholder")
+                ):
+                    self._seen_alts.add(norm_alt)
+                    self.image_alts.append(alt)
         elif t == "nav":
             self.in_nav = True
         elif t == "meta":
@@ -162,6 +180,15 @@ class _SimpleHTMLAnalyzer(HTMLParser):
             return
         if t == "title":
             self.in_title = False
+        elif t in {"h1", "h2", "h3"} and self.in_heading:
+            self.in_heading = False
+            h_txt = " ".join("".join(self.current_heading_text).split()).strip()
+            if 3 <= len(h_txt) <= 100 and len(self.headings) < 25:
+                norm_h = h_txt.lower()
+                if norm_h not in self._seen_headings:
+                    self._seen_headings.add(norm_h)
+                    self.headings.append(h_txt)
+            self.current_heading_text = []
         elif t == "nav":
             self.in_nav = False
         elif t == "button" and self.in_button:
@@ -215,10 +242,216 @@ class _SimpleHTMLAnalyzer(HTMLParser):
                 self.visible_text_chunks.append(stripped)
         if self.in_title:
             self.title_parts.append(data)
+        if self.in_heading:
+            self.current_heading_text.append(data)
         if self.in_anchor:
             self.current_anchor_text.append(data)
         if self.in_button:
             self.current_button_text.append(data)
+
+
+def _detect_platform(html: str, final_url: str) -> str:
+    """Identifies the site builder/platform so recommendations respect real platform limits."""
+    host = (urlparse(final_url).hostname or "").lower()
+    low = html.lower()
+    if "wed2c" in host or "wed2c" in low:
+        return "WED2C"
+    if "myshopify.com" in host or "cdn.shopify.com" in low or "shopify" in low:
+        return "Shopify"
+    if "woocommerce" in low or "wc-block" in low:
+        return "WooCommerce"
+    if "wixstatic.com" in low or "wix.com" in low:
+        return "Wix"
+    if "squarespace.com" in low or "static1.squarespace" in low:
+        return "Squarespace"
+    if "webflow.com" in low or "website-files.com" in low:
+        return "Webflow"
+    if "wp-content/" in low or "wp-includes/" in low:
+        return "WordPress"
+    if "__next" in low or "/_next/" in low:
+        return "Next.js"
+    return "Custom Website"
+
+
+def _parse_json_object(raw: str) -> Optional[Dict[str, Any]]:
+    if not raw:
+        return None
+    text = raw.strip()
+    start = text.find("{")
+    end = text.rfind("}")
+    if start == -1 or end == -1 or end <= start:
+        return None
+    try:
+        parsed = json.loads(text[start : end + 1])
+        return parsed if isinstance(parsed, dict) else None
+    except ValueError:
+        return None
+
+
+async def _enrich_with_ai(
+    business_name: str,
+    url: str,
+    platform: str,
+    meta_desc: Optional[str],
+    headings: List[str],
+    image_alts: List[str],
+    ctas: List[str],
+    contact_methods: List[Dict[str, str]],
+    visible_text: str,
+) -> Optional[Dict[str, List[str]]]:
+    """Uses the live AI gateway to produce deeply specific, business- & platform-aware audit insights."""
+    try:
+        from app.ai.gateway import ai_gateway
+        from app.config import settings
+
+        if settings.AI_PROVIDER == "mock":
+            return None
+
+        contact_types = sorted({c.get("type", "") for c in contact_methods if c.get("type")})
+        snippet = " ".join(visible_text.split())[:2200]
+        prompt = (
+            "You are a sharp conversion & SEO auditor analyzing a real website.\n"
+            "Return ONLY valid JSON with these exact keys (lists of concise strings, max 5 items each):\n"
+            '{"products":[],"services":[],"bottlenecks":[],"opportunities":[]}\n\n'
+            "Rules:\n"
+            "- Extract ONLY REAL products/services visible in the headings, image alt tags, or text below. Never invent generic placeholders like 'Buy Now'.\n"
+            f"- Respect the REAL limits of the detected platform ({platform}). For example, on WED2C or closed dropshipping builders do NOT recommend installing custom plugins, Stripe webhooks, or automated cart-recovery scripts—recommend realistic changes inside that platform or external WhatsApp/social/SEO steps.\n"
+            "- Every bottleneck and opportunity MUST mention specific facts from THIS site.\n\n"
+            f"URL: {url}\n"
+            f"Business Name: {business_name}\n"
+            f"Platform: {platform}\n"
+            f"Meta Description: {meta_desc or 'MISSING'}\n"
+            f"Contact Channels Found: {', '.join(contact_types) or 'NONE'}\n"
+            f"CTAs Found: {', '.join(ctas[:12]) or 'NONE'}\n"
+            f"Headings: {' | '.join(headings[:15]) or 'NONE'}\n"
+            f"Image Alt Product Clues: {' | '.join(image_alts[:20]) or 'NONE'}\n"
+            f"Visible Page Text: {snippet}\n"
+        )
+        resp = await ai_gateway.generate(
+            prompt=prompt,
+            max_tokens=650,
+            temperature=0.25,
+        )
+        if not isinstance(resp, dict) or resp.get("error"):
+            return None
+        parsed = _parse_json_object(str(resp.get("text") or ""))
+        if not parsed:
+            return None
+        out: Dict[str, List[str]] = {}
+        for key in ("products", "services", "bottlenecks", "opportunities"):
+            vals = parsed.get(key)
+            if isinstance(vals, list):
+                cleaned = [str(v).strip() for v in vals if str(v).strip()][:5]
+                if cleaned:
+                    out[key] = cleaned
+        return out or None
+    except Exception:
+        return None
+
+
+_JSON_PRODUCT_NAME_RE = re.compile(
+    r'"(?:goods_name|product_name|spu_name|sku_name|title|name)"\s*:\s*"([^"\\]{12,140})"'
+)
+_BAD_PRODUCT_TOKENS = (
+    "http",
+    "wed2c",
+    "shopify",
+    "font",
+    "css",
+    "script",
+    "sans-serif",
+    "arial",
+    "helvetica",
+    "roboto",
+    "cookie",
+    "privacy policy",
+    "terms of service",
+    "refund policy",
+    "shipping policy",
+    "free shipping",
+    "add to cart",
+    "copyright",
+    "all rights reserved",
+    "the story of us",
+    "new arrivals",
+    "shop all",
+    "contact us",
+    "follow us",
+    "english",
+)
+
+
+def _clean_product_label(raw: str, business_name: Optional[str] = None) -> Optional[str]:
+    clean = " ".join(raw.replace("\\u0026", "&").replace("\\/", "/").split()).strip(" -|•,:")
+    if len(clean) < 12 or len(clean) > 120:
+        return None
+    low = clean.lower()
+    if business_name and low == business_name.strip().lower():
+        return None
+    if any(tok in low for tok in _BAD_PRODUCT_TOKENS):
+        return None
+    if sum(ch.isalpha() for ch in clean) < 8:
+        return None
+    # Skip UI strings that look like URLs, IDs, or CSS/JSON fragments
+    if any(sym in clean for sym in ("{", "}", "://", "px", ";")):
+        return None
+    # Trim overly long SEO-stuffed dropshipping titles cleanly at word boundary
+    if len(clean) > 68:
+        cut = clean[:68].rsplit(" ", 1)[0].strip(" -|•,:")
+        if len(cut) >= 18:
+            clean = cut
+    return clean
+
+
+def _extract_embedded_products(
+    html: str,
+    visible_chunks: List[str],
+    image_alts: List[str],
+    business_name: Optional[str] = None,
+    limit: int = 12,
+) -> List[str]:
+    """Extracts real product names from embedded JSON, visible storefront cards, and image alts."""
+    found: List[str] = []
+    seen: set[str] = set()
+
+    def _add(candidate: str) -> None:
+        cleaned = _clean_product_label(candidate, business_name)
+        if not cleaned:
+            return
+        key = cleaned.lower()[:32]
+        if key in seen or len(found) >= limit:
+            return
+        seen.add(key)
+        found.append(cleaned)
+
+    # 1. Embedded JSON product fields (WED2C, Shopify, Next.js, WooCommerce)
+    for match in _JSON_PRODUCT_NAME_RE.findall(html):
+        _add(match)
+        if len(found) >= limit:
+            return found
+
+    # 2. Visible text lines that immediately follow "Add to Cart" / storefront cards
+    for idx, chunk in enumerate(visible_chunks):
+        low = chunk.lower()
+        if "add to cart" in low and idx + 1 < len(visible_chunks):
+            _add(visible_chunks[idx + 1])
+        elif len(chunk) >= 24 and not any(
+            skip in low for skip in ("$", "€", "£", "¥", "shipping", "sign in", "cart", "search", "account")
+        ):
+            words = chunk.split()
+            if 4 <= len(words) <= 22:
+                _add(chunk)
+        if len(found) >= limit:
+            return found
+
+    # 3. Descriptive image alt tags
+    for alt in image_alts:
+        if len(alt.split()) >= 3:
+            _add(alt)
+        if len(found) >= limit:
+            return found
+
+    return found
 
 
 def _extract_fallback_contacts_and_ctas(html: str, parser: _SimpleHTMLAnalyzer) -> bool:
@@ -350,6 +583,7 @@ class WebsiteAnalyzer:
         parser = _SimpleHTMLAnalyzer(final_url)
         parser.feed(html)
         is_ecommerce = _extract_fallback_contacts_and_ctas(html, parser)
+        platform = _detect_platform(html, final_url)
 
         title = " ".join("".join(parser.title_parts).split()).strip() or None
         meta_desc = parser.meta_description or parser.og_description
@@ -358,26 +592,35 @@ class WebsiteAnalyzer:
         result["title"] = title
         result["description"] = meta_desc
         result["business_name"] = parser.site_name or title
+        result["platform"] = platform
         result["contact_methods"] = parser.contact_methods
         result["navigation"] = parser.navigation
         result["ctas"] = parser.ctas
         result["raw_text_length"] = parser.visible_text_length
         result["page_count"] = max(1, len(parser.internal_links) or 1)
+        result["ai_powered"] = False
 
         has_whatsapp = any(c["type"] == "whatsapp" for c in parser.contact_methods)
         if not parser.ctas:
             result["bottlenecks"].append("No clear call-to-action buttons or links detected")
             result["opportunities"].append("Add high-intent CTA buttons (Book Demo / Buy Now / Contact)")
         if not parser.contact_methods:
-            result["bottlenecks"].append("No direct email, phone, or WhatsApp links detected")
-            result["opportunities"].append("Add direct email, phone, and 1-click WhatsApp contact buttons")
+            result["bottlenecks"].append("No direct email, phone, or WhatsApp links detected on homepage")
+            result["opportunities"].append("Add a visible direct email, phone, or 1-click WhatsApp link")
         elif not has_whatsapp:
-            result["opportunities"].append("Add a 1-click WhatsApp chat widget to capture mobile leads faster")
+            result["opportunities"].append("Add a 1-click WhatsApp chat link to capture mobile leads faster")
         if is_ecommerce:
-            result["opportunities"].append("Deploy AI Cart-Recovery & WhatsApp Order Follow-Up Agent")
+            if platform == "WED2C":
+                result["opportunities"].append(
+                    "WED2C note: custom cart-recovery plugins aren't natively supported — use external WhatsApp bio links, product-specific SEO titles, and manual DM/email follow-up instead"
+                )
+            else:
+                result["opportunities"].append(
+                    f"Add product-level FAQ, review proof, and order follow-up flow tailored for {platform}"
+                )
         if not meta_desc:
             result["bottlenecks"].append("Meta description is missing or empty (hurts Google SEO & click rate)")
-            result["opportunities"].append("Add a compelling meta description for SEO and conversion clarity")
+            result["opportunities"].append("Write a product-specific meta description targeting buyer search terms")
 
         if parser.jsonld_items:
             result["structured_data"] = {"json_ld": parser.jsonld_items}
@@ -399,5 +642,62 @@ class WebsiteAnalyzer:
                             )
                 elif item.get("address"):
                     result["locations"].append(str(item["address"]))
+
+        # Extract real product names even on JS/dropshipping stores (WED2C, Shopify, Next.js)
+        embedded_products = _extract_embedded_products(
+            html=html,
+            visible_chunks=parser.visible_text_chunks,
+            image_alts=parser.image_alts,
+            business_name=result["business_name"],
+            limit=12,
+        )
+        if embedded_products:
+            merged_base = list(dict.fromkeys([*result["products"], *embedded_products]))
+            result["products"] = merged_base[:12]
+
+        # Make fallback insights mention real discovered products & platform limits
+        if result["products"] and is_ecommerce:
+            sample_titles = ", ".join(f"'{p}'" for p in result["products"][:2])
+            if platform == "WED2C":
+                result["bottlenecks"].append(
+                    f"Long supplier-style product titles detected (e.g. {sample_titles}), which can reduce buyer trust & mobile click rate"
+                )
+                result["opportunities"].append(
+                    f"Shorten & rewrite top titles like '{result['products'][0]}' for Google search + pair them with 1-click WhatsApp/Instagram DM buying guides"
+                )
+            else:
+                result["opportunities"].append(
+                    f"Create short benefit-led headlines, FAQs, and review cards for top products like {sample_titles}"
+                )
+        elif result["products"] and not meta_desc:
+            result["opportunities"].append(
+                f"Include your real offerings (e.g. '{result['products'][0]}') inside your meta description to rank higher on Google"
+            )
+
+        # Enrich with real live AI analysis grounded in actual headings, image alts, products & visible text
+        visible_blob = " ".join(parser.visible_text_chunks)
+        ai_insights = await _enrich_with_ai(
+            business_name=str(result["business_name"] or final_url),
+            url=final_url,
+            platform=platform,
+            meta_desc=meta_desc,
+            headings=parser.headings,
+            image_alts=list(dict.fromkeys([*result["products"], *parser.image_alts]))[:20],
+            ctas=parser.ctas,
+            contact_methods=parser.contact_methods,
+            visible_text=visible_blob,
+        )
+        if ai_insights:
+            result["ai_powered"] = True
+            if ai_insights.get("products"):
+                merged_products = list(dict.fromkeys([*ai_insights["products"], *result["products"]]))
+                result["products"] = merged_products[:10]
+            if ai_insights.get("services"):
+                merged_services = list(dict.fromkeys([*result["services"], *ai_insights["services"]]))
+                result["services"] = merged_services[:8]
+            if ai_insights.get("bottlenecks"):
+                result["bottlenecks"] = ai_insights["bottlenecks"]
+            if ai_insights.get("opportunities"):
+                result["opportunities"] = ai_insights["opportunities"]
 
         return result
