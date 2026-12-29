@@ -460,7 +460,7 @@ export function SleekoStage() {
                     </Link>
                   </div>
 
-                  <div className="w-full max-w-xl rounded-2xl bg-white/92 backdrop-blur-md border border-cyan-200/80 shadow-[0_16px_48px_rgba(14,165,233,0.16)] p-2">
+                  <div className="w-full max-w-xl rounded-2xl bg-white/90 backdrop-blur-md border border-cyan-200/80 shadow-[0_16px_48px_rgba(14,165,233,0.16)] p-2">
                     <VoiceCommandAgent />
                   </div>
 
@@ -646,7 +646,7 @@ export function SleekoStage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.28 }}
-                className="max-w-3xl rounded-2xl bg-[#061426]/92 backdrop-blur-md border border-cyan-400/35 px-4 py-2 text-center shadow-[0_12px_36px_rgba(3,8,18,0.45)]"
+                className="max-w-3xl rounded-2xl bg-[#061426]/90 backdrop-blur-md border border-cyan-400/35 px-4 py-2 text-center shadow-[0_12px_36px_rgba(3,8,18,0.45)]"
               >
                 <p className="text-xs sm:text-[13px] font-medium leading-snug tracking-wide">
                   {captionWords.map((word, idx) => (
