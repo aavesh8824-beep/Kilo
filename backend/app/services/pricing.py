@@ -124,6 +124,17 @@ def get_promo_monthly_price(plan_id: str) -> float | None:
     return round(price * (1.0 - PROMO_DISCOUNT_RATE), 2)
 
 
+def get_checkout_price(
+    plan_id: str,
+    billing_cycle: str,
+    completed_monthly_payments: int = 0,
+) -> float | None:
+    """Return exact USD checkout amount matching the UI (20% off first 2 monthly payments)."""
+    if billing_cycle == "monthly" and completed_monthly_payments < PROMO_MONTHS:
+        return get_promo_monthly_price(plan_id)
+    return get_price(plan_id, billing_cycle)
+
+
 def get_plan(plan_id: str) -> dict | None:
     return PRICING.get(plan_id)
 

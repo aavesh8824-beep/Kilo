@@ -349,13 +349,26 @@ export const dashboardApi = {
     })
   },
   createPayPalOrder(plan: string, billing_cycle: "monthly" | "annual") {
-    return apiFetch<{ order_id: string; approve_url?: string }>(
-      "/paypal/orders",
-      {
-        method: "POST",
-        body: JSON.stringify({ plan, billing_cycle }),
-      }
-    )
+    return apiFetch<{
+      order_id: string
+      status: string
+      approve_url?: string | null
+      amount_usd?: number | null
+      links?: { href: string; rel: string; method: string }[]
+    }>("/paypal/orders", {
+      method: "POST",
+      body: JSON.stringify({ plan, billing_cycle }),
+    })
+  },
+  capturePayPalOrder(orderId: string) {
+    return apiFetch<{
+      capture_id: string
+      status: string
+      amount: number
+      currency: string
+    }>(`/paypal/orders/${encodeURIComponent(orderId)}/capture`, {
+      method: "POST",
+    })
   },
   razorpayStatus() {
     return apiFetch<{ configured: boolean; currency: string; key_id: string | null }>(
@@ -363,13 +376,32 @@ export const dashboardApi = {
     )
   },
   createRazorpayOrder(plan: string, billing_cycle: "monthly" | "annual") {
-    return apiFetch<{ order_id: string; amount_cents: number; currency: string; key_id: string }>(
-      "/razorpay/orders",
-      {
-        method: "POST",
-        body: JSON.stringify({ plan, billing_cycle }),
-      }
-    )
+    return apiFetch<{
+      order_id: string
+      amount_cents: number
+      currency: string
+      key_id: string
+      plan: string
+      billing_cycle: string
+    }>("/razorpay/orders", {
+      method: "POST",
+      body: JSON.stringify({ plan, billing_cycle }),
+    })
+  },
+  verifyRazorpayPayment(payload: {
+    razorpay_order_id: string
+    razorpay_payment_id: string
+    razorpay_signature: string
+  }) {
+    return apiFetch<{
+      success: boolean
+      status: string
+      plan: string
+      currency: string
+    }>("/razorpay/verify", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    })
   },
   async downloadProposalPdf(payload: {
     client_name: string

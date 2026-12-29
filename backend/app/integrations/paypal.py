@@ -74,6 +74,8 @@ class PayPalIntegration(BaseIntegration):
         self,
         amount: float,
         currency: str = "USD",
+        return_url: str | None = None,
+        cancel_url: str | None = None,
     ) -> IntegrationResult:
         if not self.is_configured():
             return IntegrationResult(
@@ -89,7 +91,7 @@ class PayPalIntegration(BaseIntegration):
         access_token = token_result.data["access_token"]
         url = f"{settings.PAYPAL_BASE_URL.rstrip('/')}/v2/checkout/orders"
 
-        payload = {
+        payload: Dict[str, Any] = {
             "intent": "CAPTURE",
             "purchase_units": [
                 {
@@ -100,6 +102,14 @@ class PayPalIntegration(BaseIntegration):
                 }
             ],
         }
+
+        if return_url and cancel_url:
+            payload["application_context"] = {
+                "brand_name": "GrowthAI",
+                "user_action": "PAY_NOW",
+                "return_url": return_url,
+                "cancel_url": cancel_url,
+            }
 
         try:
             async with httpx.AsyncClient(timeout=20.0) as client:
@@ -120,20 +130,30 @@ class PayPalIntegration(BaseIntegration):
                 )
 
             data = response.json()
+            links = [
+                {
+                    "href": link.get("href", ""),
+                    "rel": link.get("rel", ""),
+                    "method": link.get("method", ""),
+                }
+                for link in data.get("links", [])
+            ]
+            approve_url = next(
+                (
+                    link["href"]
+                    for link in links
+                    if link.get("rel") in {"approve", "payer-action"} and link.get("href")
+                ),
+                None,
+            )
 
             return IntegrationResult(
                 success=True,
                 data={
                     "order_id": data.get("id"),
                     "status": data.get("status"),
-                    "links": [
-                        {
-                            "href": link.get("href", ""),
-                            "rel": link.get("rel", ""),
-                            "method": link.get("method", ""),
-                        }
-                        for link in data.get("links", [])
-                    ],
+                    "links": links,
+                    "approve_url": approve_url,
                 },
             )
 

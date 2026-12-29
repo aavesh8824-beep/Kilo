@@ -3,7 +3,7 @@ import json
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.dependencies import get_current_active_user
@@ -14,7 +14,7 @@ from app.models import Payment
 from app.models.user import User
 from app.routers.paypal import _activate_subscription
 from app.services.audit_service import AuditService
-from app.services.pricing import get_plan, get_price
+from app.services.pricing import get_checkout_price, get_plan
 
 router = APIRouter()
 
@@ -59,7 +59,20 @@ async def create_razorpay_order(
             detail="Invalid plan",
         )
 
-    price = get_price(payload.plan, payload.billing_cycle)
+    count_result = await db.execute(
+        select(func.count(Payment.id)).where(
+            Payment.org_id == current_user.org_id,
+            Payment.status == "completed",
+            Payment.billing_cycle == "monthly",
+        )
+    )
+    completed_monthly = int(count_result.scalar() or 0)
+
+    price = get_checkout_price(
+        payload.plan,
+        payload.billing_cycle,
+        completed_monthly_payments=completed_monthly,
+    )
     if price is None or price <= 0:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

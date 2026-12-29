@@ -25,10 +25,17 @@ class PaymentResponse(BaseModel):
     model_config = {"from_attributes": True}
 
 
+class PayPalOrderCreateRequest(BaseModel):
+    plan: str = Field(..., min_length=1)
+    billing_cycle: str = Field(default="monthly")
+
+
 class PayPalOrderResponse(BaseModel):
     order_id: str
     status: str
     links: list[Dict[str, str]]
+    approve_url: Optional[str] = None
+    amount_usd: Optional[float] = None
 
 
 class PayPalCaptureResponse(BaseModel):
