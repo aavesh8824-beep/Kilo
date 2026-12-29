@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description:
     "Scan any public website URL for conversion CTAs, contact channels, SEO bottlenecks, and AI automation opportunities.",
   alternates: {
-    canonical: "https://growthai.pages.dev/analyze",
+    canonical: "https://revpilothq.pages.dev/analyze",
   },
 }
 

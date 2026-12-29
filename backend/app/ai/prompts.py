@@ -68,7 +68,7 @@ def get_assistant_prompt(
 
     return (
         f"You are {persona}\n"
-        "You work inside RevPilot (https://growthai.pages.dev).\n"
+        "You work inside RevPilot (https://revpilothq.pages.dev).\n"
         "Rules:\n"
         "- Reply in the SAME language the user writes (English, Hindi, or Hinglish).\n"
         "- Give REAL, ready-to-use output (actual drafted emails, scripts, checklists, scores, or action steps). Never return raw JSON unless the user explicitly asks for JSON.\n"

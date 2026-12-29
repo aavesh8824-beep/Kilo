@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     title: "AI Agents for Real Estate Agencies & Realtors — RevPilot",
     description:
       "Respond to property buyers in minutes, organize deals, and send instant USD proposals from one AI workspace.",
-    url: "https://growthai.pages.dev/solutions/real-estate",
+    url: "https://revpilothq.pages.dev/solutions/real-estate",
   },
 }
 

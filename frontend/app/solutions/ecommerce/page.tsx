@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     title: "AI Automation for E-Commerce & Online Stores — RevPilot",
     description:
       "Scan your store for conversion leaks and deploy AI sales, follow-up & marketing agents in one prompt.",
-    url: "https://growthai.pages.dev/solutions/ecommerce",
+    url: "https://revpilothq.pages.dev/solutions/ecommerce",
   },
 }
 
