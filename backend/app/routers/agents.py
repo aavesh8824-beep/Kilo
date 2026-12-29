@@ -5,15 +5,21 @@ from collections import defaultdict, deque
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.registry import registry
 from app.ai.gateway import ai_gateway
 from app.ai.router import ModelRouter
 from app.auth.dependencies import get_current_active_user
 from app.config import settings
+from app.database import get_db
+from app.models import Subscription
 from app.models.user import User
+from app.routers.auth import is_platform_owner
 from app.schemas.ai import AICompletionRequest, AICompletionResponse
 from app.schemas.agent import AgentTask
+from app.services.billing_service import BillingService
 
 router = APIRouter()
 
@@ -96,11 +102,59 @@ async def list_agents(
     return registry.list_agents()
 
 
+async def _enforce_plan_entitlement(
+    db: AsyncSession,
+    user: User,
+    agent_id: str,
+) -> None:
+    """Enforce subscription expiry & plan agent_limit (platform owner stays 100% exempt)."""
+    if is_platform_owner(user):
+        return
+
+    res = await db.execute(
+        select(Subscription)
+        .where(Subscription.org_id == user.org_id)
+        .order_by(Subscription.created_at.desc())
+        .limit(1)
+    )
+    sub = res.scalar_one_or_none()
+
+    if sub is None:
+        return
+
+    if not BillingService.is_subscription_active(sub):
+        raise HTTPException(
+            status_code=status.HTTP_402_PAYMENT_REQUIRED,
+            detail="Your subscription period has ended. Please renew on /billing to keep running agents.",
+        )
+
+    plan = BillingService.get_plan(sub.plan)
+    if not plan:
+        return
+
+    allowed_ids = BillingService.get_allowed_agent_ids(sub.plan)
+    limit = int(plan.get("agent_limit", 20))
+    if limit < 20 and agent_id in registry_agent_ids() and agent_id not in allowed_ids:
+        if not BillingService.can_deploy_agent(sub.plan, limit):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=(
+                    f"Your {plan['name']} plan includes up to {limit} AI "
+                    f"{'agent' if limit == 1 else 'agents'}. Upgrade on /billing to unlock '{agent_id}'."
+                ),
+            )
+
+
+def registry_agent_ids() -> set[str]:
+    return {str(a.get("id", "")) for a in registry.list_agents()}
+
+
 @router.post("/agents/{agent_id}/execute", response_model=dict)
 async def execute_agent(
     agent_id: str,
     task: AgentTask,
     current_user: User = Depends(get_current_active_user),
+    db: AsyncSession = Depends(get_db),
 ):
     if agent_id != task.agent_id:
         raise HTTPException(
@@ -113,6 +167,8 @@ async def execute_agent(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Task does not belong to the current organization",
         )
+
+    await _enforce_plan_entitlement(db, current_user, agent_id)
 
     agent = registry.get(agent_id)
     if agent is None:
