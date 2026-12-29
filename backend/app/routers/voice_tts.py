@@ -21,7 +21,7 @@ MAX_CACHE_ENTRIES = 64
 MAX_CACHED_BYTES = 250_000
 TTS_TIMEOUT_SECONDS = 12.0
 
-# Curated Microsoft Neural Studio Voices mapped to all 10 GrowthAI languages.
+# Curated Microsoft Neural Studio Voices mapped to all 10 RevPilot languages.
 # Strictly allowlisted to prevent arbitrary parameter injection.
 STUDIO_VOICES: list[dict[str, str]] = [
     # English (US) — Default

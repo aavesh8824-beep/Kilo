@@ -105,7 +105,7 @@ class PayPalIntegration(BaseIntegration):
 
         if return_url and cancel_url:
             payload["application_context"] = {
-                "brand_name": "GrowthAI",
+                "brand_name": "RevPilot",
                 "user_action": "PAY_NOW",
                 "return_url": return_url,
                 "cancel_url": cancel_url,

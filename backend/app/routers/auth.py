@@ -418,7 +418,7 @@ async def logout(
 
 
 def is_platform_owner(user: User) -> bool:
-    """Strictly identifies the real GrowthAI platform owner (never a random customer org owner)."""
+    """Strictly identifies the real RevPilot platform owner (never a random customer org owner)."""
     if (user.role or "").strip().lower() == "superadmin":
         return True
     owner_email = (settings.OWNER_EMAIL or "").strip().lower()

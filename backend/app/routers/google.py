@@ -63,7 +63,7 @@ class GmailSendRequest(BaseModel):
 class EmailAutoConfigRequest(BaseModel):
     auto_welcome_enabled: bool = False
     welcome_subject: str = Field(
-        default="Welcome to GrowthAI — Your AI Team Is Ready",
+        default="Welcome to RevPilot — Your AI Team Is Ready",
         min_length=1,
         max_length=200,
     )
@@ -72,7 +72,7 @@ class EmailAutoConfigRequest(BaseModel):
             "Hi {{client_name}},\n\n"
             "Thank you for connecting with us! We received your request and our team is ready to help you launch.\n"
             "Reply directly to this email anytime with questions.\n\n"
-            "Best regards,\nGrowthAI Team"
+            "Best regards,\nRevPilot Team"
         ),
         min_length=1,
         max_length=2000,
@@ -88,7 +88,7 @@ class EmailAutoConfigRequest(BaseModel):
             "This is a friendly reminder that your {{plan_name}} payment of {{amount_usd}} USD is due on {{payment_due_date}}.\n"
             "Please complete your payment on or before {{payment_due_date}} to keep your AI agents running smoothly.\n\n"
             "Reply to this email if you need any help.\n\n"
-            "Best regards,\nGrowthAI Team"
+            "Best regards,\nRevPilot Team"
         ),
         min_length=1,
         max_length=2000,
@@ -148,7 +148,7 @@ def build_auto_email_content(
             f"Just checking in regarding {plan_name.strip()} ({amount_str} USD). "
             f"Our next onboarding slot reserves through {payment_due_date}.\n"
             "Reply anytime and we will set up your AI agents together."
-            f"{note_block}\n\nBest regards,\nGrowthAI Team"
+            f"{note_block}\n\nBest regards,\nRevPilot Team"
         )
     elif message_type == "receipt":
         subject = f"Payment Received — {plan_name.strip()} ({amount_str} USD)"
@@ -156,8 +156,8 @@ def build_auto_email_content(
             f"Hi {client_name.strip()},\n\n"
             f"Thank you! We received your payment of {amount_str} USD for {plan_name.strip()}.\n"
             f"Reference date: {payment_due_date}.\n"
-            "Your GrowthAI workspace and AI agents are active."
-            f"{note_block}\n\nBest regards,\nGrowthAI Team"
+            "Your RevPilot workspace and AI agents are active."
+            f"{note_block}\n\nBest regards,\nRevPilot Team"
         )
     else:
         subject = render_email_template(str(cfg["payment_reminder_subject"]), vars_map)
@@ -440,7 +440,7 @@ async def google_callback(
 
     user_email = str(user_info.get("email") or "").strip().lower() or None
     full_name = str(user_info.get("name") or "").strip() or (
-        user_email.split("@")[0] if user_email else "GrowthAI User"
+        user_email.split("@")[0] if user_email else "RevPilot User"
     )
     email_verified = bool(user_info.get("email_verified", False))
 

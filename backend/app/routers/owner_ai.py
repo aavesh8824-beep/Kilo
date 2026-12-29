@@ -229,7 +229,7 @@ async def run_owner_self_audit(
 
     date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     lines = [
-        f"GrowthAI Owner Self-Audit ({date_str})",
+        f"RevPilot Owner Self-Audit ({date_str})",
         f"Stats: {orgs} orgs | {users} users | {leads} leads | {deals} deals | {workflows} workflows | ${paid_usd:,.2f} USD paid",
         f"Health: DB={'OK' if db_ok else 'FAIL'} | AI={ai_status} | Free Owner Access=ACTIVE",
         "",
@@ -274,7 +274,7 @@ async def run_owner_self_audit(
             db=db,
             org_id=current_user.org_id,
             to=current_user.email,
-            subject=f"GrowthAI Owner Audit — {date_str[:10]}",
+            subject=f"RevPilot Owner Audit — {date_str[:10]}",
             body=report_text,
         )
         gmail_sent = ok
