@@ -80,8 +80,54 @@ export class ApiError extends Error {
 
 const TOKEN_AT_KEY = "growthai_access_token"
 const TOKEN_RT_KEY = "growthai_refresh_token"
+const USER_CACHE_KEY = "growthai_user_profile"
+export const AUTH_CHANGE_EVENT = "growthai-auth-changed"
 let memAccessToken: string | null = null
 let memRefreshToken: string | null = null
+let memUser: UserProfile | null = null
+let meInFlight: Promise<UserProfile> | null = null
+
+function emitAuthChanged(user: UserProfile | null) {
+  if (typeof window === "undefined") return
+  try {
+    window.dispatchEvent(new CustomEvent(AUTH_CHANGE_EVENT, { detail: user }))
+  } catch {
+    // ignore event errors
+  }
+}
+
+export function saveCachedUser(user: UserProfile | null) {
+  memUser = user
+  if (typeof window === "undefined") return
+  try {
+    if (user) {
+      window.localStorage.setItem(USER_CACHE_KEY, JSON.stringify(user))
+    } else {
+      window.localStorage.removeItem(USER_CACHE_KEY)
+    }
+  } catch {
+    // ignore storage errors
+  }
+  emitAuthChanged(user)
+}
+
+export function getCachedUser(): UserProfile | null {
+  consumeOAuthHashTokens()
+  if (memUser) return memUser
+  if (typeof window === "undefined") return null
+  try {
+    const raw = window.localStorage.getItem(USER_CACHE_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as UserProfile
+    if (parsed && parsed.email) {
+      memUser = parsed
+      return parsed
+    }
+  } catch {
+    // ignore parse/storage errors
+  }
+  return null
+}
 
 function saveAuthTokens(accessToken?: string | null, refreshToken?: string | null) {
   if (accessToken) {
@@ -105,15 +151,19 @@ function saveAuthTokens(accessToken?: string | null, refreshToken?: string | nul
 export function clearAuthTokens() {
   memAccessToken = null
   memRefreshToken = null
+  memUser = null
   try {
     window.localStorage.removeItem(TOKEN_AT_KEY)
     window.localStorage.removeItem(TOKEN_RT_KEY)
+    window.localStorage.removeItem(USER_CACHE_KEY)
   } catch {
     // ignore storage errors
   }
+  emitAuthChanged(null)
 }
 
 function getAccessToken(): string | null {
+  consumeOAuthHashTokens()
   if (memAccessToken) return memAccessToken
   if (typeof window === "undefined") return null
   try {
@@ -124,6 +174,7 @@ function getAccessToken(): string | null {
 }
 
 function getRefreshToken(): string | null {
+  consumeOAuthHashTokens()
   if (memRefreshToken) return memRefreshToken
   if (typeof window === "undefined") return null
   try {
@@ -141,10 +192,20 @@ function consumeOAuthHashTokens() {
   const at = params.get("at")
   const rt = params.get("rt")
   if (at) {
+    memUser = null
+    try {
+      window.localStorage.removeItem(USER_CACHE_KEY)
+    } catch {
+      // ignore storage errors
+    }
     saveAuthTokens(at, rt)
     const cleanUrl = `${window.location.pathname}${window.location.search}`
     window.history.replaceState({}, "", cleanUrl)
   }
+}
+
+if (typeof window !== "undefined") {
+  consumeOAuthHashTokens()
 }
 
 let refreshInFlight: Promise<boolean> | null = null
@@ -288,6 +349,9 @@ export const authApi = {
     if (res?.access_token) {
       saveAuthTokens(res.access_token, res.refresh_token)
     }
+    if (res?.user) {
+      saveCachedUser(res.user)
+    }
     return res
   },
   async logout() {
@@ -301,7 +365,22 @@ export const authApi = {
     }
   },
   me() {
-    return apiFetch<UserProfile>("/auth/me")
+    if (meInFlight) return meInFlight
+    meInFlight = apiFetch<UserProfile>("/auth/me")
+      .then((user) => {
+        saveCachedUser(user)
+        return user
+      })
+      .catch((err) => {
+        if (err instanceof ApiError && err.status === 401) {
+          clearAuthTokens()
+        }
+        throw err
+      })
+      .finally(() => {
+        meInFlight = null
+      })
+    return meInFlight
   },
   securityStatus() {
     return apiFetch<SecurityStatus>("/auth/security/status")

@@ -2,7 +2,13 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { authApi } from "@/lib/api"
+import {
+  ApiError,
+  AUTH_CHANGE_EVENT,
+  authApi,
+  getCachedUser,
+  UserProfile,
+} from "@/lib/api"
 import { motion } from "framer-motion"
 import { Building2, Check, Crown, Flame, ShieldCheck, Sparkles, Store, Tag, Zap } from "lucide-react"
 
@@ -341,6 +347,20 @@ export function Pricing() {
 
   useEffect(() => {
     let active = true
+    const cached = getCachedUser()
+    if (cached) {
+      setIsSignedIn(true)
+      setIsOwner(Boolean(cached.is_platform_owner))
+    }
+
+    const onAuthChange = (event: Event) => {
+      if (!active) return
+      const next = (event as CustomEvent<UserProfile | null>).detail ?? null
+      setIsSignedIn(Boolean(next))
+      setIsOwner(Boolean(next?.is_platform_owner))
+    }
+    window.addEventListener(AUTH_CHANGE_EVENT, onAuthChange)
+
     authApi
       .me()
       .then((me) => {
@@ -348,13 +368,16 @@ export function Pricing() {
         setIsSignedIn(true)
         setIsOwner(Boolean(me?.is_platform_owner))
       })
-      .catch(() => {
+      .catch((err) => {
         if (!active) return
-        setIsSignedIn(false)
-        setIsOwner(false)
+        if (err instanceof ApiError && err.status === 401) {
+          setIsSignedIn(false)
+          setIsOwner(false)
+        }
       })
     return () => {
       active = false
+      window.removeEventListener(AUTH_CHANGE_EVENT, onAuthChange)
     }
   }, [])
 
