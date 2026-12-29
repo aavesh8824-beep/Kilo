@@ -76,20 +76,98 @@ export class ApiError extends Error {
   }
 }
 
+const TOKEN_AT_KEY = "growthai_access_token"
+const TOKEN_RT_KEY = "growthai_refresh_token"
+let memAccessToken: string | null = null
+let memRefreshToken: string | null = null
+
+function saveAuthTokens(accessToken?: string | null, refreshToken?: string | null) {
+  if (accessToken) {
+    memAccessToken = accessToken
+    try {
+      window.localStorage.setItem(TOKEN_AT_KEY, accessToken)
+    } catch {
+      // ignore storage errors
+    }
+  }
+  if (refreshToken) {
+    memRefreshToken = refreshToken
+    try {
+      window.localStorage.setItem(TOKEN_RT_KEY, refreshToken)
+    } catch {
+      // ignore storage errors
+    }
+  }
+}
+
+export function clearAuthTokens() {
+  memAccessToken = null
+  memRefreshToken = null
+  try {
+    window.localStorage.removeItem(TOKEN_AT_KEY)
+    window.localStorage.removeItem(TOKEN_RT_KEY)
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function getAccessToken(): string | null {
+  if (memAccessToken) return memAccessToken
+  if (typeof window === "undefined") return null
+  try {
+    return window.localStorage.getItem(TOKEN_AT_KEY)
+  } catch {
+    return null
+  }
+}
+
+function getRefreshToken(): string | null {
+  if (memRefreshToken) return memRefreshToken
+  if (typeof window === "undefined") return null
+  try {
+    return window.localStorage.getItem(TOKEN_RT_KEY)
+  } catch {
+    return null
+  }
+}
+
+function consumeOAuthHashTokens() {
+  if (typeof window === "undefined" || !window.location.hash) return
+  const raw = window.location.hash.slice(1)
+  if (!raw.includes("at=")) return
+  const params = new URLSearchParams(raw)
+  const at = params.get("at")
+  const rt = params.get("rt")
+  if (at) {
+    saveAuthTokens(at, rt)
+    const cleanUrl = `${window.location.pathname}${window.location.search}`
+    window.history.replaceState({}, "", cleanUrl)
+  }
+}
+
 let refreshInFlight: Promise<boolean> | null = null
 
 async function tryRefreshSession(): Promise<boolean> {
   if (refreshInFlight) return refreshInFlight
   refreshInFlight = (async () => {
     try {
+      const rt = getRefreshToken()
       const res = await fetch(`${getApiBase()}/auth/refresh`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
         cache: "no-store",
-        body: JSON.stringify({}),
+        body: JSON.stringify(rt ? { refresh_token: rt } : {}),
       })
-      return res.ok
+      if (!res.ok) {
+        if (res.status === 401) clearAuthTokens()
+        return false
+      }
+      const data = await res.json().catch(() => null)
+      if (data?.access_token) {
+        saveAuthTokens(data.access_token, data.refresh_token)
+      }
+      return true
     } catch {
       return false
     } finally {
@@ -111,9 +189,14 @@ async function apiFetch<T>(
   init: RequestInit = {},
   allowRetry = true
 ): Promise<T> {
+  consumeOAuthHashTokens()
   const headers = new Headers(init.headers)
   if (init.body && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json")
+  }
+  const token = getAccessToken()
+  if (token && !headers.has("Authorization")) {
+    headers.set("Authorization", `Bearer ${token}`)
   }
 
   const response = await fetch(`${getApiBase()}${path}`, {
@@ -191,17 +274,29 @@ export const authApi = {
       body: JSON.stringify(payload),
     })
   },
-  login(payload: { email: string; password: string }) {
-    return apiFetch<{ user: UserProfile }>("/auth/login", {
+  async login(payload: { email: string; password: string }) {
+    const res = await apiFetch<{
+      access_token?: string
+      refresh_token?: string
+      user: UserProfile
+    }>("/auth/login", {
       method: "POST",
       body: JSON.stringify(payload),
     })
+    if (res?.access_token) {
+      saveAuthTokens(res.access_token, res.refresh_token)
+    }
+    return res
   },
-  logout() {
-    return apiFetch<void>("/auth/logout", {
-      method: "POST",
-      body: JSON.stringify({}),
-    })
+  async logout() {
+    try {
+      return await apiFetch<void>("/auth/logout", {
+        method: "POST",
+        body: JSON.stringify({}),
+      })
+    } finally {
+      clearAuthTokens()
+    }
   },
   me() {
     return apiFetch<UserProfile>("/auth/me")
@@ -412,9 +507,12 @@ export const dashboardApi = {
     billing_cycle: "monthly" | "annual"
     notes?: string
   }): Promise<Blob> {
+    const pdfHeaders: Record<string, string> = { "Content-Type": "application/json" }
+    const token = getAccessToken()
+    if (token) pdfHeaders.Authorization = `Bearer ${token}`
     const response = await fetch(`${getApiBase()}/bonuses/proposal`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: pdfHeaders,
       credentials: "include",
       body: JSON.stringify({ ...payload, send_gmail: false }),
     })
