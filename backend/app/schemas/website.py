@@ -12,6 +12,10 @@ class WebsiteAnalysisResponse(BaseModel):
     url: str
     analyzed_at: datetime
     business_name: Optional[str] = None
+    platform: Optional[str] = None
+    ai_powered: bool = False
+    teaser: bool = False
+    total_products_found: Optional[int] = None
     products: List[str] = []
     services: List[str] = []
     pricing: Optional[str] = None
