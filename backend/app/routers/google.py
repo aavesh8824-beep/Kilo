@@ -529,7 +529,7 @@ async def google_callback(
         if safe_plan not in ALLOWED_PLANS:
             safe_plan = "standard"
         redirect_resp = RedirectResponse(
-            url=f"{origin}/dashboard?welcome=google&plan={safe_plan}",
+            url=f"{origin}/dashboard?welcome=google&plan={safe_plan}#at={quote(at)}&rt={quote(rt)}",
             status_code=302,
         )
         _set_auth_cookies(redirect_resp, at, rt)
