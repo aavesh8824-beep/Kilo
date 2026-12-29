@@ -326,7 +326,7 @@ async def autopilot_setup(payload: AutopilotSetupRequest):
 
     workflows = [
         f'Capture inbound leads for "{trimmed_prompt}" and score automatically.',
-        "Send personalized outreach from the user's own Gmail OAuth (500–2,000/day free).",
+        "Send personalized outreach from the user's own Gmail OAuth (respects Gmail safe limits).",
         "Follow up with 1-click WhatsApp USD payment link and book meetings on Calendar.",
     ]
 

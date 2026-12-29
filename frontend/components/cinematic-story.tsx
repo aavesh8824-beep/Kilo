@@ -37,7 +37,7 @@ const PIPELINE = [
     title: "Run Agents Automatically",
     desc: "Up to 20 AI agents execute tasks, follow up on leads, and send emails from your own Gmail.",
     icon: Workflow,
-    badge: "12 Live Tools",
+    badge: "12 Core Tools",
   },
   {
     step: "04",
@@ -49,7 +49,7 @@ const PIPELINE = [
 ]
 
 const STACK_PILLARS = [
-  { icon: Mail, title: "Your Own Gmail", note: "500–2,000 emails/day free per user via OAuth" },
+  { icon: Mail, title: "Your Own Gmail", note: "Connects via OAuth & follows Gmail's safe limits" },
   { icon: Lock, title: "Owner Security Center", note: "HTTP-only cookies, session revoke & audit logs" },
   { icon: HardDrive, title: "Browser Chat Privacy", note: "IndexedDB stores chat history on your device" },
   { icon: Smartphone, title: "Installable PWA App", note: "Runs like a native app on phone & desktop" },
@@ -64,7 +64,7 @@ const FAQS = [
   },
   {
     q: "How do email sending limits work with many users?",
-    a: "Every customer connects their own Gmail (500/day free, 2,000/day Google Workspace), so one user never eats another user's quota.",
+    a: "Every customer connects their own Gmail via OAuth, so sending stays within your own account's normal Gmail limits and never shares quota with other users.",
   },
   {
     q: "What currency is billing in?",

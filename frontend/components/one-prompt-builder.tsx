@@ -11,7 +11,7 @@ const AGENT_ROLES: Record<string, string> = {
   "AI Orchestrator": "Coordinates all hired AI agents together",
   "AI Lead Intelligence": "Scores & qualifies every inbound lead",
   "AI Sales": "Crafts pitches & follows up to close deals",
-  "AI Email": "Sends outreach from your own Gmail (500–2k/day)",
+  "AI Email": "Sends outreach safely from your own Gmail OAuth",
   "AI CRM": "Organizes contacts, deals & pipeline stages",
   "AI Voice": "Handles voice commands & Studio Neural replies",
   "AI WhatsApp": "Preps 1-click WhatsApp follow-ups & pay links",

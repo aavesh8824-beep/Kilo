@@ -55,9 +55,6 @@ export const metadata: Metadata = {
     "real estate AI leads",
     "WhatsApp AI follow up",
   ],
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     title: "GrowthAI — 20 Autonomous AI Agents Starting at $79/mo",
     description:

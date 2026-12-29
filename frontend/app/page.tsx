@@ -1,5 +1,12 @@
 import Link from "next/link"
+import type { Metadata } from "next"
 import { Navigation } from "@/components/navigation"
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://growthai.pages.dev/",
+  },
+}
 import { SleekoStage } from "@/components/sleeko-stage"
 import { CinematicStory } from "@/components/cinematic-story"
 import { AgentsGrid } from "@/components/agents-grid"

@@ -88,7 +88,7 @@ const BIG_PLANS: PricingPlan[] = [
     features: [
       "4 AI Agents",
       "CRM & Lead Scoring",
-      "Gmail OAuth (500–2k/day free)",
+      "Gmail OAuth (uses Gmail's own limits)",
       "Basic Support",
     ],
   },
@@ -118,7 +118,7 @@ const BIG_PLANS: PricingPlan[] = [
     promoMonthly: 3199,
     annual: 45000,
     agents: 13,
-    trial: "5-Day Pilot",
+    trial: "7-Day Free Trial",
     scopeNote: "Full Access · Multi-Team",
     features: [
       "13 AI Agents",
@@ -135,7 +135,7 @@ const BIG_PLANS: PricingPlan[] = [
     promoMonthly: 4799,
     annual: 59999,
     agents: 20,
-    trial: "5-Day Pilot",
+    trial: "7-Day Free Trial",
     scopeNote: "Unlimited · White-Label",
     features: [
       "All 20 AI Agents",
