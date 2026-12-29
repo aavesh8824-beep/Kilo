@@ -26,6 +26,9 @@ app = FastAPI(
     description="GrowthAI — Autonomous AI Workforce for Every Business",
     version=settings.APP_VERSION,
     lifespan=lifespan,
+    docs_url=None if settings.APP_ENV == "production" else "/docs",
+    redoc_url=None if settings.APP_ENV == "production" else "/redoc",
+    openapi_url=None if settings.APP_ENV == "production" else "/openapi.json",
 )
 
 app.add_middleware(SecurityHeadersMiddleware)

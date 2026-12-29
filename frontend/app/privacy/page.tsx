@@ -35,7 +35,7 @@ export default function PrivacyPage() {
             Legal &amp; Privacy
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Privacy Policy</h1>
-          <p className="text-xs text-[#6B7280]">Last updated: December 27, 2026</p>
+          <p className="text-xs text-[#6B7280]">Last updated: December 29, 2026</p>
           <p className="text-sm text-[#374151] leading-relaxed">
             GrowthAI (&ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;us&rdquo;) respects your privacy and keeps your business data strictly isolated inside your own workspace. This Privacy Policy explains what information we collect, how we use it, and the controls you have.
           </p>
@@ -53,9 +53,23 @@ export default function PrivacyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-lg font-bold text-[#1E0A5E]">2. Google OAuth &amp; Gmail Integration</h2>
+            <h2 className="text-lg font-bold text-[#1E0A5E]">2. Google OAuth &amp; Gmail Integration (Limited Use)</h2>
             <p>
-              When you choose <strong>Continue with Google</strong> or connect Gmail in Settings, GrowthAI uses Google OAuth 2.0 to authenticate your account and send emails <strong>only when requested by your workspace actions</strong>. We never sell, rent, or share Google user data with advertisers or third-party data brokers, and you can disconnect your Gmail access anytime from Settings or your Google Account permissions page.
+              When you choose <strong>Continue with Google</strong> or connect Gmail in Settings, GrowthAI uses Google OAuth 2.0 to authenticate your account and send emails <strong>only when explicitly requested by your workspace actions</strong>. We never sell, rent, or share Google user data with advertisers or data brokers, and you can disconnect your Gmail access anytime from Settings or your Google Account permissions page.
+            </p>
+            <p className="text-xs bg-purple-50 border border-purple-200 rounded-xl p-3 text-[#4C1D95]">
+              <strong>Google API Services Limited Use Disclosure:</strong> GrowthAI&rsquo;s use and transfer to any other app of information received from Google APIs will adhere to the{" "}
+              <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" className="underline font-semibold">
+                Google API Services User Data Policy
+              </a>
+              , including the Limited Use requirements.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="text-lg font-bold text-[#1E0A5E]">2b. AI Processing &amp; Third-Party Providers</h2>
+            <p>
+              Prompts you submit to AI agents are processed through our configured AI inference gateway (OpenAI-compatible LLM provider), database (Neon PostgreSQL), cache (Redis), hosting (Cloudflare Pages &amp; Render), and payment processors (PayPal / Razorpay). We do not use your private workspace records to train public AI models.
             </p>
           </section>
 
@@ -74,9 +88,9 @@ export default function PrivacyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-lg font-bold text-[#1E0A5E]">5. Your Rights &amp; Account Deletion</h2>
+            <h2 className="text-lg font-bold text-[#1E0A5E]">5. Your Rights (GDPR / CCPA) &amp; Account Deletion</h2>
             <p>
-              You may view, update, disconnect integrations, revoke sessions, or request deletion of your workspace account directly inside your account <Link href="/settings" className="text-[#6D28D9] font-semibold hover:underline">Settings</Link> page. We retain records only as long as needed to deliver the service or meet legal obligations.
+              Depending on your location (including EEA/UK under GDPR and California under CCPA/CPRA), you have the right to access, correct, export, restrict, or delete your personal data, and we never sell personal information. You may disconnect integrations, revoke sessions, or request full deletion via <Link href="/settings" className="text-[#6D28D9] font-semibold hover:underline">Settings</Link> or by emailing support. We retain records only as long as needed to deliver the service or meet legal obligations.
             </p>
           </section>
 

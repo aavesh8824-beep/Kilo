@@ -11,6 +11,7 @@ from app.schemas.organization import (
 from app.models.organization import Organization
 from app.auth.dependencies import get_current_superuser
 from app.models.user import User
+from app.routers.auth import is_platform_owner
 
 
 router = APIRouter()
@@ -111,7 +112,11 @@ async def update_organization(
             detail="Organization not found",
         )
 
-    for field, value in org_in.model_dump(exclude_unset=True).items():
+    updates = org_in.model_dump(exclude_unset=True)
+    if not is_platform_owner(current_user):
+        updates.pop("plan", None)
+        updates.pop("is_active", None)
+    for field, value in updates.items():
         setattr(org, field, value)
 
     await db.commit()

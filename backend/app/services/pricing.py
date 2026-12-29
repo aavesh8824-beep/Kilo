@@ -54,7 +54,7 @@ PRICING: Final[dict[str, dict]] = {
         "name": "Standard",
         "segment": "big_business",
         "price_monthly": 1999.0,
-        "price_annual": 25000.0,
+        "price_annual": 19990.0,
         "agent_limit": 4,
         "ai_access": "full",
         "features": [
@@ -69,7 +69,7 @@ PRICING: Final[dict[str, dict]] = {
         "name": "Premium",
         "segment": "big_business",
         "price_monthly": 2999.0,
-        "price_annual": 35000.0,
+        "price_annual": 29990.0,
         "agent_limit": 7,
         "ai_access": "full",
         "features": [
@@ -85,7 +85,7 @@ PRICING: Final[dict[str, dict]] = {
         "name": "Enterprise",
         "segment": "big_business",
         "price_monthly": 3999.0,
-        "price_annual": 45000.0,
+        "price_annual": 39990.0,
         "agent_limit": 13,
         "ai_access": "enterprise",
         "features": [
@@ -100,7 +100,7 @@ PRICING: Final[dict[str, dict]] = {
         "name": "Autonomous",
         "segment": "big_business",
         "price_monthly": 5999.0,
-        "price_annual": 59999.0,
+        "price_annual": 59990.0,
         "agent_limit": 20,
         "ai_access": "unlimited",
         "features": [

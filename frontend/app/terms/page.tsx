@@ -57,12 +57,12 @@ export default function TermsPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-lg font-bold text-[#1E0A5E]">3. USD Plans, 7-Day Trial, Cancellation &amp; Refunds</h2>
+            <h2 className="text-lg font-bold text-[#1E0A5E]">3. USD Plans, One-Time Period Billing &amp; 7-Day Refund Policy</h2>
             <ul className="list-disc list-inside space-y-1.5">
               <li>All paid plans and Membership Club tiers are billed strictly in <strong>United States Dollars (USD)</strong> through supported payment providers (PayPal / Razorpay).</li>
-              <li><strong>7-Day Free Trial:</strong> Eligible plans include a 7-day trial period so you can evaluate the platform before ongoing billing. Cancel anytime before your next billing date to stop future charges.</li>
-              <li><strong>Refund Policy:</strong> If you experience a verified technical issue that prevents core features from working after purchase, email us within <strong>7 days of your initial charge</strong> and we will review and process a refund where applicable. Renewal charges after an active billing period begins are generally non-refundable unless required by law.</li>
-              <li>Launch promotional discounts (such as 20% off the first 2 months) apply automatically during checkout as displayed on the <Link href="/billing" className="text-[#6D28D9] font-semibold hover:underline">Billing page</Link>.</li>
+              <li><strong>No Surprise Auto-Charges:</strong> Each checkout processes a single payment for that billing period (monthly or annual). We send optional reminders before your next period ends so you decide whether to renew.</li>
+              <li><strong>7-Day Refund Guarantee:</strong> Initial paid orders are eligible for a full refund within <strong>7 calendar days of purchase</strong> if you are not satisfied or experience technical issues preventing core use. Simply email <a href="mailto:grotheai20@gmail.com" className="text-[#6D28D9] font-semibold hover:underline">grotheai20@gmail.com</a> with your order ID.</li>
+              <li>Launch promotional discounts (20% off your first 2 monthly billing periods) apply automatically at checkout as displayed on the <Link href="/billing" className="text-[#6D28D9] font-semibold hover:underline">Billing page</Link>.</li>
             </ul>
           </section>
 
@@ -81,9 +81,9 @@ export default function TermsPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-lg font-bold text-[#1E0A5E]">6. Contact, Privacy &amp; Updates</h2>
+            <h2 className="text-lg font-bold text-[#1E0A5E]">6. Governing Law, Contact &amp; Updates</h2>
             <p>
-              Your use of GrowthAI is also governed by our <Link href="/privacy" className="text-[#6D28D9] font-semibold hover:underline">Privacy Policy</Link>. For support or billing questions, contact{" "}
+              These Terms are operated by <strong>GrowthAI</strong> (Rajasthan, India) and governed by the applicable laws of India, without limiting mandatory consumer rights in your jurisdiction. Your use of GrowthAI is also governed by our <Link href="/privacy" className="text-[#6D28D9] font-semibold hover:underline">Privacy Policy</Link>. For support, billing, or refund requests, contact{" "}
               <a href="mailto:grotheai20@gmail.com" className="text-[#6D28D9] font-semibold hover:underline">
                 grotheai20@gmail.com
               </a>
