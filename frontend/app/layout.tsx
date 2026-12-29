@@ -34,7 +34,7 @@ const JSON_LD = {
     "@type": "Organization",
     name: "RevPilot",
     url: SITE_URL,
-    email: "grotheai20@gmail.com",
+    email: "supportrevpilot@gmail.com",
     logo: `${SITE_URL}/icon-512.png?v=9`,
   },
 }

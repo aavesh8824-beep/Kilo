@@ -56,10 +56,10 @@ export default function HomePage() {
             </div>
             <div className="pt-2 flex flex-wrap items-center gap-2.5">
               <a
-                href="mailto:grotheai20@gmail.com?subject=RevPilot%20Inquiry"
+                href="mailto:supportrevpilot@gmail.com?subject=RevPilot%20Inquiry"
                 className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#6D28D9] to-[#9333EA] px-4 py-2 text-xs font-bold text-white shadow-md hover:brightness-110 transition"
               >
-                Email Support: grotheai20@gmail.com
+                Email Support: supportrevpilot@gmail.com
               </a>
             </div>
           </div>
@@ -95,7 +95,7 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/privacy" className="hover:text-white transition">Privacy</Link>
             <Link href="/terms" className="hover:text-white transition">Terms</Link>
-            <a href="mailto:grotheai20@gmail.com" className="hover:text-white transition">grotheai20@gmail.com</a>
+            <a href="mailto:supportrevpilot@gmail.com" className="hover:text-white transition">supportrevpilot@gmail.com</a>
             <span>Small Biz $79–$479 · Big Biz $1,599–$4,799/mo promo USD</span>
           </div>
         </div>

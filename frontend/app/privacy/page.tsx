@@ -98,8 +98,8 @@ export default function PrivacyPage() {
             <h2 className="text-lg font-bold text-[#1E0A5E]">6. Contact &amp; Changes to This Policy</h2>
             <p>
               For privacy questions or data deletion requests, email us at{" "}
-              <a href="mailto:grotheai20@gmail.com" className="text-[#6D28D9] font-semibold hover:underline">
-                grotheai20@gmail.com
+              <a href="mailto:supportrevpilot@gmail.com" className="text-[#6D28D9] font-semibold hover:underline">
+                supportrevpilot@gmail.com
               </a>
               . Updated versions of this policy will always be posted at{" "}
               <span className="font-semibold text-[#1E0A5E]">https://growthai.pages.dev/privacy</span> with the revised date above.
