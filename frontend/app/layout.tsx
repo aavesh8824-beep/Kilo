@@ -35,7 +35,7 @@ const JSON_LD = {
     name: "GrowthAI",
     url: SITE_URL,
     email: "grotheai20@gmail.com",
-    logo: `${SITE_URL}/icon-512.png`,
+    logo: `${SITE_URL}/icon-512.png?v=9`,
   },
 }
 
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/icon-512.png",
+        url: "/icon-512.png?v=9",
         width: 512,
         height: 512,
         alt: "GrowthAI — Autonomous AI Workforce",
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     title: "GrowthAI — 20 Autonomous AI Agents Starting at $79/mo",
     description:
       "1 prompt launches your AI sales, email, WhatsApp & support team. Try free website scan today.",
-    images: ["/icon-512.png"],
+    images: ["/icon-512.png?v=9"],
   },
   manifest: "/manifest.webmanifest",
   verification: {
@@ -91,11 +91,12 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/icon.svg?v=7", type: "image/svg+xml" },
-      { url: "/icon-192.png?v=7", sizes: "192x192", type: "image/png" },
+      { url: "/icon.svg?v=9", type: "image/svg+xml" },
+      { url: "/icon-192.png?v=9", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png?v=9", sizes: "512x512", type: "image/png" },
     ],
-    shortcut: "/icon.svg?v=7",
-    apple: "/icon-192.png?v=7",
+    shortcut: "/icon-192.png?v=9",
+    apple: "/icon-192.png?v=9",
   },
 }
 
@@ -103,7 +104,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#120726",
+  themeColor: "#061426",
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
