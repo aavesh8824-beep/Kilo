@@ -194,7 +194,7 @@ export function VoiceCommandAgent() {
           className={`p-2.5 rounded-xl border transition shrink-0 ${
             listening
               ? "bg-red-500 text-white border-red-500"
-              : "bg-[#F3E8FF] text-[#6D28D9] border-[#DDD6FE] hover:bg-[#EDE9FE]"
+              : "bg-cyan-50 text-[#0369A1] border-cyan-200 hover:bg-cyan-100"
           }`}
         >
           {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -221,7 +221,7 @@ export function VoiceCommandAgent() {
           aria-label="Toggle studio voice replies"
           title={speaking ? "Speaking (Studio Neural Voice)" : speakReplies ? "Studio Voice On" : "Studio Voice Off"}
           className={`p-2 rounded-xl shrink-0 transition ${
-            speaking ? "text-[#6D28D9] bg-[#F3E8FF]" : "text-[#6B7280] hover:text-[#6D28D9]"
+            speaking ? "text-[#0284C7] bg-cyan-50" : "text-[#6B7280] hover:text-[#0284C7]"
           }`}
         >
           {speakReplies ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
@@ -231,20 +231,20 @@ export function VoiceCommandAgent() {
           type="submit"
           disabled={busy || !input.trim()}
           aria-label="Send"
-          className="px-4 py-2 rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-40 shrink-0"
+          className="px-4 py-2 rounded-full bg-gradient-to-r from-[#0284C7] to-[#10B981] hover:brightness-105 text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-40 shrink-0"
         >
           <Send className="w-3.5 h-3.5" />
           <span>{busy ? "..." : "Ask"}</span>
         </button>
       </form>
 
-      <div className="flex flex-wrap gap-1.5 px-1 pt-2.5 border-t border-purple-100 mt-2">
+      <div className="flex flex-wrap gap-1.5 px-1 pt-2.5 border-t border-cyan-100 mt-2">
         {QUICK_PROMPTS.map((q) => (
           <button
             key={q}
             type="button"
             onClick={() => sendCommand(q)}
-            className="text-[11px] px-3 py-1 rounded-full bg-[#F5F3FF] text-[#5B21B6] hover:bg-[#EDE9FE] font-medium transition"
+            className="text-[11px] px-3 py-1 rounded-full bg-cyan-50 text-[#0369A1] hover:bg-cyan-100 font-medium transition"
           >
             {q}
           </button>
@@ -257,7 +257,7 @@ export function VoiceCommandAgent() {
           {lastReply.actionUrl && lastReply.actionLabel && (
             <Link
               href={lastReply.actionUrl}
-              className="inline-block mt-1.5 text-xs font-bold text-[#6D28D9] hover:underline"
+              className="inline-block mt-1.5 text-xs font-bold text-[#0284C7] hover:underline"
             >
               {lastReply.actionLabel} →
             </Link>
