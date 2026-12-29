@@ -647,7 +647,7 @@ a, button {
 }
 
 .banner-shimmer {
-  background: linear-gradient(120deg, #1e0a5e, #6d28d9, #be185d, #7c3aed, #1e0a5e);
+  background: linear-gradient(120deg, #061426, #0284c7, #047857, #0891b2, #061426);
   background-size: 260% 260%;
   animation: bannerFlow 2.8s ease infinite;
 }
