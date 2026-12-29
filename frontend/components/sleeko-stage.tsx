@@ -61,32 +61,32 @@ function OrbitingPhones() {
     {
       cls: "phone-orbit-1 hidden lg:flex left-5 top-8",
       title: "AI Voice",
-      metric: "24/7 Calls",
-      sub: "Live reply active",
+      metric: "21 Voices",
+      sub: "Browser + BYO Phone",
       icon: Mic,
       accent: "from-[#6D28D9] to-[#9333EA]",
     },
     {
       cls: "phone-orbit-2 hidden lg:flex right-5 top-10",
       title: "AI Email",
-      metric: "500–2k/day",
-      sub: "Gmail OAuth ready",
+      metric: "Gmail OAuth",
+      sub: "Your own account",
       icon: Mail,
       accent: "from-[#7C3AED] to-[#A855F7]",
     },
     {
       cls: "phone-orbit-3 hidden lg:flex left-7 bottom-16",
       title: "AI Sales",
-      metric: "+3.8× Deals",
-      sub: "Lead score 94%",
+      metric: "CRM + Follow-up",
+      sub: "Demo preview",
       icon: TrendingUp,
       accent: "from-[#9333EA] to-[#C026D3]",
     },
     {
       cls: "phone-orbit-4 hidden lg:flex right-7 bottom-16",
       title: "Analytics",
-      metric: "$48.2k USD",
-      sub: "Pipeline velocity",
+      metric: "USD Pipeline",
+      sub: "Demo preview",
       icon: BarChart3,
       accent: "from-[#4C1D95] to-[#7C3AED]",
     },
@@ -452,7 +452,7 @@ export function SleekoStage() {
                   <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] font-medium text-[#4C1D95]">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-white/85 border border-purple-200 px-3 py-1">
                       <Mail className="w-3 h-3 text-[#6D28D9]" />
-                      Gmail OAuth (500–2k/day free)
+                      Gmail OAuth Connected
                     </span>
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-white/85 border border-purple-200 px-3 py-1">
                       <Zap className="w-3 h-3 text-[#7C3AED]" />
@@ -485,8 +485,8 @@ export function SleekoStage() {
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl w-full text-left">
                   {[
-                    { label: "Missed Leads", value: "0%", note: "Instant voice & chat reply" },
-                    { label: "Email Limit", value: "Your Gmail", note: "500–2,000/day free" },
+                    { label: "Follow-ups", value: "Automated", note: "Drafts, reminders & CRM" },
+                    { label: "Email Sending", value: "Your Gmail", note: "Respects Gmail safe limits" },
                     { label: "Setup Steps", value: "1 Prompt", note: "Continue with Google" },
                   ].map((stat) => (
                     <div

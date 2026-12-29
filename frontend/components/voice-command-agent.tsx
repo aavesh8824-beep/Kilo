@@ -59,7 +59,7 @@ export function smartLocalIntent(raw: string): {
   if (/(gmail|email|connect|settings|voice|twilio|phone|whatsapp)/.test(q)) {
     return {
       reply:
-        "Connect your own Gmail (500–2,000 emails/day free) and configure Unlimited Free Browser Voice or optional BYO Phone inside Settings.",
+        "Connect your own Gmail OAuth (respects Gmail safe sending limits) and configure Browser Voice or optional BYO Phone inside Settings.",
       actionLabel: "Open Settings",
       actionUrl: "/settings",
     }

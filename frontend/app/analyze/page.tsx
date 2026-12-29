@@ -39,9 +39,21 @@ export default function AnalyzePage() {
       <Navigation />
       <div className="max-w-4xl w-full mx-auto px-6 pt-28 pb-16">
         <h1 className="text-4xl font-bold mb-3">Website Intelligence</h1>
-        <p className="text-gray-400 mb-8">
+        <p className="text-gray-400 mb-5">
           Enter any public website or e-commerce store URL to scan CTAs, buttons, WhatsApp/email/phone channels, structured data, bottlenecks, and AI automation opportunities.
         </p>
+
+        <div className="mb-6 rounded-xl border border-cyan-400/25 bg-cyan-500/10 px-4 py-3 text-xs sm:text-sm text-cyan-100 flex flex-wrap items-center justify-between gap-3">
+          <span>
+            Free live scan included with any free GrowthAI account — 1-click Google Sign-In takes ~5 seconds.
+          </span>
+          <Link
+            href="/login"
+            className="shrink-0 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 px-3.5 py-1 text-xs font-semibold text-white transition"
+          >
+            Sign In Free →
+          </Link>
+        </div>
 
         <form onSubmit={handleSubmit} className="glass rounded-2xl p-6 flex flex-col md:flex-row gap-4 mb-8">
           <input

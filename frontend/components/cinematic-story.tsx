@@ -37,7 +37,7 @@ const PIPELINE = [
     title: "Run Agents Automatically",
     desc: "Up to 20 AI agents execute tasks, follow up on leads, and send emails from your own Gmail.",
     icon: Workflow,
-    badge: "12 Live Tools",
+    badge: "12 Core Tools",
   },
   {
     step: "04",
@@ -49,7 +49,7 @@ const PIPELINE = [
 ]
 
 const STACK_PILLARS = [
-  { icon: Mail, title: "Your Own Gmail", note: "500–2,000 emails/day free per user via OAuth" },
+  { icon: Mail, title: "Your Own Gmail", note: "Connects via OAuth & follows Gmail's safe limits" },
   { icon: Lock, title: "Owner Security Center", note: "HTTP-only cookies, session revoke & audit logs" },
   { icon: HardDrive, title: "Browser Chat Privacy", note: "IndexedDB stores chat history on your device" },
   { icon: Smartphone, title: "Installable PWA App", note: "Runs like a native app on phone & desktop" },
@@ -64,7 +64,7 @@ const FAQS = [
   },
   {
     q: "How do email sending limits work with many users?",
-    a: "Every customer connects their own Gmail (500/day free, 2,000/day Google Workspace), so one user never eats another user's quota.",
+    a: "Every customer connects their own Gmail via OAuth, so sending stays within your own account's normal Gmail limits and never shares quota with other users.",
   },
   {
     q: "What currency is billing in?",
@@ -78,14 +78,14 @@ const FAQS = [
 
 export function CinematicStory() {
   return (
-    <section className="below-fold-perf relative overflow-hidden bg-transparent px-5 py-20 border-t border-purple-100/60">
-      <div className="max-w-5xl mx-auto space-y-20">
+    <section className="below-fold-perf relative overflow-hidden bg-transparent px-5 py-16 sm:py-20 border-t border-purple-100/60">
+      <div className="max-w-5xl mx-auto space-y-14 sm:space-y-20">
         {/* 4-Step Animated Cinematic Pipeline */}
         <div>
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 1, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
+            viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.3 }}
             className="text-center max-w-2xl mx-auto mb-12"
           >
@@ -104,7 +104,7 @@ export function CinematicStory() {
               return (
                 <motion.div
                   key={item.step}
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 1, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.05 }}
                   transition={{ duration: 0.26, delay: idx * 0.04 }}
@@ -133,9 +133,9 @@ export function CinematicStory() {
 
         {/* Live Animated Backend Cinematic ROI Band */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 1, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.34 }}
           className="backend-cine-bg rounded-3xl p-7 sm:p-10 text-white shadow-[0_28px_80px_rgba(46,16,101,0.38)]"
         >
@@ -207,7 +207,7 @@ export function CinematicStory() {
             return (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 1, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.24, delay: idx * 0.025 }}

@@ -11,7 +11,7 @@ const AGENT_ROLES: Record<string, string> = {
   "AI Orchestrator": "Coordinates all hired AI agents together",
   "AI Lead Intelligence": "Scores & qualifies every inbound lead",
   "AI Sales": "Crafts pitches & follows up to close deals",
-  "AI Email": "Sends outreach from your own Gmail (500–2k/day)",
+  "AI Email": "Sends outreach safely from your own Gmail OAuth",
   "AI CRM": "Organizes contacts, deals & pipeline stages",
   "AI Voice": "Handles voice commands & Studio Neural replies",
   "AI WhatsApp": "Preps 1-click WhatsApp follow-ups & pay links",
@@ -65,6 +65,16 @@ interface AutopilotPlanResult {
   free_bonuses_included: string[]
 }
 
+function cleanWorkflowStep(step: string, fullPrompt: string): string {
+  // Replace awkward backend mid-word truncation (e.g. clean_prompt[:60]) with clean full goal wording
+  if (step.startsWith("Capture inbound leads from '") && step.includes("' and score automatically.")) {
+    const clean = fullPrompt.trim().replace(/\s+/g, " ")
+    const trimmed = clean.length > 78 ? `${clean.slice(0, 78).replace(/\s+\S*$/, "")}...` : clean
+    return `Capture inbound leads for "${trimmed}" and score automatically.`
+  }
+  return step
+}
+
 export function OnePromptBuilder({
   mode = "public",
 }: {
@@ -85,11 +95,15 @@ export function OnePromptBuilder({
     setBusy(true)
     setErr(null)
     try {
+      const cleanPrompt = prompt.trim()
       const res = await dashboardApi.autopilotSetup({
-        business_prompt: prompt.trim(),
+        business_prompt: cleanPrompt,
         website_url: websiteUrl.trim() || undefined,
       })
-      setResult(res)
+      const cleanedWorkflows = (res.workflows || []).map((s) =>
+        cleanWorkflowStep(s, cleanPrompt)
+      )
+      setResult({ ...res, workflows: cleanedWorkflows })
     } catch (error) {
       setErr(
         error instanceof ApiError

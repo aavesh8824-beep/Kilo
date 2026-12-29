@@ -5,6 +5,9 @@ import { GrowthLogo } from "@/components/growth-logo"
 export const metadata = {
   title: "Privacy Policy — GrowthAI",
   description: "How GrowthAI handles your account data, Google OAuth Gmail connection, browser chat storage, and USD billing securely.",
+  alternates: {
+    canonical: "https://growthai.pages.dev/privacy",
+  },
 }
 
 export default function PrivacyPage() {

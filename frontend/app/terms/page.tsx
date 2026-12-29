@@ -4,7 +4,10 @@ import { GrowthLogo } from "@/components/growth-logo"
 
 export const metadata = {
   title: "Terms of Service — GrowthAI",
-  description: "Terms and conditions for using GrowthAI Autonomous AI Workforce, USD billing plans, and connected integrations.",
+  description: "Terms and conditions for using GrowthAI Autonomous AI Workforce, USD billing plans, 7-day trials, refunds, and connected integrations.",
+  alternates: {
+    canonical: "https://growthai.pages.dev/terms",
+  },
 }
 
 export default function TermsPage() {
@@ -32,7 +35,7 @@ export default function TermsPage() {
             Legal &amp; Terms
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Terms of Service</h1>
-          <p className="text-xs text-[#6B7280]">Last updated: December 27, 2026</p>
+          <p className="text-xs text-[#6B7280]">Last updated: December 29, 2026</p>
           <p className="text-sm text-[#374151] leading-relaxed">
             By accessing or using GrowthAI (<span className="font-semibold text-[#1E0A5E]">https://growthai.pages.dev</span>), you agree to these Terms of Service. Please read them carefully before creating a workspace.
           </p>
@@ -54,11 +57,12 @@ export default function TermsPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-lg font-bold text-[#1E0A5E]">3. USD Plans, Trials &amp; Billing</h2>
+            <h2 className="text-lg font-bold text-[#1E0A5E]">3. USD Plans, 7-Day Trial, Cancellation &amp; Refunds</h2>
             <ul className="list-disc list-inside space-y-1.5">
               <li>All paid plans and Membership Club tiers are billed strictly in <strong>United States Dollars (USD)</strong> through supported payment providers (PayPal / Razorpay).</li>
+              <li><strong>7-Day Free Trial:</strong> Eligible plans include a 7-day trial period so you can evaluate the platform before ongoing billing. Cancel anytime before your next billing date to stop future charges.</li>
+              <li><strong>Refund Policy:</strong> If you experience a verified technical issue that prevents core features from working after purchase, email us within <strong>7 days of your initial charge</strong> and we will review and process a refund where applicable. Renewal charges after an active billing period begins are generally non-refundable unless required by law.</li>
               <li>Launch promotional discounts (such as 20% off the first 2 months) apply automatically during checkout as displayed on the <Link href="/billing" className="text-[#6D28D9] font-semibold hover:underline">Billing page</Link>.</li>
-              <li>You may upgrade or cancel future renewals before the next billing cycle begins.</li>
             </ul>
           </section>
 

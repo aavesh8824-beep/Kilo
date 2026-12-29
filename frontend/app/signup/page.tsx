@@ -8,10 +8,21 @@ import { GoogleSignInButton } from "@/components/google-signin-button"
 import { LoadingPanel } from "@/components/loading-panel"
 import { authApi, ApiError } from "@/lib/api"
 
+const PLAN_DISPLAY: Record<string, string> = {
+  micro: "Mini Starter — $79/mo promo",
+  small: "Small Biz — $239/mo promo",
+  growth_sb: "Growth Lite — $479/mo promo",
+  standard: "Standard — $1,599/mo promo",
+  premium: "Premium — $2,399/mo promo",
+  enterprise: "Enterprise — $3,199/mo promo",
+  autonomous: "Autonomous — $4,799/mo promo",
+}
+
 function SignupForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const selectedPlan = searchParams.get("plan") || "standard"
+  const selectedPlan = searchParams.get("plan") || "micro"
+  const planDisplayLabel = PLAN_DISPLAY[selectedPlan] || selectedPlan
 
   const [fullName, setFullName] = useState("")
   const [orgName, setOrgName] = useState("")
@@ -60,8 +71,8 @@ function SignupForm() {
     <div className="auth-card-enter cine-laser-violet w-full max-w-md !rounded-[26px]">
       <div className="relative overflow-hidden rounded-[24px] bg-[#120726]/95 border border-purple-400/20 p-8 text-white shadow-2xl">
       <span className="agent-signal-rail" aria-hidden="true" />
-      <div className="inline-block text-xs font-semibold uppercase tracking-wider text-purple-300 mb-2">
-        Selected Plan: {selectedPlan}
+      <div className="inline-block text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-2">
+        Selected Plan: {planDisplayLabel}
       </div>
       <h1 className="text-3xl font-bold mb-2">Create your workspace</h1>
       <p className="text-purple-200/80 text-sm mb-6">

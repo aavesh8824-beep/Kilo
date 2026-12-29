@@ -76,6 +76,8 @@ def _recommend_plan_from_prompt(prompt: str) -> tuple[str, list[str]]:
     if small_intent and not big_intent:
         if any(k in p for k in ["1 agent", "solo", "just reply", "basic", "mini"]):
             return "micro", ["AI Support"]
+        if any(k in p for k in ["dental", "clinic", "salon", "dentist"]):
+            return "small", ["AI Sales", "AI WhatsApp", "AI Email"]
         if any(k in p for k in ["marketing", "follow-up", "follow up", "scan", "proposal", "3 agents", "ecommerce", "e-commerce", "store"]):
             return "growth_sb", ["AI Sales", "AI Email", "AI Follow-up"]
         return "small", ["AI Sales", "AI WhatsApp"]
@@ -317,9 +319,14 @@ async def autopilot_setup(payload: AutopilotSetupRequest):
         except Exception:
             website_summary = {"note": "Could not scan URL automatically — continue with prompt plan."}
 
+    if len(clean_prompt) > 78:
+        trimmed_prompt = clean_prompt[:78].rsplit(" ", 1)[0].rstrip(" ,.;:-") + "..."
+    else:
+        trimmed_prompt = clean_prompt
+
     workflows = [
-        f"Capture inbound leads from '{clean_prompt[:60]}' and score automatically.",
-        "Send personalized outreach from the user's own Gmail OAuth (500–2,000/day free).",
+        f'Capture inbound leads for "{trimmed_prompt}" and score automatically.',
+        "Send personalized outreach from the user's own Gmail OAuth (respects Gmail safe limits).",
         "Follow up with 1-click WhatsApp USD payment link and book meetings on Calendar.",
     ]
 
