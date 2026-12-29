@@ -3,25 +3,49 @@
 import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 
-const SESSION_KEY = "growthai_logo_intro_seen_v2"
-const INTRO_DURATION_MS = 6200
+const SESSION_KEY = "growthai_logo_intro_seen_v4"
+const INTRO_DURATION_MS = 8200
 
-const STORY_BEATS = [
-  { text: "20 Autonomous AI Agents", sub: "Sales · Support · Outreach · Analytics" },
-  { text: "Voice · Gmail · WhatsApp · CRM", sub: "Built Into One Live Workspace" },
-  { text: "1 Prompt Launches Your Team", sub: "Starting at $79/mo USD" },
+const COMPARE_BEATS = [
+  {
+    otherLabel: "Other AI Companies",
+    otherText: "Only 1 Basic Chatbot",
+    headline: "20 AI Agents",
+    accent: "Working Together",
+  },
+  {
+    otherLabel: "Traditional Agencies",
+    otherText: "$3,000+ / mo · 5 Paid Apps",
+    headline: "1 Workspace",
+    accent: "Starting at $79 / mo",
+  },
+  {
+    otherLabel: "Manual Busywork",
+    otherText: "Missed Leads & Slow Replies",
+    headline: "Voice · Gmail",
+    accent: "WhatsApp · CRM Live",
+  },
+  {
+    otherLabel: "Complex Setup",
+    otherText: "Weeks of Code & Tools",
+    headline: "1 Single Prompt",
+    accent: "Launches Your AI Team",
+  },
 ]
 
 /**
- * Hyper-cinematic 6.2s 60fps GPU GrowthAI Twin-Wing Diamond Logo Intro.
- * Designed to look unforgettable both on first visit AND in marketing Reels/Shorts.
- * - Normal visitors: plays once per tab session (with Skip ->).
- * - Video recording replay: visit https://growthai.pages.dev/?intro=1 anytime!
- * - Keeps hero DOM mounted underneath so SEO, CLS & PageSpeed stay clean.
+ * Cinema-grade 8.2s 60fps GPU GrowthAI Apex Delta Logo Intro (Zero Purple!):
+ * - Multi-tone luxury backdrop: Midnight Carbon-Navy + Electric Sapphire-Cyan + Rich Emerald + Gold sparks.
+ * - Act 1 (0–1.95s): The BRAND-NEW solid Apex Delta logo starts shattered into 6 razor-sharp
+ *   flying crystal shards and slams together magnetically with dual energy shockwaves & specular flare.
+ * - Act 2 (2.05–8.1s): Ultra-clean top stage with ONE luminous glass showcase box animating
+ *   GIANT kinetic comparison captions (Other Companies vs. GrowthAI).
+ * - Video replay URL: https://growthai.pages.dev/?intro=1
  */
 export function LogoIntroSplash() {
   const [visible, setVisible] = useState(false)
   const [beatIndex, setBeatIndex] = useState(-1)
+  const [showBox, setShowBox] = useState(false)
 
   useEffect(() => {
     if (typeof window === "undefined") return
@@ -37,16 +61,22 @@ export function LogoIntroSplash() {
 
     setVisible(true)
     setBeatIndex(-1)
+    setShowBox(false)
 
-    const t1 = window.setTimeout(() => setBeatIndex(0), 2350)
-    const t2 = window.setTimeout(() => setBeatIndex(1), 3550)
-    const t3 = window.setTimeout(() => setBeatIndex(2), 4750)
+    const tBox = window.setTimeout(() => {
+      setShowBox(true)
+      setBeatIndex(0)
+    }, 2100)
+    const t2 = window.setTimeout(() => setBeatIndex(1), 3600)
+    const t3 = window.setTimeout(() => setBeatIndex(2), 5100)
+    const t4 = window.setTimeout(() => setBeatIndex(3), 6550)
     const tEnd = window.setTimeout(() => setVisible(false), INTRO_DURATION_MS)
 
     return () => {
-      window.clearTimeout(t1)
+      window.clearTimeout(tBox)
       window.clearTimeout(t2)
       window.clearTimeout(t3)
+      window.clearTimeout(t4)
       window.clearTimeout(tEnd)
     }
   }, [])
@@ -55,335 +85,400 @@ export function LogoIntroSplash() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          key="growthai-logo-intro"
+          key="growthai-apex-intro"
           initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.07 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#030108] select-none"
-          aria-label="GrowthAI Hyper Logo Animation"
+          exit={{ opacity: 0, scale: 1.05 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden select-none px-4"
+          style={{
+            background:
+              "linear-gradient(135deg, #071E36 0%, #030A16 48%, #042220 100%)",
+          }}
+          aria-label="GrowthAI Apex Logo Animation"
           role="presentation"
         >
-          {/* Deep volumetric radial spotlights */}
+          {/* Multi-tone dynamic moving aurora spotlights (Cyan + Emerald + Warm Gold) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.6 }}
+            initial={{ opacity: 0, x: -90, scale: 0.7 }}
             animate={{
-              opacity: [0, 0.9, 0.72, 0.95, 0.78],
-              scale: [0.6, 1.15, 1.05, 1.25, 1.12],
+              opacity: [0, 0.9, 0.65, 0.85, 0.7],
+              x: [-90, 40, -20, 60, 0],
+              scale: [0.7, 1.2, 1.05, 1.28, 1.15],
             }}
-            transition={{ duration: 5.8, ease: "easeInOut" }}
-            className="pointer-events-none absolute h-[580px] w-[580px] sm:h-[780px] sm:w-[780px] rounded-full"
+            transition={{ duration: 7.8, ease: "easeInOut" }}
+            className="pointer-events-none absolute -top-24 -left-24 h-[560px] w-[560px] sm:h-[780px] sm:w-[780px] rounded-full"
             style={{
               background:
-                "radial-gradient(circle, rgba(124,58,237,0.48) 0%, rgba(225,29,72,0.22) 38%, rgba(76,29,149,0.08) 62%, transparent 76%)",
+                "radial-gradient(circle, rgba(14,165,233,0.42) 0%, rgba(29,78,216,0.18) 42%, transparent 72%)",
             }}
           />
           <motion.div
-            initial={{ opacity: 0, scale: 0.4 }}
+            initial={{ opacity: 0, x: 90, scale: 0.7 }}
             animate={{
-              opacity: [0, 0.65, 0.35, 0.6, 0.25],
-              scale: [0.4, 1.35, 1.15, 1.48, 1.55],
+              opacity: [0, 0.85, 0.6, 0.88, 0.68],
+              x: [90, -30, 30, -45, 0],
+              scale: [0.7, 1.18, 1.08, 1.25, 1.12],
             }}
-            transition={{ duration: 5.4, delay: 0.7, ease: "easeInOut" }}
-            className="pointer-events-none absolute h-[360px] w-[360px] sm:h-[460px] sm:w-[460px] rounded-full"
+            transition={{ duration: 7.8, ease: "easeInOut" }}
+            className="pointer-events-none absolute -bottom-28 -right-24 h-[560px] w-[560px] sm:h-[780px] sm:w-[780px] rounded-full"
             style={{
               background:
-                "radial-gradient(circle, rgba(254,240,138,0.44) 0%, rgba(232,121,249,0.22) 48%, transparent 74%)",
+                "radial-gradient(circle, rgba(16,185,129,0.38) 0%, rgba(6,95,70,0.18) 44%, transparent 72%)",
+            }}
+          />
+          <motion.div
+            initial={{ opacity: 0, scale: 0.45 }}
+            animate={{
+              opacity: [0, 0.55, 0.25, 0.5, 0.2],
+              scale: [0.45, 1.35, 1.1, 1.45, 1.25],
+            }}
+            transition={{ duration: 7.2, delay: 0.8, ease: "easeInOut" }}
+            className="pointer-events-none absolute h-[380px] w-[380px] sm:h-[520px] sm:w-[520px] rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(251,191,36,0.3) 0%, rgba(56,189,248,0.12) 48%, transparent 74%)",
             }}
           />
 
-          {/* Subtle rising hyper-speed light streaks */}
+          {/* High-velocity vertical energy streaks */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
             {[
-              { left: "14%", delay: 0.2, h: "120px" },
-              { left: "27%", delay: 0.9, h: "160px" },
-              { left: "73%", delay: 0.5, h: "150px" },
-              { left: "86%", delay: 1.2, h: "130px" },
-              { left: "50%", delay: 0.1, h: "200px" },
+              { left: "10%", delay: 0.1, h: "145px", c: "via-sky-300/80 to-white/90" },
+              { left: "24%", delay: 0.65, h: "180px", c: "via-emerald-300/80 to-amber-200/85" },
+              { left: "50%", delay: 0.2, h: "220px", c: "via-cyan-200/85 to-amber-200/90" },
+              { left: "76%", delay: 0.42, h: "170px", c: "via-emerald-300/80 to-cyan-100/90" },
+              { left: "90%", delay: 0.95, h: "150px", c: "via-sky-300/80 to-emerald-200/85" },
             ].map((beam, i) => (
               <motion.span
                 key={i}
                 initial={{ y: "110vh", opacity: 0 }}
-                animate={{ y: "-35vh", opacity: [0, 0.45, 0] }}
-                transition={{ duration: 2.3, delay: beam.delay, repeat: 1, ease: "easeInOut" }}
-                className="absolute w-[1.5px] rounded-full bg-gradient-to-t from-transparent via-purple-300/70 to-amber-200/80"
+                animate={{ y: "-35vh", opacity: [0, 0.55, 0] }}
+                transition={{ duration: 2.3, delay: beam.delay, repeat: 2, ease: "easeInOut" }}
+                className={`absolute w-[2px] rounded-full bg-gradient-to-t from-transparent ${beam.c}`}
                 style={{ left: beam.left, height: beam.h }}
               />
             ))}
           </div>
 
-          {/* Skip button */}
+          {/* Minimal Skip button only (top area completely clean!) */}
           <button
             type="button"
             onClick={() => setVisible(false)}
-            className="absolute top-5 right-5 z-20 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold text-purple-100 backdrop-blur-md hover:bg-white/20 transition"
+            className="absolute top-5 right-5 z-20 rounded-full border border-cyan-200/25 bg-white/10 px-4 py-1.5 text-xs font-semibold text-sky-50 backdrop-blur-md hover:bg-white/20 transition"
           >
             Skip →
           </button>
 
-          {/* Subtle brand stamp top-left */}
-          <div className="absolute top-5 left-5 z-20 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-purple-200/85 backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-amber-300" />
-            Official Showcase
-          </div>
-
-          {/* Centerpiece Hyper Emblem Assembly */}
-          <div className="relative flex flex-col items-center justify-center px-6">
-            {/* Triple concentric hyper orbital rings */}
+          {/* Main Stage */}
+          <div className="relative flex w-full max-w-4xl flex-col items-center justify-center">
+            {/* Act 1: Brand-New Apex Delta Logo — Shattered 6 Shards -> Magnetic Slam -> Crisp HD Emblem */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.5, rotate: -60 }}
-              animate={{ opacity: [0, 0.65, 0.42], scale: 1, rotate: 240 }}
-              transition={{ duration: 5.8, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-none absolute -top-9 sm:-top-11 h-[240px] w-[240px] sm:h-[300px] sm:w-[300px] rounded-full border border-purple-300/40"
-              style={{
-                boxShadow: "0 0 44px rgba(168,85,247,0.28), inset 0 0 28px rgba(192,132,252,0.14)",
-              }}
-            />
-            <motion.div
-              initial={{ opacity: 0, scale: 1.45, rotate: 45 }}
-              animate={{ opacity: [0, 0.5, 0.28], scale: 1, rotate: -210 }}
-              transition={{ duration: 5.6, ease: [0.22, 1, 0.36, 1] }}
-              className="pointer-events-none absolute -top-16 sm:-top-20 h-[300px] w-[300px] sm:h-[375px] sm:w-[375px] rounded-full border border-dashed border-amber-200/35"
-            />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.7, rotate: 0 }}
-              animate={{ opacity: [0, 0.35, 0.18], scale: [0.7, 1.08, 1], rotate: 360 }}
-              transition={{ duration: 6.0, ease: "linear" }}
-              className="pointer-events-none absolute -top-24 sm:-top-28 h-[360px] w-[360px] sm:h-[445px] sm:w-[445px] rounded-full border border-rose-400/20"
-            />
-
-            {/* Dual shockwave rings when crystal wings lock + during flare */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.45 }}
-              animate={{ opacity: [0, 0.95, 0], scale: [0.45, 2.35] }}
-              transition={{ duration: 1.15, delay: 1.1, ease: "easeOut" }}
-              className="pointer-events-none absolute top-4 h-36 w-36 rounded-full border-2 border-white/80"
-              style={{
-                boxShadow: "0 0 46px rgba(254,240,138,0.65), inset 0 0 24px rgba(192,132,252,0.55)",
-              }}
-            />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: [0, 0.75, 0], scale: [0.5, 2.6] }}
-              transition={{ duration: 1.2, delay: 2.35, ease: "easeOut" }}
-              className="pointer-events-none absolute top-4 h-36 w-36 rounded-full border border-amber-200/75"
-            />
-
-            {/* Hyper-detailed metallic glass GrowthAI Twin-Wing Diamond Emblem */}
-            <motion.div
-              initial={{ scale: 0.7, opacity: 0, rotate: -6 }}
-              animate={{
-                scale: [0.7, 1.06, 1, 1.03, 1],
-                opacity: 1,
-                rotate: [ -6, 0, 0, 0, 0 ],
-                y: [0, 0, -5, 0, -3],
-              }}
-              transition={{ duration: 4.8, ease: [0.22, 1, 0.36, 1] }}
-              className="relative overflow-hidden rounded-[40px] sm:rounded-[46px]"
-              style={{
-                boxShadow:
-                  "0 40px 120px rgba(124,58,237,0.62), 0 0 75px rgba(225,29,72,0.32), 0 0 32px rgba(254,240,138,0.22), 0 2px 0 rgba(255,255,255,0.26) inset",
-              }}
+              animate={showBox ? { scale: 0.72, y: -12 } : { scale: 1, y: 0 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="relative flex flex-col items-center"
             >
-              <svg
-                width="168"
-                height="168"
-                viewBox="0 0 64 64"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-                className="block h-[142px] w-[142px] sm:h-[172px] sm:w-[172px]"
-              >
-                <defs>
-                  <linearGradient id="hyper-bg" x1="6" y1="2" x2="58" y2="62" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#2C125C" />
-                    <stop offset="50%" stopColor="#0E0522" />
-                    <stop offset="100%" stopColor="#030108" />
-                  </linearGradient>
-                  <radialGradient id="hyper-inner-glow" cx="50%" cy="46%" r="54%">
-                    <stop offset="0%" stopColor="#D8B4FE" stopOpacity="0.52" />
-                    <stop offset="50%" stopColor="#7C3AED" stopOpacity="0.22" />
-                    <stop offset="100%" stopColor="#030108" stopOpacity="0" />
-                  </radialGradient>
-                  <linearGradient id="hyper-left" x1="12" y1="52" x2="34" y2="10" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#4C1D95" />
-                    <stop offset="40%" stopColor="#7C3AED" />
-                    <stop offset="76%" stopColor="#D8B4FE" />
-                    <stop offset="100%" stopColor="#FFFFFF" />
-                  </linearGradient>
-                  <linearGradient id="hyper-left-facet" x1="18" y1="48" x2="32" y2="18" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.08" />
-                    <stop offset="58%" stopColor="#FFFFFF" stopOpacity="0.38" />
-                    <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.72" />
-                  </linearGradient>
-                  <linearGradient id="hyper-right" x1="52" y1="52" x2="30" y2="10" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#9F1239" />
-                    <stop offset="40%" stopColor="#E11D48" />
-                    <stop offset="74%" stopColor="#F9A8D4" />
-                    <stop offset="100%" stopColor="#FEF08A" />
-                  </linearGradient>
-                  <linearGradient id="hyper-right-facet" x1="46" y1="48" x2="32" y2="18" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#FEF08A" stopOpacity="0.1" />
-                    <stop offset="58%" stopColor="#FFFFFF" stopOpacity="0.34" />
-                    <stop offset="100%" stopColor="#FEF9C3" stopOpacity="0.8" />
-                  </linearGradient>
-                  <linearGradient id="hyper-core" x1="32" y1="24" x2="32" y2="42" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#FFFFFF" />
-                    <stop offset="55%" stopColor="#F5F3FF" />
-                    <stop offset="100%" stopColor="#C084FC" />
-                  </linearGradient>
-                  <linearGradient id="hyper-rim" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.75" />
-                    <stop offset="35%" stopColor="#C084FC" stopOpacity="0.32" />
-                    <stop offset="68%" stopColor="#FDE047" stopOpacity="0.45" />
-                    <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.6" />
-                  </linearGradient>
-                </defs>
-
-                {/* Sculpted titanium squircle housing */}
-                <rect width="64" height="64" rx="17" fill="url(#hyper-bg)" />
-                <rect width="64" height="64" rx="17" fill="url(#hyper-inner-glow)" />
-                <rect
-                  x="1"
-                  y="1"
-                  width="62"
-                  height="62"
-                  rx="16"
-                  stroke="url(#hyper-rim)"
-                  strokeWidth="1.35"
-                />
-
-                {/* Left swept crystal blade flying in dramatically */}
-                <motion.g
-                  initial={{ x: -22, y: 16, opacity: 0, rotate: -14 }}
-                  animate={{ x: 0, y: 0, opacity: 1, rotate: 0 }}
-                  transition={{ duration: 0.95, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ transformOrigin: "32px 35px" }}
-                >
-                  <path
-                    d="M32 10C21.5 18 14 30.5 14 44.5C14 48.2 15 50.8 16.5 52C20.5 46.8 25.5 39.2 32 35.5C27 31 24.5 23.5 32 10Z"
-                    fill="url(#hyper-left)"
-                  />
-                  <path
-                    d="M32 10C24 17.5 18 28.5 17 42.5C21.2 37.2 26 32.8 30.2 30.2C26.5 25.2 26.2 18.8 32 10Z"
-                    fill="url(#hyper-left-facet)"
-                  />
-                </motion.g>
-
-                {/* Right swept mirror crystal blade flying in dramatically */}
-                <motion.g
-                  initial={{ x: 22, y: 16, opacity: 0, rotate: 14 }}
-                  animate={{ x: 0, y: 0, opacity: 1, rotate: 0 }}
-                  transition={{ duration: 0.95, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ transformOrigin: "32px 35px" }}
-                >
-                  <path
-                    d="M32 10C42.5 18 50 30.5 50 44.5C50 48.2 49 50.8 47.5 52C43.5 46.8 38.5 39.2 32 35.5C37 31 39.5 23.5 32 10Z"
-                    fill="url(#hyper-right)"
-                  />
-                  <path
-                    d="M32 10C40 17.5 46 28.5 47 42.5C42.8 37.2 38 32.8 33.8 30.2C37.5 25.2 37.8 18.8 32 10Z"
-                    fill="url(#hyper-right-facet)"
-                  />
-                </motion.g>
-
-                {/* Luminous floating diamond prism core snapping & pulsing */}
-                <motion.path
-                  initial={{ opacity: 0, scale: 0.15 }}
-                  animate={{ opacity: 1, scale: [0.15, 1.32, 0.96, 1.12, 1] }}
-                  transition={{ duration: 1.4, delay: 1.0, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ transformOrigin: "32px 33px" }}
-                  d="M32 25L37.5 33L32 41L26.5 33L32 25Z"
-                  fill="url(#hyper-core)"
-                />
-                <motion.path
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: [0, 1, 0.7, 1] }}
-                  transition={{ duration: 1.2, delay: 1.35 }}
-                  d="M32 25L35 33L32 33L32 25Z"
-                  fill="#FFFFFF"
-                />
-              </svg>
-
-              {/* Double diagonal metallic glass specular light-flare sweeps */}
+              {/* Dual powerful energy shockwave rings on impact */}
               <motion.div
-                initial={{ x: "-140%", skewX: -24 }}
-                animate={{ x: "250%", skewX: -24 }}
-                transition={{ duration: 1.05, delay: 1.45, ease: [0.22, 1, 0.36, 1] }}
-                className="pointer-events-none absolute inset-y-0 left-0 w-[55%]"
+                initial={{ opacity: 0, scale: 0.35 }}
+                animate={{ opacity: [0, 0.95, 0], scale: [0.35, 3.0] }}
+                transition={{ duration: 1.0, delay: 1.0, ease: "easeOut" }}
+                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-36 w-36 rounded-full border-2 border-cyan-200/90"
                 style={{
-                  background:
-                    "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.52) 50%, rgba(254,240,138,0.34) 65%, transparent 100%)",
+                  boxShadow: "0 0 58px rgba(56,189,248,0.75), inset 0 0 28px rgba(16,185,129,0.65)",
                 }}
               />
               <motion.div
-                initial={{ x: "-140%", skewX: -24 }}
-                animate={{ x: "250%", skewX: -24 }}
-                transition={{ duration: 1.05, delay: 3.65, ease: [0.22, 1, 0.36, 1] }}
-                className="pointer-events-none absolute inset-y-0 left-0 w-[42%]"
-                style={{
-                  background:
-                    "linear-gradient(90deg, transparent 0%, rgba(216,180,254,0.48) 50%, rgba(255,255,255,0.42) 64%, transparent 100%)",
-                }}
+                initial={{ opacity: 0, scale: 0.45 }}
+                animate={{ opacity: [0, 0.85, 0], scale: [0.45, 3.35] }}
+                transition={{ duration: 1.15, delay: 1.14, ease: "easeOut" }}
+                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-36 w-36 rounded-full border border-amber-200/80"
               />
-            </motion.div>
 
-            {/* Luxury brand wordmark reveal */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 1.25, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 text-center"
-            >
-              <div className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white">
-                Growth
-                <span className="bg-gradient-to-r from-[#D8B4FE] via-[#FFFFFF] to-[#FDE047] bg-clip-text text-transparent">
-                  AI
-                </span>
-              </div>
-              <motion.p
-                initial={{ opacity: 0, letterSpacing: "0.45em" }}
-                animate={{ opacity: 0.9, letterSpacing: "0.28em" }}
-                transition={{ duration: 0.7, delay: 1.55, ease: "easeOut" }}
-                className="mt-2 text-[10px] sm:text-xs font-semibold uppercase text-purple-200"
+              {/* Rotating dual precision gyro rings behind emblem */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.5, rotate: -60 }}
+                animate={{ opacity: [0, 0.65, 0.4], scale: 1, rotate: 240 }}
+                transition={{ duration: 7.8, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[220px] w-[220px] sm:h-[268px] sm:w-[268px] rounded-full border border-sky-300/40"
+              />
+              <motion.div
+                initial={{ opacity: 0, scale: 1.4, rotate: 30 }}
+                animate={{ opacity: [0, 0.45, 0.25], scale: 1, rotate: -190 }}
+                transition={{ duration: 7.8, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[265px] w-[265px] sm:h-[322px] sm:w-[322px] rounded-full border border-dashed border-emerald-300/35"
+              />
+
+              {/* Impact burst spark rays (pure GPU scale/opacity!) */}
+              {[0, 45, 90, 135, 180, 225, 270, 315].map((deg, idx) => (
+                <motion.span
+                  key={deg}
+                  initial={{ opacity: 0, scaleX: 0 }}
+                  animate={{ opacity: [0, 0.9, 0], scaleX: [0, 1.8, 0] }}
+                  transition={{ duration: 0.58, delay: 1.0 + idx * 0.015, ease: "easeOut" }}
+                  className="pointer-events-none absolute top-1/2 left-1/2 h-[2px] w-24 origin-left rounded-full bg-gradient-to-r from-amber-200 via-cyan-200 to-transparent"
+                  style={{ transform: `rotate(${deg}deg)` }}
+                />
+              ))}
+
+              {/* Brand-New Apex Delta Housing */}
+              <motion.div
+                initial={{ scale: 0.92 }}
+                animate={{ scale: [0.92, 1.11, 0.98, 1.02, 1] }}
+                transition={{ duration: 1.65, delay: 0.92, ease: [0.22, 1, 0.36, 1] }}
+                className="relative h-[146px] w-[146px] sm:h-[180px] sm:w-[180px] overflow-visible rounded-[36px] sm:rounded-[42px]"
               >
-                Autonomous AI Workforce
-              </motion.p>
-            </motion.div>
+                {/* Brand-new sapphire-emerald glass backing frame fades in as shards lock */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.45, delay: 0.82, ease: [0.22, 1, 0.36, 1] }}
+                  className="pointer-events-none absolute inset-0 rounded-[36px] sm:rounded-[42px] bg-[#061426]"
+                  style={{
+                    boxShadow:
+                      "0 36px 115px rgba(14,165,233,0.52), 0 0 70px rgba(16,185,129,0.34), 0 2px 0 rgba(255,255,255,0.28) inset",
+                  }}
+                />
 
-            {/* Dynamic story beats (explains EXACTLY what GrowthAI is during the video intro!) */}
-            <div className="mt-6 h-14 flex items-center justify-center text-center">
-              <AnimatePresence mode="wait">
-                {beatIndex >= 0 && (
+                {/* 6 Razor-Sharp Shards of the BRAND-NEW Apex Delta Logo (ZERO old purple logo!) */}
+                <svg
+                  width="180"
+                  height="180"
+                  viewBox="0 0 100 100"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                  className="relative z-10 h-full w-full overflow-visible"
+                >
+                  <defs>
+                    <linearGradient id="nx-left" x1="18" y1="78" x2="50" y2="15" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#1D4ED8" />
+                      <stop offset="48%" stopColor="#0EA5E9" />
+                      <stop offset="100%" stopColor="#E0F2FE" />
+                    </linearGradient>
+                    <linearGradient id="nx-right" x1="82" y1="78" x2="50" y2="15" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#047857" />
+                      <stop offset="48%" stopColor="#10B981" />
+                      <stop offset="100%" stopColor="#ECFDF5" />
+                    </linearGradient>
+                    <linearGradient id="nx-gold" x1="61" y1="75" x2="50" y2="49" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#B45309" />
+                      <stop offset="52%" stopColor="#F59E0B" />
+                      <stop offset="100%" stopColor="#FEF9C3" />
+                    </linearGradient>
+                  </defs>
+
+                  {/* Shard 1: Left Upper Ridge (slams from far top-left) */}
+                  <motion.path
+                    initial={{ x: -78, y: -56, rotate: -46, scale: 0.7, opacity: 0 }}
+                    animate={{ x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+                    style={{ transformOrigin: "38px 34px" }}
+                    d="M50 15L34 47L42 47L50 30V15Z"
+                    fill="#E0F2FE"
+                  />
+
+                  {/* Shard 2: Left Main Cobalt-Cyan Blade (slams from bottom-left) */}
+                  <motion.path
+                    initial={{ x: -88, y: 54, rotate: 38, scale: 0.68, opacity: 0 }}
+                    animate={{ x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.8, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                    style={{ transformOrigin: "30px 60px" }}
+                    d="M50 15L18.5 78H34.2L50 44V15Z"
+                    fill="url(#nx-left)"
+                  />
+
+                  {/* Shard 3: Right Upper Ridge (slams from far top-right) */}
+                  <motion.path
+                    initial={{ x: 78, y: -56, rotate: 46, scale: 0.7, opacity: 0 }}
+                    animate={{ x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.8, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                    style={{ transformOrigin: "62px 34px" }}
+                    d="M50 15L66 47L58 47L50 30V15Z"
+                    fill="#ECFDF5"
+                  />
+
+                  {/* Shard 4: Right Main Emerald-Mint Blade (slams from bottom-right) */}
+                  <motion.path
+                    initial={{ x: 88, y: 54, rotate: -38, scale: 0.68, opacity: 0 }}
+                    animate={{ x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.8, delay: 0.26, ease: [0.16, 1, 0.3, 1] }}
+                    style={{ transformOrigin: "70px 60px" }}
+                    d="M50 15L81.5 78H65.8L50 44V15Z"
+                    fill="url(#nx-right)"
+                  />
+
+                  {/* Shard 5: Inner Platinum Chevron Half (launches up from below-left) */}
+                  <motion.path
+                    initial={{ x: -36, y: 68, rotate: -32, scale: 0.45, opacity: 0 }}
+                    animate={{ x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.68, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                    style={{ transformOrigin: "44px 62px" }}
+                    d="M50 49.5L38.8 75.5L50 68.5V49.5Z"
+                    fill="#FFFFFF"
+                  />
+
+                  {/* Shard 6: Inner Liquid Gold Chevron Half (launches up from below-right) */}
+                  <motion.path
+                    initial={{ x: 36, y: 68, rotate: 32, scale: 0.45, opacity: 0 }}
+                    animate={{ x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.68, delay: 0.46, ease: [0.16, 1, 0.3, 1] }}
+                    style={{ transformOrigin: "56px 62px" }}
+                    d="M50 49.5L61.2 75.5L50 68.5V49.5Z"
+                    fill="url(#nx-gold)"
+                  />
+                </svg>
+
+                {/* Cross-fade seamlessly into the ultra-crisp 1024px HD Apex Delta image */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 1.09 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.5, delay: 1.08, ease: [0.22, 1, 0.36, 1] }}
+                  className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-[36px] sm:rounded-[42px]"
+                >
+                  <img
+                    src="/growthai-logo.jpg?v=9"
+                    alt="GrowthAI Apex HD Emblem"
+                    width={180}
+                    height={180}
+                    className="h-full w-full object-cover"
+                  />
+                  {/* Double diagonal chrome specular sweeps */}
                   <motion.div
-                    key={beatIndex}
-                    initial={{ opacity: 0, y: 12, scale: 0.97 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -10, scale: 0.97 }}
-                    transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                    className="space-y-1"
-                  >
-                    <div className="inline-flex items-center gap-2 rounded-full border border-purple-300/35 bg-white/10 backdrop-blur-md px-5 py-1.5 text-sm sm:text-base font-bold text-white shadow-[0_10px_30px_rgba(124,58,237,0.3)]">
-                      <span className="h-2 w-2 rounded-full bg-amber-300 shrink-0" />
-                      <span>{STORY_BEATS[beatIndex].text}</span>
-                    </div>
-                    <p className="text-[11px] sm:text-xs font-medium text-purple-200/85">
-                      {STORY_BEATS[beatIndex].sub}
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+                    initial={{ x: "-140%", skewX: -24 }}
+                    animate={{ x: "260%", skewX: -24 }}
+                    transition={{ duration: 0.9, delay: 1.22, ease: [0.22, 1, 0.36, 1] }}
+                    className="pointer-events-none absolute inset-y-0 left-0 w-[55%]"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.58) 50%, rgba(110,231,183,0.34) 68%, transparent 100%)",
+                    }}
+                  />
+                  <motion.div
+                    initial={{ x: "-140%", skewX: -24 }}
+                    animate={{ x: "260%", skewX: -24 }}
+                    transition={{ duration: 0.95, delay: 4.5, ease: [0.22, 1, 0.36, 1] }}
+                    className="pointer-events-none absolute inset-y-0 left-0 w-[44%]"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, transparent 0%, rgba(254,240,138,0.45) 50%, rgba(255,255,255,0.42) 66%, transparent 100%)",
+                    }}
+                  />
+                </motion.div>
+              </motion.div>
+
+              {/* Sleek Brand Wordmark */}
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-4 text-center"
+              >
+                <div className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+                  Growth
+                  <span className="bg-gradient-to-r from-[#38BDF8] via-[#34D399] to-[#FDE68A] bg-clip-text text-transparent">
+                    AI
+                  </span>
+                </div>
+              </motion.div>
+            </motion.div>
+
+            {/* Act 2: Clean Spacious Glass Showcase Box With GIANT Animated Comparison Captions */}
+            <AnimatePresence>
+              {showBox && (
+                <motion.div
+                  key="kinetic-caption-box"
+                  initial={{ opacity: 0, y: 28, scale: 0.94 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 16, scale: 0.97 }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative mt-2 w-full max-w-2xl overflow-hidden rounded-3xl border border-cyan-200/20 bg-slate-950/45 px-6 py-8 sm:px-10 sm:py-11 text-center backdrop-blur-xl shadow-[0_30px_100px_rgba(14,165,233,0.28),inset_0_1px_0_rgba(255,255,255,0.2)]"
+                >
+                  {/* Animated glowing top accent rail (Cyan -> Emerald -> Gold) */}
+                  <motion.div
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                    style={{ transformOrigin: "center" }}
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-300 to-emerald-300"
+                  />
+
+                  <div className="min-h-[145px] sm:min-h-[175px] flex items-center justify-center">
+                    <AnimatePresence mode="wait">
+                      {beatIndex >= 0 && (
+                        <motion.div
+                          key={beatIndex}
+                          initial={{ opacity: 0, y: 26, scale: 0.93 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: -22, scale: 1.04 }}
+                          transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                          className="w-full space-y-4"
+                        >
+                          {/* Contrast pill */}
+                          <motion.div
+                            initial={{ opacity: 0, x: -16 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.32, delay: 0.08 }}
+                            className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-amber-300/35 bg-amber-400/10 px-4 py-1 text-xs sm:text-sm font-semibold text-amber-100"
+                          >
+                            <span>{COMPARE_BEATS[beatIndex].otherLabel}:</span>
+                            <span className="line-through decoration-amber-300/85 text-amber-50/85">
+                              {COMPARE_BEATS[beatIndex].otherText}
+                            </span>
+                          </motion.div>
+
+                          {/* GIANT Kinetic Headline */}
+                          <div className="space-y-1">
+                            <motion.h2
+                              initial={{ opacity: 0, y: 18 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ duration: 0.38, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                              className="text-4xl sm:text-6xl font-black tracking-tight text-white leading-[1.05]"
+                            >
+                              {COMPARE_BEATS[beatIndex].headline}
+                            </motion.h2>
+                            <motion.p
+                              initial={{ opacity: 0, y: 14 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ duration: 0.38, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                              className="text-2xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-[#38BDF8] via-[#6EE7B7] to-[#FDE68A] bg-clip-text text-transparent leading-tight"
+                            >
+                              {COMPARE_BEATS[beatIndex].accent}
+                            </motion.p>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+
+                  {/* Clean step progress dots */}
+                  <div className="mt-6 flex items-center justify-center gap-2">
+                    {COMPARE_BEATS.map((_, idx) => (
+                      <span
+                        key={idx}
+                        className={`h-1.5 rounded-full transition-all duration-300 ${
+                          idx === beatIndex
+                            ? "w-8 bg-gradient-to-r from-sky-400 via-emerald-400 to-amber-200"
+                            : idx < beatIndex
+                              ? "w-2.5 bg-emerald-300/65"
+                              : "w-2.5 bg-white/15"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
-          {/* Sleek cinema progress bar along bottom edge */}
+          {/* Bottom cinema progress bar */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-white/10">
             <motion.div
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ duration: INTRO_DURATION_MS / 1000, ease: "linear" }}
               style={{ transformOrigin: "left center" }}
-              className="h-full w-full bg-gradient-to-r from-[#7C3AED] via-[#E879F9] to-[#FDE047]"
+              className="h-full w-full bg-gradient-to-r from-[#0EA5E9] via-[#10B981] to-[#FDE047]"
             />
           </div>
         </motion.div>

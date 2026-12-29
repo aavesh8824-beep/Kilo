@@ -1,5 +1,5 @@
-const CACHE_NAME = "growthai-shell-v7"
-const STATIC_ASSETS = ["/", "/manifest.webmanifest", "/icon.svg?v=7", "/icon-192.png?v=7", "/icon-512.png?v=7"]
+const CACHE_NAME = "growthai-shell-v9"
+const STATIC_ASSETS = ["/", "/manifest.webmanifest", "/growthai-mark.jpg?v=9", "/icon.svg?v=9", "/icon-192.png?v=9", "/icon-512.png?v=9"]
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
