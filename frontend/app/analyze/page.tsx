@@ -54,16 +54,30 @@ export default function AnalyzePage() {
     setResult(null)
     setLoading(true)
     try {
-      const data = await dashboardApi.analyzeWebsite(url.trim())
+      const targetUrl = url.trim()
+      const data = user
+        ? await dashboardApi.analyzeWebsite(targetUrl)
+        : await dashboardApi.analyzeWebsitePublic(targetUrl)
       setResult(data)
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
-        setError("Please sign in first to run live website intelligence analysis.")
-      } else {
-        setError(
-          err instanceof ApiError ? err.message : "Website analysis failed"
-        )
+        // Fallback smoothly to free public teaser if session expired mid-page
+        try {
+          const teaser = await dashboardApi.analyzeWebsitePublic(url.trim())
+          setResult(teaser)
+          return
+        } catch (fallbackErr) {
+          setError(
+            fallbackErr instanceof ApiError
+              ? fallbackErr.message
+              : "Website analysis failed"
+          )
+          return
+        }
       }
+      setError(
+        err instanceof ApiError ? err.message : "Website analysis failed"
+      )
     } finally {
       setLoading(false)
     }
@@ -93,7 +107,7 @@ export default function AnalyzePage() {
         ) : (
           <div className="mb-6 rounded-xl border border-cyan-400/25 bg-cyan-500/10 px-4 py-3 text-xs sm:text-sm text-cyan-100 flex flex-wrap items-center justify-between gap-3">
             <span>
-              Free live scan included with any free RevPilot account — 1-click Google Sign-In takes ~5 seconds.
+              <strong>No login needed!</strong> Paste any website below for a free live preview scan (5/hr). Sign in free anytime for the full unlimited AI audit.
             </span>
             <Link
               href="/login"
@@ -280,16 +294,26 @@ export default function AnalyzePage() {
               </div>
             )}
 
-            <div className="glass rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 border border-purple-400/30">
-              <div className="flex items-center gap-2.5 text-sm text-purple-100">
-                <Sparkles className="w-4 h-4 text-purple-300 shrink-0" />
-                <span>Ready to fix these bottlenecks automatically with your 20 AI agents?</span>
+            <div className="glass rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 border border-cyan-400/35">
+              <div className="flex items-center gap-2.5 text-sm text-cyan-50">
+                <Sparkles className="w-4 h-4 text-emerald-300 shrink-0" />
+                {result.teaser ? (
+                  <span>
+                    Showing free preview
+                    {typeof result.total_products_found === "number" && result.total_products_found > result.products.length
+                      ? ` (${result.products.length} of ${result.total_products_found} detected products)`
+                      : ""}
+                    . Sign in free for the full report, or launch RevPilot from <strong>$79.20/mo</strong>!
+                  </span>
+                ) : (
+                  <span>Ready to fix these bottlenecks automatically with your 20 RevPilot AI agents?</span>
+                )}
               </div>
               <Link
-                href="/dashboard"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white text-xs font-semibold hover:opacity-90 transition"
+                href={result.teaser ? "/signup?plan=micro" : "/dashboard"}
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#10B981] text-white text-xs font-bold hover:brightness-105 transition"
               >
-                <span>Open Autopilot Dashboard</span>
+                <span>{result.teaser ? "Unlock Full Free Report" : "Open Autopilot Dashboard"}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

@@ -53,6 +53,8 @@ export interface WebsiteAnalysisResult {
   business_name?: string | null
   platform?: string | null
   ai_powered?: boolean
+  teaser?: boolean
+  total_products_found?: number | null
   products: string[]
   services: string[]
   contact_methods: Array<{ type?: string; value?: string }>
@@ -433,6 +435,12 @@ export const dashboardApi = {
   },
   analyzeWebsite(url: string) {
     return apiFetch<WebsiteAnalysisResult>("/website/analyze", {
+      method: "POST",
+      body: JSON.stringify({ url }),
+    })
+  },
+  analyzeWebsitePublic(url: string) {
+    return apiFetch<WebsiteAnalysisResult>("/website/analyze-public", {
       method: "POST",
       body: JSON.stringify({ url }),
     })
