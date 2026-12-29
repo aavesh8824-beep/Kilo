@@ -51,6 +51,8 @@ export interface WebsiteAnalysisResult {
   url: string
   analyzed_at: string
   business_name?: string | null
+  platform?: string | null
+  ai_powered?: boolean
   products: string[]
   services: string[]
   contact_methods: Array<{ type?: string; value?: string }>

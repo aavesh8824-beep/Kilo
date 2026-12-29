@@ -102,6 +102,22 @@ export default function AnalyzePage() {
                   <span className="text-purple-300/75">Business:</span>{" "}
                   <strong className="text-white">{result.business_name || "Unknown"}</strong>
                 </p>
+                <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                  {result.platform && (
+                    <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/35 text-cyan-100 font-medium">
+                      Platform: {result.platform}
+                    </span>
+                  )}
+                  <span
+                    className={`text-[11px] px-2.5 py-0.5 rounded-full border font-medium ${
+                      result.ai_powered
+                        ? "bg-emerald-500/20 border-emerald-400/35 text-emerald-100"
+                        : "bg-white/10 border-white/20 text-gray-200"
+                    }`}
+                  >
+                    {result.ai_powered ? "AI-Deep Audit" : "Live Storefront Scan"}
+                  </span>
+                </div>
                 <p className="text-sm text-purple-100/90">
                   <span className="text-purple-300/75">Discovered pages:</span>{" "}
                   {result.page_count}
