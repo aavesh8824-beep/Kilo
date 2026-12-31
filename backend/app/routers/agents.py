@@ -52,7 +52,7 @@ def _check_public_rate_limit(client_key: str) -> None:
 
 def _pick_recommendation(message: str) -> dict:
     low = message.lower()
-    if any(k in low for k in ("price", "plan", "cost", "buy", "hire", "small", "mini", "कीमत", "प्लान", "खरीद")):
+    if any(k in low for k in ("price", "pricing", "usd", "plan", "cost", "buy", "hire", "small", "mini", "कीमत", "प्लान", "खरीद")):
         return {
             "suggested_plan": "small",
             "action_label": "View Small & Big Biz Plans (USD)",
@@ -63,6 +63,12 @@ def _pick_recommendation(message: str) -> dict:
             "suggested_plan": "standard",
             "action_label": "Analyze My Website",
             "action_url": "/analyze",
+        }
+    if any(k in low for k in ("dashboard", "workspace", "crm", "leads", "brief", "डैशबोर्ड")):
+        return {
+            "suggested_plan": "micro",
+            "action_label": "Open Live Dashboard",
+            "action_url": "/dashboard",
         }
     if any(k in low for k in ("gmail", "email", "whatsapp", "setting", "login", "connect", "सेटिंग")):
         return {

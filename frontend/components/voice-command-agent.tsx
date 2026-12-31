@@ -204,8 +204,8 @@ export function VoiceCommandAgent() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           maxLength={500}
-          placeholder={listening ? "Listening..." : "Ask RevPilot anything — e.g. '20 Agents', 'Show pricing'..."}
-          className="flex-1 bg-transparent px-2 py-2 text-sm text-[#111827] placeholder:text-[#6B7280] focus:outline-none"
+          placeholder={listening ? "Listening..." : "Ask RevPilot anything..."}
+          className="flex-1 min-w-0 bg-transparent px-2 py-2 text-sm text-[#111827] placeholder:text-[#6B7280] focus:outline-none"
         />
 
         <button

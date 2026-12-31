@@ -252,13 +252,13 @@ export default function BillingPage() {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h1 className="text-4xl font-bold">{t.billingTitle}</h1>
-                <span className="inline-flex items-center gap-1.5 text-sm text-gray-400 mt-1">
+                <p className="text-sm text-gray-400 mt-1 max-w-2xl leading-relaxed">
                   Billed strictly in USD ($) per billing period — no surprise auto-charges. Eligible first purchases include our{" "}
-                  <Link href="/terms" className="text-cyan-300 hover:underline">
+                  <Link href="/terms" className="text-cyan-300 hover:underline whitespace-nowrap">
                     7-day refund guarantee
                   </Link>
                   .
-                </span>
+                </p>
               </div>
               <div className="glass inline-flex rounded-xl p-1 gap-1">
                 <button
@@ -372,7 +372,7 @@ export default function BillingPage() {
                         {busyPlan === `${plan.id}-paypal` ? "Opening PayPal..." : "Pay with PayPal (USD) →"}
                       </button>
                       <p className="text-[11px] text-gray-400 text-center leading-snug">
-                        One-time USD charge per period · No auto-renewal · 7-day refund guarantee. Card / Razorpay coming soon.
+                        One-time USD charge per period · No auto-renewal · 7-day refund guarantee. Card checkout coming soon.
                       </p>
                     </div>
                   </div>

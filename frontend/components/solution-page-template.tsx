@@ -66,8 +66,8 @@ export function SolutionPageTemplate({ data }: { data: SolutionPageData }) {
               <span>Run Free Website Scan</span>
             </Link>
           </div>
-          <p className="text-xs text-purple-200/85 mt-4">
-            7-day trial · Cancel anytime · USD billing · No coding required
+          <p className="text-xs font-semibold text-white/95 bg-slate-950/35 border border-white/20 backdrop-blur-sm rounded-full px-4 py-1.5 inline-block mt-4 shadow-sm">
+            7-day refund guarantee · Cancel anytime · USD billing · No coding required
           </p>
         </section>
       </div>
@@ -150,7 +150,7 @@ export function SolutionPageTemplate({ data }: { data: SolutionPageData }) {
                 href={`/signup?plan=${data.planId}`}
                 className="rounded-full bg-white text-[#1E0A5E] px-7 py-3 text-sm font-bold hover:bg-purple-50 transition"
               >
-                Start Free Trial →
+                Get Started →
               </Link>
               <Link
                 href="/#one-prompt"
@@ -163,7 +163,7 @@ export function SolutionPageTemplate({ data }: { data: SolutionPageData }) {
         </div>
       </section>
 
-      <footer className="bg-[#050507] text-purple-200/85 px-5 py-8 border-t border-purple-900/40">
+      <footer className="bg-[#050507] text-purple-200/85 px-5 pt-8 pb-24 border-t border-purple-900/40">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <Link href="/" className="shrink-0">
             <GrowthLogo size={24} />

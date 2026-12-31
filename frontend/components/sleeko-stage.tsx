@@ -416,7 +416,7 @@ export function SleekoStage() {
             {activeTab === "intro" && (
               <motion.div
                 key="intro"
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 1, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.28, ease: "easeOut" }}
@@ -454,7 +454,7 @@ export function SleekoStage() {
                       href="#demo-video"
                       className="text-xs font-bold text-[#0369A1] hover:text-[#061426] underline underline-offset-4 transition"
                     >
-                      Watch 47s Real Demo ↓
+                      Watch 46s Real Demo ↓
                     </a>
                   </div>
 

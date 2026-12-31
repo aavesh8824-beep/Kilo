@@ -279,7 +279,7 @@ function PlanCard({
               <span className={`text-sm font-medium ${isDark ? "text-white/80" : "text-gray-600"}`}>/mo</span>
             </div>
             <p className={`text-xs mt-1 ${isDark ? "text-amber-100/90" : isSmall ? "text-emerald-900" : "text-[#4C1D95]"}`}>
-              Promo: ${plan.promoMonthly.toLocaleString("en-US")}/mo for first 2 months
+              Promo: ${plan.promoMonthly.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/mo for first 2 months
             </p>
           </>
         )}

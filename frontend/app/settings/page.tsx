@@ -302,12 +302,12 @@ export default function SettingsPage() {
     }
   }
 
-  if (loading) {
+  if (loading || !user) {
     return (
       <LoadingPanel
         fullScreen
-        title="Loading Settings..."
-        subtitle="Checking security center, Gmail & studio voices"
+        title={loading ? "Loading Settings..." : "Redirecting to Sign In..."}
+        subtitle={loading ? "Checking security center, Gmail & studio voices" : "Please sign in to manage workspace settings"}
       />
     )
   }

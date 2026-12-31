@@ -286,7 +286,7 @@ export function LogoIntroSplash() {
                   initial={{ y: 26, opacity: 0, scale: 0.95 }}
                   animate={{ y: 0, opacity: 1, scale: 1 }}
                   transition={{ duration: 0.48, delay: 0.22 }}
-                  className="relative w-full overflow-hidden rounded-3xl border border-cyan-200/20 bg-slate-950/60 px-6 py-7 sm:px-10 sm:py-9 backdrop-blur-xl shadow-[0_28px_90px_rgba(14,165,233,0.28),inset_0_1px_0_rgba(255,255,255,0.2)]"
+                  className="relative w-full overflow-hidden rounded-3xl border border-cyan-200/30 bg-slate-950/90 px-6 py-7 sm:px-10 sm:py-9 backdrop-blur-xl shadow-[0_28px_90px_rgba(14,165,233,0.32),inset_0_1px_0_rgba(255,255,255,0.22)]"
                 >
                   <AnimatePresence mode="wait">
                     {beatIndex >= 0 && COMPARE_BEATS[beatIndex] && (
@@ -298,14 +298,14 @@ export function LogoIntroSplash() {
                         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                         className="space-y-2.5"
                       >
-                        <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[11px] font-semibold text-slate-300">
-                          <span className="line-through opacity-75">{COMPARE_BEATS[beatIndex].otherLabel}:</span>
-                          <span className="text-slate-100">{COMPARE_BEATS[beatIndex].otherText}</span>
+                        <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-[11px] font-semibold text-slate-100">
+                          <span className="line-through text-slate-300">{COMPARE_BEATS[beatIndex].otherLabel}:</span>
+                          <span className="text-white">{COMPARE_BEATS[beatIndex].otherText}</span>
                         </div>
-                        <div className="text-3xl sm:text-5xl font-black tracking-tight text-white">
+                        <div className="text-3xl sm:text-5xl font-black tracking-tight text-white drop-shadow-sm">
                           {COMPARE_BEATS[beatIndex].headline}
                         </div>
-                        <div className="text-lg sm:text-2xl font-bold bg-gradient-to-r from-[#38BDF8] via-[#34D399] to-[#FDE047] bg-clip-text text-transparent">
+                        <div className="text-lg sm:text-2xl font-bold bg-gradient-to-r from-[#7DD3FC] via-[#6EE7B7] to-[#FDE047] bg-clip-text text-transparent">
                           {COMPARE_BEATS[beatIndex].accent}
                         </div>
                       </motion.div>

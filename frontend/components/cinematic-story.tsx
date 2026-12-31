@@ -68,7 +68,7 @@ const FAQS = [
   },
   {
     q: "What currency is billing in?",
-    a: "Every plan and Membership Club tier is billed strictly in USD ($), via PayPal (USD) checkout — card / Razorpay coming soon.",
+    a: "Every plan and Membership Club tier is billed strictly in USD ($), via PayPal (USD) checkout — card checkout coming soon.",
   },
   {
     q: "Can I install RevPilot on my phone like an app?",
@@ -146,7 +146,7 @@ export function CinematicStory() {
                 Live Demo Walkthrough
               </span>
               <h3 className="text-xl sm:text-2xl font-bold text-white">
-                See RevPilot in 47 Seconds
+                See RevPilot in 46 Seconds
               </h3>
             </div>
             <span className="text-[11px] font-medium text-cyan-200/85">

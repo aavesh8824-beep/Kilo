@@ -97,7 +97,15 @@ function LoginForm() {
         </div>
 
         <div>
-          <label className="block text-sm text-purple-100 mb-1">Password</label>
+          <div className="flex items-center justify-between mb-1">
+            <label className="block text-sm text-purple-100">Password</label>
+            <a
+              href="mailto:supportrevpilot@gmail.com?subject=Password%20Reset%20Request"
+              className="text-[11px] text-cyan-300 hover:text-cyan-200 hover:underline"
+            >
+              Forgot password?
+            </a>
+          </div>
           <input
             type="password"
             required
@@ -106,6 +114,9 @@ function LoginForm() {
             className="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3 text-white placeholder:text-gray-400 focus:outline-none focus:border-purple-400"
             placeholder="••••••••"
           />
+          <p className="text-[11px] text-purple-200/65 mt-1.5">
+            Signed up with Google? Use <strong className="text-purple-100">Continue with Google</strong> above instead of a password.
+          </p>
         </div>
 
         <button

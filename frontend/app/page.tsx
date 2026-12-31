@@ -40,7 +40,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      <footer className="bg-[#030812] text-cyan-50 px-5 py-14 border-t border-cyan-500/20">
+      <footer className="bg-[#030812] text-cyan-50 px-5 pt-14 pb-24 border-t border-cyan-500/20">
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 text-xs">
           <div className="md:col-span-2 space-y-3">
             <GrowthLogo size={28} />
@@ -101,7 +101,7 @@ export default function HomePage() {
               <Link href="/billing" className="hover:text-white transition">Billing & Checkout</Link>
               <Link href="/settings" className="hover:text-white transition">Security & Gmail Settings</Link>
               <Link href="/login" className="hover:text-white transition">Sign In</Link>
-              <Link href="/signup" className="hover:text-white transition">Start Free Trial</Link>
+              <Link href="/signup" className="hover:text-white transition">Create Account</Link>
               <Link href="/privacy" className="hover:text-white transition">Privacy Policy</Link>
               <Link href="/terms" className="hover:text-white transition">Terms of Service</Link>
             </div>
