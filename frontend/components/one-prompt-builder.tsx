@@ -182,11 +182,11 @@ export function OnePromptBuilder({
 
         <form onSubmit={handleBuild} className="space-y-3">
           <textarea
-            rows={3}
+            rows={4}
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
-            placeholder="Example: I run a clinic in Jaipur. Give me AI agents to reply to leads, send WhatsApp reminders, email offers via Gmail, and book appointments..."
-            className="w-full rounded-2xl bg-white border border-cyan-200 px-4 py-3 text-sm text-[#061426] placeholder:text-[#64748B] focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-cyan-200"
+            placeholder="Example: Local clinic in Jaipur — reply to leads, send WhatsApp reminders, and book calls."
+            className="w-full min-h-[104px] sm:min-h-[88px] rounded-2xl bg-white border border-cyan-200 px-4 py-3 text-sm text-[#061426] placeholder:text-[#64748B] focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-cyan-200"
           />
           <div className="flex flex-col sm:flex-row gap-2.5">
             <div className="relative flex-1">
@@ -195,7 +195,7 @@ export function OnePromptBuilder({
                 type="url"
                 value={websiteUrl}
                 onChange={(e) => setWebsiteUrl(e.target.value)}
-                placeholder="Optional: https://yourwebsite.com (auto-scans bottlenecks)"
+                placeholder="Optional: https://yourwebsite.com"
                 className="w-full rounded-xl bg-white border border-cyan-200 pl-10 pr-3.5 py-2.5 text-sm text-[#061426] placeholder:text-[#64748B] focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-cyan-200"
               />
             </div>

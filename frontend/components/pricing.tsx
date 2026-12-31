@@ -229,8 +229,8 @@ function PlanCard({
   return (
     <div className={`transition-transform duration-300 ease-out hover:-translate-y-1.5 ${frameClass}`}>
       <div className={`h-full rounded-[24px] p-6 flex flex-col border border-transparent ${cardTheme}`}>
-        <div className="flex items-center justify-between gap-2 mb-1.5">
-          <h3 className="text-[17px] font-extrabold tracking-tight truncate">{plan.name}</h3>
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1.5">
+          <h3 className="text-[17px] font-extrabold tracking-tight">{plan.name}</h3>
           {plan.popular ? (
             <span
               className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full shadow-sm whitespace-nowrap shrink-0 ${
@@ -543,11 +543,11 @@ export function Pricing() {
             ].map((b) => (
               <div key={b.title} className="cine-card-agent rounded-xl p-3.5 shadow-sm">
                 <span className="agent-signal-rail" aria-hidden="true" />
-                <div className="font-bold text-[#1E0A5E] flex items-center gap-1.5 pt-0.5">
-                  <Check className="w-3.5 h-3.5 text-[#6D28D9] shrink-0" />
+                <div className="font-bold text-white flex items-center gap-1.5 pt-0.5">
+                  <Check className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
                   <span>{b.title}</span>
                 </div>
-                <p className="text-[11px] text-[#6B7280] mt-1">{b.desc}</p>
+                <p className="text-[11px] text-slate-300 mt-1">{b.desc}</p>
               </div>
             ))}
           </div>

@@ -231,7 +231,7 @@ export function VoiceCommandAgent() {
           type="submit"
           disabled={busy || !input.trim()}
           aria-label="Send"
-          className="px-4 py-2 rounded-full bg-gradient-to-r from-[#0284C7] to-[#10B981] hover:brightness-105 text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-40 shrink-0"
+          className="px-4 py-2 rounded-full bg-gradient-to-r from-[#0284C7] to-[#10B981] hover:brightness-105 text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-75 disabled:saturate-50 shrink-0"
         >
           <Send className="w-3.5 h-3.5" />
           <span>{busy ? "..." : "Ask"}</span>

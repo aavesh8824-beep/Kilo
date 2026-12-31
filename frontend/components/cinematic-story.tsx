@@ -120,9 +120,9 @@ export function CinematicStory() {
                       {item.step}
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-[#1E0A5E]">{item.title}</h3>
-                  <p className="text-xs text-[#6B7280] leading-relaxed flex-1">{item.desc}</p>
-                  <span className="inline-flex w-fit items-center rounded-full badge-shimmer border border-purple-200/70 px-2.5 py-0.5 text-[10px] font-semibold text-[#5B21B6]">
+                  <h3 className="text-base font-bold text-white">{item.title}</h3>
+                  <p className="text-xs text-slate-300 leading-relaxed flex-1">{item.desc}</p>
+                  <span className="inline-flex w-fit items-center rounded-full bg-cyan-500/15 border border-cyan-400/35 px-2.5 py-0.5 text-[10px] font-semibold text-cyan-200">
                     {item.badge}
                   </span>
                 </motion.div>
@@ -213,12 +213,12 @@ export function CinematicStory() {
                 transition={{ duration: 0.24, delay: idx * 0.025 }}
                 className="cine-card-agent flex items-start gap-3 rounded-2xl p-4 shadow-sm"
               >
-                <span className="agent-orb-icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-purple-100 to-fuchsia-100 text-[#6D28D9]">
+                <span className="agent-orb-icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-cyan-400/30 text-cyan-300">
                   <Icon className="w-4 h-4" />
                 </span>
                 <div>
-                  <h4 className="text-sm font-bold text-[#1E0A5E]">{item.title}</h4>
-                  <p className="text-xs text-[#6B7280] mt-0.5">{item.note}</p>
+                  <h4 className="text-sm font-bold text-white">{item.title}</h4>
+                  <p className="text-xs text-slate-300 mt-0.5">{item.note}</p>
                 </div>
               </motion.div>
             )

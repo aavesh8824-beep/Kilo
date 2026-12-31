@@ -61,6 +61,14 @@ export default function HomePage() {
               >
                 Email Support: supportrevpilot@gmail.com
               </a>
+              <a
+                href="https://x.com/RevPilot20"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/20 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/20 transition"
+              >
+                Follow @RevPilot20 on X
+              </a>
             </div>
           </div>
 

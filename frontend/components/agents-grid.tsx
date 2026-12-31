@@ -221,10 +221,10 @@ export function AgentsGrid() {
             return (
               <motion.div
                 key={agent.id}
-                initial={{ opacity: 0, y: 16, scale: 0.97 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                initial={{ opacity: 1, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.18, delay: Math.min(idx * 0.015, 0.14) }}
+                transition={{ duration: 0.16, delay: Math.min(idx * 0.01, 0.1) }}
                 style={{ animationDelay: `${(idx % 5) * 0.18}s` }}
                 className="group cine-card-agent rounded-2xl p-4 flex flex-col gap-3 hover:-translate-y-1 transition-transform"
               >
