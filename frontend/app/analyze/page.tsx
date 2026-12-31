@@ -21,6 +21,7 @@ export default function AnalyzePage() {
   const [result, setResult] = useState<WebsiteAnalysisResult | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     let active = true
@@ -334,10 +335,14 @@ export default function AnalyzePage() {
                     </span>
                     <button
                       type="button"
-                      onClick={() => navigator.clipboard?.writeText(result.deep_audit?.draft_outreach_email || "")}
-                      className="text-[11px] font-semibold px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white transition"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(result.deep_audit?.draft_outreach_email || "")
+                        setCopied(true)
+                        window.setTimeout(() => setCopied(false), 2000)
+                      }}
+                      className="text-[11px] font-semibold px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white transition whitespace-nowrap shrink-0"
                     >
-                      Copy Draft
+                      {copied ? "Copied ✓" : "Copy Draft"}
                     </button>
                   </div>
                   <pre className="whitespace-pre-wrap font-sans text-xs text-slate-200 leading-relaxed">

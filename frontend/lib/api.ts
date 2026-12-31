@@ -758,6 +758,7 @@ export const dashboardApi = {
       website_summary: {
         business_name?: string
         page_count?: number
+        deep_audit_score?: number | null
         opportunities?: string[]
         bottlenecks?: string[]
         note?: string

@@ -4,13 +4,29 @@ import { SolutionPageTemplate } from "@/components/solution-page-template"
 export const metadata: Metadata = {
   title: "AI Automation for E-Commerce & Shopify Stores | RevPilot",
   description:
-    "Audit your online store for missing CTAs, follow up buyers on Gmail & WhatsApp, and automate marketing copy with RevPilot starting at $239/mo USD.",
+    "Audit your online store for missing CTAs, follow up buyers on Gmail & WhatsApp, and automate marketing copy with RevPilot starting at $239.20/mo promo USD.",
   alternates: { canonical: "/solutions/ecommerce" },
   openGraph: {
     title: "AI Automation for E-Commerce & Online Stores — RevPilot",
     description:
       "Scan your store for conversion leaks and deploy AI sales, follow-up & marketing agents in one prompt.",
     url: "https://revpilothq.pages.dev/solutions/ecommerce",
+    images: [
+      {
+        url: "https://revpilothq.pages.dev/og-revpilot.jpg?v=12",
+        width: 1200,
+        height: 630,
+        alt: "RevPilot — AI Automation for E-Commerce & Online Stores",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@RevPilot20",
+    title: "AI Automation for E-Commerce & Online Stores — RevPilot",
+    description:
+      "Scan your store for conversion leaks and deploy AI sales, follow-up & marketing agents in one prompt.",
+    images: ["https://revpilothq.pages.dev/og-revpilot.jpg?v=12"],
   },
 }
 
@@ -24,7 +40,7 @@ export default function EcommercePage() {
         subheadline:
           "Scan any store URL for conversion bottlenecks, craft high-intent WhatsApp & Gmail offers, and deploy a ready AI sales team in one prompt.",
         recommendedPlan: "Growth Lite",
-        recommendedPrice: "$479/mo promo",
+        recommendedPrice: "$479.20/mo promo",
         planId: "growth_sb",
         agents: [
           {
@@ -57,7 +73,7 @@ export default function EcommercePage() {
           },
           {
             q: "How affordable is RevPilot for a growing store?",
-            a: "Small store plans start at $79/mo (Mini Starter), $239/mo (Small Biz), and $479/mo (Growth Lite) promo USD.",
+            a: "Small store plans start at $79.20/mo (Mini Starter), $239.20/mo (Small Biz), and $479.20/mo (Growth Lite) promo USD (20% off first 2 mo).",
           },
           {
             q: "Can I launch without a developer?",

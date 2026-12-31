@@ -211,12 +211,12 @@ export default function DashboardPage() {
     }
   }
 
-  if (loading) {
+  if (loading || !user) {
     return (
       <LoadingPanel
         fullScreen
-        title="Loading RevPilot Workspace..."
-        subtitle="Syncing live AI agents, CRM & revenue globe"
+        title={loading ? "Loading RevPilot Workspace..." : "Redirecting to Sign In..."}
+        subtitle={loading ? "Syncing live AI agents, CRM & revenue globe" : "Please sign in to open your workspace"}
       />
     )
   }

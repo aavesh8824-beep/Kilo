@@ -197,6 +197,17 @@ function SignupForm() {
             </p>
           </div>
         )}
+        <p className="text-[11px] text-purple-200/75 text-center leading-relaxed pt-1">
+          By creating an account, you agree to our{" "}
+          <Link href="/terms" className="text-cyan-300 hover:underline">
+            Terms of Service
+          </Link>{" "}
+          and{" "}
+          <Link href="/privacy" className="text-cyan-300 hover:underline">
+            Privacy Policy
+          </Link>
+          .
+        </p>
       </form>
 
       <p className="text-sm text-purple-200/80 mt-6 text-center">

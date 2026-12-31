@@ -4,13 +4,29 @@ import { SolutionPageTemplate } from "@/components/solution-page-template"
 export const metadata: Metadata = {
   title: "AI Agents for Dental Clinics — Lead Follow-Up & Reminders | RevPilot",
   description:
-    "Automate patient inquiries, missed-lead follow-ups, Gmail confirmations & 1-click WhatsApp appointment reminders for dental clinics starting at $239/mo USD.",
+    "Automate patient inquiries, missed-lead follow-ups, Gmail confirmations & 1-click WhatsApp appointment reminders for dental clinics starting at $239.20/mo promo USD.",
   alternates: { canonical: "/solutions/dental-clinics" },
   openGraph: {
     title: "AI Agents for Dental Clinics — RevPilot",
     description:
       "Stop losing new patient bookings. AI Sales + Email + WhatsApp reminder workflows built for dental clinics & med spas.",
     url: "https://revpilothq.pages.dev/solutions/dental-clinics",
+    images: [
+      {
+        url: "https://revpilothq.pages.dev/og-revpilot.jpg?v=12",
+        width: 1200,
+        height: 630,
+        alt: "RevPilot — AI Agents for Dental Clinics",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@RevPilot20",
+    title: "AI Agents for Dental Clinics — RevPilot",
+    description:
+      "Stop losing new patient bookings. AI Sales + Email + WhatsApp reminder workflows built for dental clinics & med spas.",
+    images: ["https://revpilothq.pages.dev/og-revpilot.jpg?v=12"],
   },
 }
 
@@ -24,7 +40,7 @@ export default function DentalClinicsPage() {
         subheadline:
           "Reply faster, organize patient leads in a clean CRM, send Gmail follow-ups, and share 1-click WhatsApp appointment reminders without hiring extra front-desk staff.",
         recommendedPlan: "Small Biz",
-        recommendedPrice: "$239/mo promo",
+        recommendedPrice: "$239.20/mo promo",
         planId: "small",
         agents: [
           {
@@ -53,7 +69,7 @@ export default function DentalClinicsPage() {
         faqs: [
           {
             q: "How much does RevPilot cost for a small dental clinic?",
-            a: "Our Small Biz promo plan starts at $239/mo USD (2 AI agents, up to 1,000 leads, Gmail auto-messages, and 1-click WhatsApp links). Solo clinics can also start with Mini Starter at $79/mo promo.",
+            a: "Our Small Biz promo plan starts at $239.20/mo USD (20% off first 2 mo, 2 AI agents, up to 1,000 leads, Gmail auto-messages, and 1-click WhatsApp links). Solo clinics can also start with Mini Starter at $79.20/mo promo (first 2 mo).",
           },
           {
             q: "Do I need a paid WhatsApp API or coding skills?",

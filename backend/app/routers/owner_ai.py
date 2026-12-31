@@ -51,6 +51,27 @@ def _utc_now() -> datetime:
     return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
+PLAN_DISPLAY_NAMES: dict[str, str] = {
+    "micro": "Mini Starter",
+    "small": "Small Biz",
+    "growth_sb": "Growth Lite",
+    "standard": "Standard",
+    "premium": "Premium",
+    "enterprise": "Enterprise",
+    "autonomous": "Autonomous",
+}
+
+PLAN_INCLUDED_AGENTS: dict[str, int] = {
+    "micro": 1,
+    "small": 2,
+    "growth_sb": 3,
+    "standard": 5,
+    "premium": 7,
+    "enterprise": 10,
+    "autonomous": 20,
+}
+
+
 def _recommend_plan_from_prompt(prompt: str) -> tuple[str, list[str]]:
     p = prompt.lower()
     # Check Small Business / local / solo intent first when no enterprise scale keywords are present
@@ -76,10 +97,20 @@ def _recommend_plan_from_prompt(prompt: str) -> tuple[str, list[str]]:
     if small_intent and not big_intent:
         if any(k in p for k in ["1 agent", "solo", "just reply", "basic", "mini"]):
             return "micro", ["AI Support"]
+        if any(k in p for k in ["marketing", "promo", "follow-up", "follow up", "scan", "proposal", "3 agents", "ecommerce", "e-commerce", "store"]):
+            picked: list[str] = []
+            if any(k in p for k in ["whatsapp", "wa"]):
+                picked.append("AI WhatsApp")
+            if any(k in p for k in ["email", "gmail", "mail"]):
+                picked.append("AI Email")
+            if any(k in p for k in ["marketing", "promo", "campaign", "cart"]):
+                picked.append("AI Marketing")
+            for fallback in ["AI Sales", "AI Follow-up", "AI Email"]:
+                if fallback not in picked:
+                    picked.append(fallback)
+            return "growth_sb", picked[:3]
         if any(k in p for k in ["dental", "clinic", "salon", "dentist"]):
-            return "small", ["AI Sales", "AI WhatsApp", "AI Email"]
-        if any(k in p for k in ["marketing", "follow-up", "follow up", "scan", "proposal", "3 agents", "ecommerce", "e-commerce", "store"]):
-            return "growth_sb", ["AI Sales", "AI Email", "AI Follow-up"]
+            return "small", ["AI Sales", "AI WhatsApp"]
         return "small", ["AI Sales", "AI WhatsApp"]
 
     agents = ["AI Lead Intelligence", "AI Sales", "AI Email", "AI CRM"]
@@ -310,9 +341,11 @@ async def autopilot_setup(payload: AutopilotSetupRequest):
     if payload.website_url and payload.website_url.strip():
         try:
             analysis = await WebsiteAnalyzer().analyze(payload.website_url.strip())
+            deep_audit = analysis.get("deep_audit") or {}
             website_summary = {
                 "business_name": analysis.get("business_name") or "",
                 "page_count": analysis.get("page_count", 0),
+                "deep_audit_score": deep_audit.get("overall_score"),
                 "opportunities": (analysis.get("opportunities") or [])[:3],
                 "bottlenecks": (analysis.get("bottlenecks") or [])[:3],
             }
@@ -326,9 +359,16 @@ async def autopilot_setup(payload: AutopilotSetupRequest):
 
     workflows = [
         f'Capture inbound leads for "{trimmed_prompt}" and score automatically.',
-        "Send personalized outreach from the user's own Gmail OAuth (respects Gmail safe limits).",
+        "Send personalized outreach from your own Gmail OAuth (respects Gmail safe limits).",
         "Follow up with 1-click WhatsApp USD payment link and book meetings on Calendar.",
     ]
+
+    display_name = PLAN_DISPLAY_NAMES.get(recommended_plan, recommended_plan.replace("_", " ").title())
+    included_count = PLAN_INCLUDED_AGENTS.get(recommended_plan, len(agents))
+    if recommended_plan == "autonomous" and included_count > len(agents):
+        action_label = f"Launch {display_name} ({included_count} Agents Included) →"
+    else:
+        action_label = f"Launch {display_name} ({len(agents)} AI {'Agent' if len(agents) == 1 else 'Agents'}) →"
 
     return {
         "recommended_plan": recommended_plan,
@@ -336,7 +376,7 @@ async def autopilot_setup(payload: AutopilotSetupRequest):
         "workflows": workflows,
         "website_summary": website_summary,
         "next_action_url": f"/signup?plan={recommended_plan}",
-        "next_action_label": f"Launch {recommended_plan.title()} ({len(agents)} AI Agents) →",
+        "next_action_label": action_label,
         "free_bonuses_included": [
             "Auto Proposal PDF Builder",
             "WhatsApp + USD Payment Link",

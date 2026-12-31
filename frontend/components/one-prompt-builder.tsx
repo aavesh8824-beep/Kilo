@@ -56,6 +56,7 @@ interface AutopilotPlanResult {
   website_summary: {
     business_name?: string
     page_count?: number
+    deep_audit_score?: number | null
     opportunities?: string[]
     bottlenecks?: string[]
     note?: string
@@ -94,6 +95,7 @@ export function OnePromptBuilder({
     }
     setBusy(true)
     setErr(null)
+    setResult(null)
     try {
       const cleanPrompt = prompt.trim()
       const res = await dashboardApi.autopilotSetup({
@@ -229,7 +231,9 @@ export function OnePromptBuilder({
                     {planMeta.price}
                   </span>
                   <span className="rounded-full bg-cyan-100 px-2.5 py-0.5 text-xs font-bold text-[#0369A1]">
-                    {result.selected_agents.length} AI Agents
+                    {result.recommended_plan === "autonomous"
+                      ? `${result.selected_agents.length} Core Shown (20 Included)`
+                      : `${result.selected_agents.length} AI ${result.selected_agents.length === 1 ? "Agent" : "Agents"}`}
                   </span>
                 </div>
               </div>
@@ -293,9 +297,16 @@ export function OnePromptBuilder({
                     <p className="text-xs text-amber-900">{result.website_summary.note}</p>
                   ) : (
                     <div className="space-y-1.5 text-xs text-[#1F2937]">
-                      <p>
-                        <strong>{result.website_summary.business_name || "Website"}</strong> ·{" "}
-                        {result.website_summary.page_count ?? 0} pages scanned
+                      <p className="flex flex-wrap items-center gap-2">
+                        <span>
+                          <strong>{result.website_summary.business_name || "Website"}</strong> ·{" "}
+                          {result.website_summary.page_count ?? 0} pages scanned
+                        </span>
+                        {typeof result.website_summary.deep_audit_score === "number" && (
+                          <span className="rounded-full bg-emerald-100 border border-emerald-300 px-2 py-0.5 text-[10px] font-bold text-emerald-900">
+                            Deep Score: {result.website_summary.deep_audit_score}/100
+                          </span>
+                        )}
                       </p>
                       {(result.website_summary.opportunities || []).slice(0, 2).map((op, i) => (
                         <p key={i} className="text-amber-950">• {op}</p>
@@ -317,7 +328,9 @@ export function OnePromptBuilder({
                 <span>
                   {mode === "dashboard"
                     ? `Activate ${planMeta.name} Plan`
-                    : `Launch ${planMeta.name} (${result.selected_agents.length} Agents)`}
+                    : result.recommended_plan === "autonomous"
+                    ? `Launch ${planMeta.name} (20 Agents Included)`
+                    : `Launch ${planMeta.name} (${result.selected_agents.length} ${result.selected_agents.length === 1 ? "Agent" : "Agents"})`}
                 </span>
                 <ArrowRight className="w-4 h-4" />
               </Link>

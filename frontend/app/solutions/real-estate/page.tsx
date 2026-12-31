@@ -4,13 +4,29 @@ import { SolutionPageTemplate } from "@/components/solution-page-template"
 export const metadata: Metadata = {
   title: "AI Agents for Real Estate — Instant Lead Follow-Up & CRM | RevPilot",
   description:
-    "Capture, score & follow up property buyer leads with AI agents, Gmail OAuth outreach, Proposal PDFs & 1-click WhatsApp links starting at $239/mo USD.",
+    "Capture, score & follow up property buyer leads with AI agents, Gmail OAuth outreach, Proposal PDFs & 1-click WhatsApp links starting at $239.20/mo promo USD.",
   alternates: { canonical: "/solutions/real-estate" },
   openGraph: {
     title: "AI Agents for Real Estate Agencies & Realtors — RevPilot",
     description:
       "Respond to property buyers in minutes, organize deals, and send instant USD proposals from one AI workspace.",
     url: "https://revpilothq.pages.dev/solutions/real-estate",
+    images: [
+      {
+        url: "https://revpilothq.pages.dev/og-revpilot.jpg?v=12",
+        width: 1200,
+        height: 630,
+        alt: "RevPilot — AI Agents for Real Estate Agencies & Realtors",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@RevPilot20",
+    title: "AI Agents for Real Estate Agencies & Realtors — RevPilot",
+    description:
+      "Respond to property buyers in minutes, organize deals, and send instant USD proposals from one AI workspace.",
+    images: ["https://revpilothq.pages.dev/og-revpilot.jpg?v=12"],
   },
 }
 
@@ -24,7 +40,7 @@ export default function RealEstatePage() {
         subheadline:
           "Score buyer inquiries, send personalized Gmail follow-ups, generate instant branded proposal PDFs, and share 1-click WhatsApp links before competitors call back.",
         recommendedPlan: "Growth Lite",
-        recommendedPrice: "$479/mo promo",
+        recommendedPrice: "$479.20/mo promo",
         planId: "growth_sb",
         agents: [
           {
@@ -53,7 +69,7 @@ export default function RealEstatePage() {
         faqs: [
           {
             q: "Which plan works best for solo realtors vs agencies?",
-            a: "Solo realtors start with Small Biz ($239/mo promo) or Growth Lite ($479/mo promo). Multi-agent brokerages scale up to Standard ($1,599/mo) or Premium ($2,399/mo) for 4–7 agents.",
+            a: "Solo realtors start with Small Biz ($239.20/mo promo) or Growth Lite ($479.20/mo promo). Multi-agent brokerages scale up to Standard ($1,599.20/mo promo) or Premium ($2,399.20/mo promo) for 4–7 agents (20% off first 2 mo, USD).",
           },
           {
             q: "Does RevPilot send emails from my own email address?",
