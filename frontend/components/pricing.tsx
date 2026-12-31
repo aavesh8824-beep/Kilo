@@ -229,8 +229,8 @@ function PlanCard({
   return (
     <div className={`transition-transform duration-300 ease-out hover:-translate-y-1.5 ${frameClass}`}>
       <div className={`h-full rounded-[24px] p-6 flex flex-col border border-transparent ${cardTheme}`}>
-        <div className="flex items-center justify-between gap-2 mb-1.5">
-          <h3 className="text-[17px] font-extrabold tracking-tight truncate">{plan.name}</h3>
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1.5">
+          <h3 className="text-[17px] font-extrabold tracking-tight">{plan.name}</h3>
           {plan.popular ? (
             <span
               className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full shadow-sm whitespace-nowrap shrink-0 ${
@@ -475,7 +475,7 @@ export function Pricing() {
               </div>
               <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[10px] font-bold uppercase text-emerald-800">
                 {cycle === "promo"
-                  ? "$79 – $479 / mo promo"
+                  ? "$79.20 – $479.20 / mo promo"
                   : cycle === "monthly"
                   ? "$99 – $599 / mo"
                   : "$999 – $5,999 / yr"}
@@ -543,30 +543,31 @@ export function Pricing() {
             ].map((b) => (
               <div key={b.title} className="cine-card-agent rounded-xl p-3.5 shadow-sm">
                 <span className="agent-signal-rail" aria-hidden="true" />
-                <div className="font-bold text-[#1E0A5E] flex items-center gap-1.5 pt-0.5">
-                  <Check className="w-3.5 h-3.5 text-[#6D28D9] shrink-0" />
+                <div className="font-bold text-white flex items-center gap-1.5 pt-0.5">
+                  <Check className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
                   <span>{b.title}</span>
                 </div>
-                <p className="text-[11px] text-[#6B7280] mt-1">{b.desc}</p>
+                <p className="text-[11px] text-slate-300 mt-1">{b.desc}</p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* RevPilot Membership Club */}
-        <div className="mt-7 cine-laser-violet">
-          <div className="rounded-[24px] bg-gradient-to-r from-[#FAF5FF] via-white to-[#F5D0FE]/40 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="space-y-1 text-center sm:text-left">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#6D28D9]">
-                <Crown className="w-3.5 h-3.5 crown-float" />
-                Optional Add-On
-              </div>
-              <h3 className="text-lg font-bold text-[#1E0A5E]">RevPilot Membership Club</h3>
-              <p className="text-xs text-[#6B7280]">
-                AI templates, winning playbooks, voice prompts &amp; early features —{" "}
-                <span className="font-semibold text-[#1E0A5E]">$150/mo · $700/6 mo · $1,000/yr (USD)</span>
-              </p>
+        {/* Optional Add-On: RevPilot Membership Club (collapsed to keep pricing focused) */}
+        <details className="mt-7 group rounded-2xl bg-gradient-to-r from-[#FAF5FF] via-white to-[#F5D0FE]/30 border border-purple-200 p-4 sm:p-5">
+          <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex items-center gap-2 text-sm font-bold text-[#1E0A5E]">
+              <Crown className="w-4 h-4 text-[#6D28D9]" />
+              <span>Optional Add-On: RevPilot Membership Club</span>
+              <span className="text-[11px] font-semibold text-[#6D28D9]">($150/mo · $700/6mo · $1,000/yr)</span>
             </div>
+            <span className="text-xs font-bold text-[#6D28D9] group-open:hidden">Show Details →</span>
+            <span className="text-xs font-bold text-[#6D28D9] hidden group-open:inline">Hide ↑</span>
+          </summary>
+          <div className="mt-4 pt-4 border-t border-purple-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p className="text-xs text-[#4B5563] text-center sm:text-left">
+              Templates, winning playbooks, voice prompts &amp; early feature drops — billed strictly in USD ($). Cancel anytime.
+            </p>
             <Link
               href={isOwner ? "/dashboard" : isSignedIn ? "/billing?plan=membership" : "/signup?plan=membership"}
               className="btn-sheen px-6 py-2.5 rounded-full bg-gradient-to-r from-[#1E0A5E] to-[#6D28D9] text-white text-xs font-semibold hover:opacity-95 transition shrink-0 shadow-lg"
@@ -574,7 +575,7 @@ export function Pricing() {
               Join Club →
             </Link>
           </div>
-        </div>
+        </details>
 
         {/* Summary grid */}
         <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">

@@ -14,11 +14,11 @@ const JSON_LD = {
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web, iOS, Android (PWA)",
   description:
-    "Autonomous AI Workforce with 20 specialized AI agents for small and scaling businesses — voice AI, Gmail OAuth outreach, 1-click WhatsApp links, CRM, lead scoring, and live website bottleneck scanning starting at $79/mo USD.",
+    "Autonomous AI Workforce with 20 specialized AI agents for small and scaling businesses — voice AI, Gmail OAuth outreach, 1-click WhatsApp links, CRM, lead scoring, and live website bottleneck scanning starting at $79.20/mo USD promo.",
   offers: {
     "@type": "AggregateOffer",
-    lowPrice: "79",
-    highPrice: "4799",
+    lowPrice: "79.20",
+    highPrice: "4799.20",
     priceCurrency: "USD",
     offerCount: "7",
   },
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "RevPilot — 20 Autonomous AI Agents for Business Growth",
   description:
-    "Launch 1 to 20 AI agents in one prompt. Voice AI, Gmail outreach, WhatsApp links, CRM, lead scoring & website scanning for small and big businesses starting at $79/mo USD.",
+    "Launch 1 to 20 AI agents in one prompt. Voice AI, Gmail outreach, WhatsApp links, CRM, lead scoring & website scanning for small and big businesses starting at $79.20/mo USD promo.",
   keywords: [
     "RevPilot",
     "AI agents for small business",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     "WhatsApp AI follow up",
   ],
   openGraph: {
-    title: "RevPilot — 20 Autonomous AI Agents Starting at $79/mo",
+    title: "RevPilot — 20 Autonomous AI Agents Starting at $79.20/mo",
     description:
       "Replace slow manual follow-ups with 20 AI agents. Built-in 1-Prompt AI Team Builder, Voice AI, Gmail OAuth, WhatsApp links & free website scanner.",
     url: SITE_URL,
@@ -65,19 +65,21 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/icon-512.png?v=11",
-        width: 512,
-        height: 512,
-        alt: "RevPilot — Autonomous AI Workforce",
+        url: "/og-revpilot.jpg?v=12",
+        width: 1200,
+        height: 630,
+        alt: "RevPilot — 20 Autonomous AI Agents & Free Website Scanner",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "RevPilot — 20 Autonomous AI Agents Starting at $79/mo",
+    site: "@RevPilot20",
+    creator: "@RevPilot20",
+    title: "RevPilot — 20 Autonomous AI Agents Starting at $79.20/mo",
     description:
       "1 prompt launches your AI sales, email, WhatsApp & support team. Try free website scan today.",
-    images: ["/icon-512.png?v=11"],
+    images: ["/og-revpilot.jpg?v=12"],
   },
   manifest: "/manifest.webmanifest",
   verification: {

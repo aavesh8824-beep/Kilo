@@ -28,6 +28,7 @@ class WebsiteAnalysisResponse(BaseModel):
     structured_data: Dict[str, Any] = {}
     opportunities: List[str] = []
     bottlenecks: List[str] = []
+    deep_audit: Optional[Dict[str, Any]] = None
     raw_text_length: int
     page_count: int
 

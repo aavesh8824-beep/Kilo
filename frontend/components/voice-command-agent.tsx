@@ -51,7 +51,7 @@ export function smartLocalIntent(raw: string): {
   if (/(price|pricing|cost|plan|usd|annual|discount|promo|sale)/.test(q)) {
     return {
       reply:
-        "Plans start at $1,599/mo (20% off first 2 mo, reg. $1,999/mo, 4 agents) up to $4,799/mo promo (20 agents). Annual USD is $25,000–$59,999/yr.",
+        "Small Biz (1–3 agents): $79.20–$479.20/mo promo (reg. $99–$599). Big Biz (4–20 agents): $1,599.20–$4,799.20/mo promo (reg. $1,999–$5,999; $239.96/agent on Autonomous). 20% off first 2 months; annual USD $999–$59,990/yr.",
       actionLabel: "View Full USD Pricing",
       actionUrl: "/#pricing",
     }
@@ -231,7 +231,7 @@ export function VoiceCommandAgent() {
           type="submit"
           disabled={busy || !input.trim()}
           aria-label="Send"
-          className="px-4 py-2 rounded-full bg-gradient-to-r from-[#0284C7] to-[#10B981] hover:brightness-105 text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-40 shrink-0"
+          className="px-4 py-2 rounded-full bg-gradient-to-r from-[#0284C7] to-[#10B981] hover:brightness-105 text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-75 disabled:saturate-50 shrink-0"
         >
           <Send className="w-3.5 h-3.5" />
           <span>{busy ? "..." : "Ask"}</span>

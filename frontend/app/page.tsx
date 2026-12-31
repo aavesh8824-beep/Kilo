@@ -54,12 +54,30 @@ export default function HomePage() {
               <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-purple-100">USD Billing</span>
               <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-purple-100">Gmail OAuth</span>
             </div>
+            <div className="text-[11px] text-purple-200/85 space-y-1 pt-1">
+              <p><strong className="text-white">Built by:</strong> Aavesh Khan · Independent Founder Project (Jodhpur, Rajasthan, India)</p>
+              <p><strong className="text-white">Support Window:</strong> Replies within 24–48 hrs IST · <strong className="text-white">Billing:</strong> PayPal USD · 7-day refund guarantee</p>
+              <p>
+                <strong className="text-white">Live API Health:</strong>{" "}
+                <a href="https://growthai-backend-49mp.onrender.com/health" target="_blank" rel="noopener noreferrer" className="underline text-cyan-300 hover:text-white">
+                  status/health check
+                </a>
+              </p>
+            </div>
             <div className="pt-2 flex flex-wrap items-center gap-2.5">
               <a
                 href="mailto:supportrevpilot@gmail.com?subject=RevPilot%20Inquiry"
                 className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#10B981] px-4 py-2 text-xs font-bold text-white shadow-md hover:brightness-110 transition"
               >
                 Email Support: supportrevpilot@gmail.com
+              </a>
+              <a
+                href="https://x.com/RevPilot20"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/20 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/20 transition"
+              >
+                Follow @RevPilot20 on X
               </a>
             </div>
           </div>
@@ -96,7 +114,7 @@ export default function HomePage() {
             <Link href="/privacy" className="hover:text-white transition">Privacy</Link>
             <Link href="/terms" className="hover:text-white transition">Terms</Link>
             <a href="mailto:supportrevpilot@gmail.com" className="hover:text-white transition">supportrevpilot@gmail.com</a>
-            <span>Small Biz $79–$479 · Big Biz $1,599–$4,799/mo promo USD</span>
+            <span>Small Biz $79.20–$479.20 · Big Biz $1,599.20–$4,799.20/mo promo (20% off 2 mo, USD)</span>
           </div>
         </div>
       </footer>

@@ -523,6 +523,196 @@ def _extract_fallback_contacts_and_ctas(html: str, parser: _SimpleHTMLAnalyzer) 
     return is_ecommerce
 
 
+def _build_deep_audit(
+    final_url: str,
+    html: str,
+    platform: str,
+    title: Optional[str],
+    meta_desc: Optional[str],
+    ctas: List[str],
+    contact_methods: List[Dict[str, str]],
+    visible_text: str,
+    business_name: Optional[str],
+) -> Dict[str, Any]:
+    """Deterministic, zero-hallucination deep conversion, trust, OG-preview & lead-capture audit."""
+    low = html.lower()
+    vis_low = (visible_text or "").lower()
+    parsed = urlparse(final_url)
+
+    def _meta(attr_key: str, attr_val: str) -> Optional[str]:
+        pat = re.compile(
+            rf'<meta[^>]+{attr_key}=["\']{re.escape(attr_val)}["\'][^>]+content=["\']([^"\']*)["\']'
+            rf'|<meta[^>]+content=["\']([^"\']*)["\'][^>]+{attr_key}=["\']{re.escape(attr_val)}["\']',
+            re.I,
+        )
+        m = pat.search(html)
+        if not m:
+            return None
+        return (m.group(1) or m.group(2) or "").strip()
+
+    og_title = _meta("property", "og:title")
+    og_image = _meta("property", "og:image")
+    og_w_raw = _meta("property", "og:image:width")
+    og_h_raw = _meta("property", "og:image:height")
+    twitter_card = _meta("name", "twitter:card")
+    twitter_site = _meta("name", "twitter:site")
+    has_canonical = bool(re.search(r'<link[^>]+rel=["\']canonical["\']', html, re.I))
+    has_video = bool(re.search(r"<video\b|youtube\.com/embed|player\.vimeo\.com", low))
+    has_form = bool(re.search(r"<form\b", low))
+    has_privacy = "privacy" in low and ("/privacy" in low or "privacy policy" in vis_low)
+    has_terms = "terms" in low and ("/terms" in low or "terms of service" in vis_low)
+    has_refund = any(k in vis_low for k in ("refund", "money-back", "guarantee", "cancel anytime"))
+    has_https = parsed.scheme == "https"
+    has_wa = any(c.get("type") == "whatsapp" for c in contact_methods)
+    has_phone = any(c.get("type") == "phone" for c in contact_methods)
+    emails = [c.get("value", "") for c in contact_methods if c.get("type") == "email"]
+    uses_free_email = any(
+        e.lower().endswith(("@gmail.com", "@yahoo.com", "@outlook.com", "@hotmail.com")) for e in emails
+    )
+    prices_found = sorted(set(re.findall(r"\$\d[\d,]*(?:\.\d{2})?", visible_text or "")))[:12]
+
+    checks: List[Dict[str, str]] = []
+
+    seo_score = 0
+    if title:
+        seo_score += 5
+        checks.append({"category": "SEO / Preview", "status": "pass", "title": "Page Title", "detail": title[:70]})
+    else:
+        checks.append({"category": "SEO / Preview", "status": "fail", "title": "Missing Page Title", "detail": "Add a clear <title> tag for search & tab branding."})
+
+    if meta_desc:
+        seo_score += 5
+        checks.append({"category": "SEO / Preview", "status": "pass", "title": "Meta Description", "detail": f"{len(meta_desc)} chars detected."})
+    else:
+        checks.append({"category": "SEO / Preview", "status": "fail", "title": "Missing Meta Description", "detail": "Hurts Google click-through rate."})
+
+    if has_canonical:
+        seo_score += 3
+    if og_title and og_image:
+        try:
+            ow = int(og_w_raw or 0)
+            oh = int(og_h_raw or 0)
+        except ValueError:
+            ow, oh = 0, 0
+        if ow >= 1000 and oh >= 500 and ow > oh:
+            seo_score += 8
+            checks.append({"category": "SEO / Preview", "status": "pass", "title": "Widescreen OG Preview", "detail": f"{ow}x{oh} social card ready."})
+        elif ow and oh and ow == oh:
+            seo_score += 3
+            checks.append({"category": "SEO / Preview", "status": "warn", "title": "Square OG Image Detected", "detail": f"og:image is {ow}x{oh}. Use 1200x630 for crisp X/LinkedIn cards."})
+        else:
+            seo_score += 5
+            checks.append({"category": "SEO / Preview", "status": "warn", "title": "OG Image Dimensions Unset", "detail": "Declare 1200x630 og:image:width/height for reliable previews."})
+    else:
+        checks.append({"category": "SEO / Preview", "status": "fail", "title": "Incomplete Open Graph Tags", "detail": "Add og:title and 1200x630 og:image for rich link cards."})
+
+    if twitter_card and twitter_site:
+        seo_score += 4
+        checks.append({"category": "SEO / Preview", "status": "pass", "title": "Twitter Card & Handle", "detail": f"{twitter_card} · {twitter_site}"})
+    elif twitter_card:
+        seo_score += 2
+        checks.append({"category": "SEO / Preview", "status": "warn", "title": "Missing twitter:site Handle", "detail": "Add your @handle for attribution on X shares."})
+    else:
+        checks.append({"category": "SEO / Preview", "status": "warn", "title": "Missing Twitter Card Tag", "detail": "Add summary_large_image card metadata."})
+
+    trust_score = 0
+    if has_https:
+        trust_score += 7
+        checks.append({"category": "Trust / Legal", "status": "pass", "title": "HTTPS Secured", "detail": "Site serves over TLS/HTTPS."})
+    else:
+        checks.append({"category": "Trust / Legal", "status": "fail", "title": "Not Using HTTPS", "detail": "Enable SSL to avoid browser warnings."})
+
+    if has_privacy and has_terms:
+        trust_score += 8
+        checks.append({"category": "Trust / Legal", "status": "pass", "title": "Privacy & Terms Present", "detail": "Both legal pages linked."})
+    elif has_privacy or has_terms:
+        trust_score += 4
+        checks.append({"category": "Trust / Legal", "status": "warn", "title": "Partial Legal Links", "detail": "Include both Privacy Policy and Terms of Service."})
+    else:
+        checks.append({"category": "Trust / Legal", "status": "fail", "title": "No Legal Links Detected", "detail": "Add visible Privacy & Terms links for buyer trust."})
+
+    if has_refund:
+        trust_score += 5
+        checks.append({"category": "Trust / Legal", "status": "pass", "title": "Refund / Guarantee Signal", "detail": "Clear risk-reversal wording detected."})
+    else:
+        checks.append({"category": "Trust / Legal", "status": "warn", "title": "No Refund/Guarantee Found", "detail": "State refund or cancellation terms clearly near pricing."})
+
+    if emails and not uses_free_email:
+        trust_score += 5
+        checks.append({"category": "Trust / Legal", "status": "pass", "title": "Custom Domain Email", "detail": emails[0]})
+    elif uses_free_email:
+        trust_score += 2
+        checks.append({"category": "Trust / Legal", "status": "warn", "title": "Free Gmail/Webmail Support Address", "detail": f"{emails[0]} — custom domain email increases B2B trust."})
+    else:
+        checks.append({"category": "Trust / Legal", "status": "warn", "title": "No Visible Support Email", "detail": "Show a clear support email in header or footer."})
+
+    lead_score = 0
+    if emails or has_phone:
+        lead_score += 8
+    if has_wa:
+        lead_score += 7
+        checks.append({"category": "Lead Capture", "status": "pass", "title": "1-Click WhatsApp Link", "detail": "Mobile visitors can message instantly."})
+    else:
+        checks.append({"category": "Lead Capture", "status": "warn", "title": "Missing 1-Click WhatsApp/SMS", "detail": "Mobile visitors have no instant chat channel."})
+    if has_form:
+        lead_score += 5
+    if has_video:
+        lead_score += 5
+        checks.append({"category": "Lead Capture", "status": "pass", "title": "Embedded Video Demo", "detail": "Playable video media detected on page."})
+    else:
+        checks.append({"category": "Lead Capture", "status": "warn", "title": "No Embedded Demo Video", "detail": "Adding a short <video> walkthrough lifts trust & conversions."})
+
+    conv_score = 0
+    if len(ctas) >= 3:
+        conv_score += 12
+        checks.append({"category": "Conversion", "status": "pass", "title": "Strong CTA Coverage", "detail": f"{len(ctas)} interactive CTA buttons/links detected."})
+    elif ctas:
+        conv_score += 7
+        checks.append({"category": "Conversion", "status": "warn", "title": "Limited CTAs", "detail": f"Only {len(ctas)} CTA detected. Clarify one primary next step."})
+    else:
+        checks.append({"category": "Conversion", "status": "fail", "title": "No CTAs Detected", "detail": "Add clear Book / Try / Contact actions above the fold."})
+
+    if prices_found:
+        conv_score += 7
+        checks.append({"category": "Conversion", "status": "pass", "title": "Transparent Pricing", "detail": f"Visible prices: {', '.join(prices_found[:5])}"})
+    else:
+        conv_score += 2
+        checks.append({"category": "Conversion", "status": "warn", "title": "No Visible Prices Found", "detail": "Showing starting prices reduces unqualified inquiries."})
+
+    if len(visible_text or "") >= 1200:
+        conv_score += 6
+
+    overall = min(100, seo_score + trust_score + lead_score + conv_score)
+    top_issue = next((c for c in checks if c["status"] == "fail"), None) or next(
+        (c for c in checks if c["status"] == "warn"), None
+    )
+    site_label = business_name or parsed.hostname or final_url
+    issue_line = (
+        f"One quick win I spotted: {top_issue['title']} — {top_issue['detail']}"
+        if top_issue
+        else "All major baseline conversion, SEO, and trust signals look healthy."
+    )
+    draft_email = (
+        f"Hi {site_label} team,\n\n"
+        f"I ran a quick read-only audit on {parsed.hostname or final_url} ({platform}) — scored {overall}/100 across SEO, Trust, Lead Capture, and Conversion.\n"
+        f"{issue_line}\n\n"
+        f"Happy to share the full checklist for free if useful!"
+    )
+
+    return {
+        "overall_score": overall,
+        "pillars": {
+            "seo_preview": seo_score,
+            "trust_legal": trust_score,
+            "lead_capture": lead_score,
+            "conversion_clarity": conv_score,
+        },
+        "checks": checks[:14],
+        "prices_found": prices_found,
+        "draft_outreach_email": draft_email,
+    }
+
+
 class WebsiteAnalyzer:
     BLOCKED_SCHEMES = {"file", "gopher", "ftp"}
     BLOCKED_HOSTS = {"localhost", "127.0.0.1", "0.0.0.0", "::1"}
@@ -704,6 +894,17 @@ class WebsiteAnalyzer:
 
         # Enrich with real live AI analysis grounded in actual headings, image alts, products & visible text
         visible_blob = " ".join(parser.visible_text_chunks)
+        result["deep_audit"] = _build_deep_audit(
+            final_url=final_url,
+            html=html,
+            platform=platform,
+            title=title,
+            meta_desc=meta_desc,
+            ctas=parser.ctas,
+            contact_methods=parser.contact_methods,
+            visible_text=visible_blob,
+            business_name=result["business_name"],
+        )
         ai_insights = await _enrich_with_ai(
             business_name=str(result["business_name"] or final_url),
             url=final_url,

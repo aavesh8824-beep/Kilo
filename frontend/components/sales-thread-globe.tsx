@@ -276,23 +276,23 @@ export function SalesThreadGlobe({
   }, [mode, liveNeuralThreads, liveSalesThreads, totalThreads])
 
   const sizeCls = compact
-    ? "h-[330px] w-[330px] sm:h-[400px] sm:w-[400px]"
-    : "h-[380px] w-[380px] sm:h-[540px] sm:w-[540px]"
+    ? "h-[310px] w-[310px] sm:h-[400px] sm:w-[400px]"
+    : "h-[344px] w-[344px] sm:h-[540px] sm:w-[540px]"
 
   const outerRingCls = compact
-    ? "h-[314px] w-[314px] sm:h-[380px] sm:w-[380px]"
-    : "h-[362px] w-[362px] sm:h-[513px] sm:w-[513px]"
+    ? "h-[246px] w-[246px] sm:h-[380px] sm:w-[380px]"
+    : "h-[272px] w-[272px] sm:h-[513px] sm:w-[513px]"
 
   const innerRingCls = compact
-    ? "h-[196px] w-[196px] sm:h-[236px] sm:w-[236px]"
-    : "h-[224px] w-[224px] sm:h-[318px] sm:w-[318px]"
+    ? "h-[164px] w-[164px] sm:h-[236px] sm:w-[236px]"
+    : "h-[182px] w-[182px] sm:h-[318px] sm:w-[318px]"
 
   const globeCls = compact
-    ? "h-28 w-28 sm:h-32 sm:w-32"
-    : "h-36 w-36 sm:h-44 sm:w-44"
+    ? "h-24 w-24 sm:h-32 sm:w-32"
+    : "h-28 w-28 sm:h-44 sm:w-44"
 
   return (
-    <div className="flex flex-col items-center">
+    <div className="flex flex-col items-center overflow-hidden px-2">
       <div className={`relative mx-auto flex ${sizeCls} items-center justify-center`}>
         {/* Ambient violet + crimson sales + gold halo (zero-lag radial gradient) */}
         <div
@@ -329,7 +329,7 @@ export function SalesThreadGlobe({
                 className="absolute -translate-x-1/2 -translate-y-1/2"
                 style={{ left: `${x}%`, top: `${y}%` }}
               >
-                <div className="wheel-node-upright-reverse inline-flex items-center gap-1.5 rounded-full bg-white border border-rose-300/80 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[10px] sm:text-[11px] font-bold text-[#1E0A5E] shadow-[0_10px_28px_rgba(255,42,85,0.28)] whitespace-nowrap">
+                <div className="wheel-node-upright-reverse inline-flex items-center gap-1 sm:gap-1.5 rounded-full bg-white border border-rose-300/80 px-2 sm:px-3 py-1 sm:py-1.5 text-[9.5px] sm:text-[11px] font-bold text-[#1E0A5E] shadow-[0_10px_28px_rgba(255,42,85,0.28)] whitespace-nowrap">
                   <Icon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#6D28D9]" />
                   <span>{item.label}</span>
                   <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A55] shadow-[0_0_8px_#FF2A55]" />
@@ -395,7 +395,7 @@ export function SalesThreadGlobe({
           <span className="absolute -bottom-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#0B0617] border border-rose-400/75 px-3 py-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-rose-100 shadow-[0_8px_24px_rgba(255,42,85,0.38)] whitespace-nowrap">
             <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A55]" />
             {mode === "showcase"
-              ? `${totalThreads} Demo Threads · Global`
+              ? `Demo / Simulated · ${totalThreads} Threads`
               : isOwner
               ? `Owner Live · ${totalThreads} Threads`
               : `${liveSalesThreads} Sales · ${totalThreads} Live`}
@@ -408,12 +408,12 @@ export function SalesThreadGlobe({
         <span className="inline-flex items-center gap-1.5 font-semibold text-rose-500">
           <span className="h-0.5 w-5 rounded-full bg-[#FF2A55] shadow-[0_0_8px_#FF2A55]" />
           {mode === "showcase"
-            ? `Red Threads: Sales Capture (${liveSalesThreads} Demo)`
+            ? `Simulated Demo: Sales Threads (${liveSalesThreads} Demo)`
             : `Red Threads: Your Live Sales & Leads (${liveSalesThreads})`}
         </span>
         <span className="inline-flex items-center gap-1.5 font-semibold text-purple-500">
           <span className="h-0.5 w-5 rounded-full bg-purple-400" />
-          Neural Wiring ({liveNeuralThreads})
+          {mode === "showcase" ? `Simulated Neural Wiring (${liveNeuralThreads} Demo)` : `Neural Wiring (${liveNeuralThreads})`}
         </span>
       </div>
     </div>

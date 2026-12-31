@@ -61,6 +61,23 @@ export interface WebsiteAnalysisResult {
   ctas: string[]
   opportunities: string[]
   bottlenecks: string[]
+  deep_audit?: {
+    overall_score: number
+    pillars: {
+      seo_preview: number
+      trust_legal: number
+      lead_capture: number
+      conversion_clarity: number
+    }
+    checks: Array<{
+      category: string
+      status: "pass" | "warn" | "fail"
+      title: string
+      detail: string
+    }>
+    prices_found: string[]
+    draft_outreach_email: string
+  } | null
   page_count: number
 }
 
