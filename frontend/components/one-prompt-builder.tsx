@@ -25,13 +25,13 @@ const AGENT_ROLES: Record<string, string> = {
 }
 
 const PLAN_LABELS: Record<string, { name: string; price: string; segment: string }> = {
-  micro: { name: "Mini Starter", price: "$79/mo promo", segment: "Small Business" },
-  small: { name: "Small Biz", price: "$239/mo promo", segment: "Small Business" },
-  growth_sb: { name: "Growth Lite", price: "$479/mo promo", segment: "Small Business" },
-  standard: { name: "Standard", price: "$1,599/mo promo", segment: "Big Business" },
-  premium: { name: "Premium", price: "$2,399/mo promo", segment: "Big Business" },
-  enterprise: { name: "Enterprise", price: "$3,199/mo promo", segment: "Big Business" },
-  autonomous: { name: "Autonomous", price: "$4,799/mo promo", segment: "Big Business" },
+  micro: { name: "Mini Starter", price: "$79.20/mo promo", segment: "Small Business" },
+  small: { name: "Small Biz", price: "$239.20/mo promo", segment: "Small Business" },
+  growth_sb: { name: "Growth Lite", price: "$479.20/mo promo", segment: "Small Business" },
+  standard: { name: "Standard", price: "$1,599.20/mo promo", segment: "Big Business" },
+  premium: { name: "Premium", price: "$2,399.20/mo promo", segment: "Big Business" },
+  enterprise: { name: "Enterprise", price: "$3,199.20/mo promo", segment: "Big Business" },
+  autonomous: { name: "Autonomous", price: "$4,799.20/mo promo", segment: "Big Business" },
 }
 
 const EXAMPLES = [

@@ -395,7 +395,7 @@ export function SalesThreadGlobe({
           <span className="absolute -bottom-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#0B0617] border border-rose-400/75 px-3 py-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-rose-100 shadow-[0_8px_24px_rgba(255,42,85,0.38)] whitespace-nowrap">
             <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A55]" />
             {mode === "showcase"
-              ? `${totalThreads} Demo Threads · Global`
+              ? `Demo / Simulated · ${totalThreads} Threads`
               : isOwner
               ? `Owner Live · ${totalThreads} Threads`
               : `${liveSalesThreads} Sales · ${totalThreads} Live`}
@@ -408,12 +408,12 @@ export function SalesThreadGlobe({
         <span className="inline-flex items-center gap-1.5 font-semibold text-rose-500">
           <span className="h-0.5 w-5 rounded-full bg-[#FF2A55] shadow-[0_0_8px_#FF2A55]" />
           {mode === "showcase"
-            ? `Red Threads: Sales Capture (${liveSalesThreads} Demo)`
+            ? `Simulated Demo: Sales Threads (${liveSalesThreads} Demo)`
             : `Red Threads: Your Live Sales & Leads (${liveSalesThreads})`}
         </span>
         <span className="inline-flex items-center gap-1.5 font-semibold text-purple-500">
           <span className="h-0.5 w-5 rounded-full bg-purple-400" />
-          Neural Wiring ({liveNeuralThreads})
+          {mode === "showcase" ? `Simulated Neural Wiring (${liveNeuralThreads} Demo)` : `Neural Wiring (${liveNeuralThreads})`}
         </span>
       </div>
     </div>

@@ -51,7 +51,7 @@ export function smartLocalIntent(raw: string): {
   if (/(price|pricing|cost|plan|usd|annual|discount|promo|sale)/.test(q)) {
     return {
       reply:
-        "Plans start at $1,599/mo (20% off first 2 mo, reg. $1,999/mo, 4 agents) up to $4,799/mo promo (20 agents). Annual USD is $25,000–$59,999/yr.",
+        "Small Biz (1–3 agents): $79.20–$479.20/mo promo (reg. $99–$599). Big Biz (4–20 agents): $1,599.20–$4,799.20/mo promo (reg. $1,999–$5,999; $239.96/agent on Autonomous). 20% off first 2 months; annual USD $999–$59,990/yr.",
       actionLabel: "View Full USD Pricing",
       actionUrl: "/#pricing",
     }

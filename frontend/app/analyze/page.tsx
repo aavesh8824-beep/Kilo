@@ -265,6 +265,88 @@ export default function AnalyzePage() {
               </div>
             </div>
 
+            {result.deep_audit && (
+              <div className="glass rounded-2xl p-6 space-y-5 border border-cyan-400/30">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+                      Deep Conversion &amp; Trust Audit
+                    </span>
+                    <h2 className="text-xl font-bold text-white mt-0.5">
+                      Site Readiness Score
+                    </h2>
+                  </div>
+                  <div className="rounded-2xl bg-cyan-500/15 border border-cyan-400/40 px-5 py-2 text-center">
+                    <div className="text-3xl font-extrabold text-white">
+                      {result.deep_audit.overall_score}
+                      <span className="text-sm font-semibold text-cyan-200"> / 100</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+                  {[
+                    { label: "SEO & Preview", val: result.deep_audit.pillars.seo_preview },
+                    { label: "Trust & Legal", val: result.deep_audit.pillars.trust_legal },
+                    { label: "Lead Capture", val: result.deep_audit.pillars.lead_capture },
+                    { label: "Conversion", val: result.deep_audit.pillars.conversion_clarity },
+                  ].map((p) => (
+                    <div key={p.label} className="rounded-xl bg-white/5 border border-white/10 p-3">
+                      <div className="flex justify-between font-semibold text-slate-200 mb-1.5">
+                        <span>{p.label}</span>
+                        <span>{p.val}/25</span>
+                      </div>
+                      <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400"
+                          style={{ width: `${Math.min(100, Math.round((p.val / 25) * 100))}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                  {result.deep_audit.checks.map((chk, idx) => (
+                    <div
+                      key={idx}
+                      className={`rounded-xl border px-3.5 py-2.5 ${
+                        chk.status === "pass"
+                          ? "bg-emerald-500/10 border-emerald-400/30 text-emerald-100"
+                          : chk.status === "fail"
+                          ? "bg-rose-500/10 border-rose-400/30 text-rose-100"
+                          : "bg-amber-500/10 border-amber-400/30 text-amber-100"
+                      }`}
+                    >
+                      <div className="font-bold flex items-center justify-between gap-2">
+                        <span>{chk.title}</span>
+                        <span className="text-[10px] uppercase opacity-85">{chk.status}</span>
+                      </div>
+                      <p className="text-[11px] opacity-85 mt-0.5">{chk.detail}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="rounded-xl bg-black/35 border border-white/15 p-4 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-amber-200">
+                      Ready-to-Send Draft Outreach Email (Scan → Score → Email)
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => navigator.clipboard?.writeText(result.deep_audit?.draft_outreach_email || "")}
+                      className="text-[11px] font-semibold px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white transition"
+                    >
+                      Copy Draft
+                    </button>
+                  </div>
+                  <pre className="whitespace-pre-wrap font-sans text-xs text-slate-200 leading-relaxed">
+                    {result.deep_audit.draft_outreach_email}
+                  </pre>
+                </div>
+              </div>
+            )}
+
             {(result.products.length > 0 || result.services.length > 0) && (
               <div className="glass rounded-2xl p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {result.products.length > 0 && (

@@ -7,13 +7,13 @@ import { ApiError, dashboardApi } from "@/lib/api"
 type PlanId = "micro" | "small" | "growth_sb" | "standard" | "premium" | "enterprise" | "autonomous"
 
 const PLAN_LABELS: Record<PlanId, { label: string; promoUsd: number }> = {
-  micro: { label: "Mini Starter (1 Agent)", promoUsd: 79 },
-  small: { label: "Small Biz (2 Agents)", promoUsd: 239 },
-  growth_sb: { label: "Growth Lite (3 Agents)", promoUsd: 479 },
-  standard: { label: "Standard (4 Agents)", promoUsd: 1599 },
-  premium: { label: "Premium (7 Agents)", promoUsd: 2399 },
-  enterprise: { label: "Enterprise (13 Agents)", promoUsd: 3199 },
-  autonomous: { label: "Autonomous (20 Agents)", promoUsd: 4799 },
+  micro: { label: "Mini Starter (1 Agent)", promoUsd: 79.2 },
+  small: { label: "Small Biz (2 Agents)", promoUsd: 239.2 },
+  growth_sb: { label: "Growth Lite (3 Agents)", promoUsd: 479.2 },
+  standard: { label: "Standard (4 Agents)", promoUsd: 1599.2 },
+  premium: { label: "Premium (7 Agents)", promoUsd: 2399.2 },
+  enterprise: { label: "Enterprise (13 Agents)", promoUsd: 3199.2 },
+  autonomous: { label: "Autonomous (20 Agents)", promoUsd: 4799.2 },
 }
 
 function defaultDueDateIso(daysAhead = 7): string {

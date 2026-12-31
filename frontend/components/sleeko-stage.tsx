@@ -437,27 +437,25 @@ export function SleekoStage() {
                     </span>
                   </h1>
 
-                  {/* HIGHLIGHTED Hero Subtitle Pill */}
+                  {/* HIGHLIGHTED Hero Audience + Single Clear Primary CTA */}
                   <p className="text-sm sm:text-[15px] font-semibold text-[#061426] max-w-xl mb-5 rounded-2xl bg-white/90 backdrop-blur-md border border-cyan-300/80 px-5 py-2.5 shadow-[0_10px_30px_rgba(14,165,233,0.16)] leading-relaxed">
-                    20 AI agent roles powered by 12 live tools —{" "}
-                    <span className="text-[#0284C7]">scan your website</span>, reply via{" "}
-                    <span className="text-[#047857]">your own Gmail</span>, score leads &amp;{" "}
-                    <span className="text-[#0284C7]">automate follow-ups</span>.
+                    Built for <span className="text-[#047857]">small businesses, clinics &amp; online stores</span> losing leads after hours —{" "}
+                    <span className="text-[#0284C7]">scan your site</span>, reply via your own Gmail, and automate follow-ups.
                   </p>
 
-                  <div className="mb-4 flex flex-wrap items-center justify-center gap-2.5">
+                  <div className="mb-4 flex flex-col sm:flex-row items-center justify-center gap-3">
                     <Link
                       href="/analyze"
-                      className="btn-sheen px-6 py-2.5 rounded-full bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#10B981] text-white text-sm font-bold shadow-[0_12px_30px_rgba(14,165,233,0.35)] hover:brightness-105 transition"
+                      className="btn-sheen px-7 py-3 rounded-full bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#10B981] text-white text-sm font-bold shadow-[0_12px_30px_rgba(14,165,233,0.35)] hover:brightness-105 transition"
                     >
                       Scan My Website Free →
                     </Link>
-                    <Link
-                      href="/#pricing"
-                      className="px-5 py-2.5 rounded-full bg-white/90 border border-emerald-300/80 text-[#065F46] text-xs font-bold shadow-sm hover:bg-emerald-50 transition"
+                    <a
+                      href="#demo-video"
+                      className="text-xs font-bold text-[#0369A1] hover:text-[#061426] underline underline-offset-4 transition"
                     >
-                      Small Biz Plans from $79.20/mo
-                    </Link>
+                      Watch 47s Real Demo ↓
+                    </a>
                   </div>
 
                   <div className="w-full max-w-xl rounded-2xl bg-white/90 backdrop-blur-md border border-cyan-200/80 shadow-[0_16px_48px_rgba(14,165,233,0.16)] p-2">
@@ -496,7 +494,7 @@ export function SleekoStage() {
                 </div>
                 <p className="text-base sm:text-lg font-medium text-[#061426] max-w-xl mb-6">
                   Other agencies charge <span className="font-bold text-[#0284C7]">$1,500+/mo</span> for a single AI bot.
-                  RevPilot gives you <span className="font-bold">1–20 real agents</span> starting at <span className="font-bold text-emerald-700">$79/mo</span>.
+                  RevPilot gives you <span className="font-bold">1–20 real agents</span> starting at <span className="font-bold text-emerald-700">$79.20/mo</span> (20% off first 2 mo).
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl w-full text-left">
                   {[
@@ -567,7 +565,7 @@ export function SleekoStage() {
                       { k: "AI Brain", v: "OpenRouter + Groq" },
                       { k: "Email Engine", v: "Gmail OAuth Ready" },
                       { k: "Agents Active", v: "20 / 20 Live", accent: true },
-                      { k: "Launch Promo", v: "$1,599/mo (2 mo)" },
+                      { k: "Launch Promo", v: "$79.20–$4,799.20/mo (2 mo)" },
                       { k: "4 Bonus Tools", v: "Included Free", accent: true },
                     ].map((row) => (
                       <div key={row.k} className="flex justify-between py-1 border-b border-gray-50 last:border-b-0">
@@ -613,7 +611,7 @@ export function SleekoStage() {
                   Ready to deploy RevPilot?
                 </h2>
                 <p className="text-sm sm:text-base text-[#1F2937] max-w-md mb-7">
-                  20% off your first 2 months in USD. Continue with Google, launch 4–20 AI agents, and install on mobile or desktop.
+                  20% off your first 2 months in USD. Continue with Google, launch 1–20 AI agents, and install on mobile or desktop.
                 </p>
                 <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 w-full max-w-lg">
                   <div className="w-full sm:w-auto min-w-[230px]">
