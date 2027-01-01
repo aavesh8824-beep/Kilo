@@ -190,13 +190,13 @@ export function FlagshipStage({
         color: isLight ? "#0F172A" : "#FFFFFF",
       }}
     >
-      {/* Dynamic radial studio spotlight */}
+      {/* Dynamic radial studio spotlight with calm breathing glow */}
       <motion.div
         key={`glow-${theme.id}`}
-        initial={{ opacity: 0.4 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.65 }}
-        className="pointer-events-none absolute inset-0 z-[1]"
+        initial={{ opacity: 0.35, scale: 0.94 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className="spotlight-breathe pointer-events-none absolute inset-0 z-[1]"
         style={{ background: theme.bgGlow }}
         aria-hidden="true"
       />
@@ -228,12 +228,11 @@ export function FlagshipStage({
             initial={{ opacity: 0, scale: 1.08, letterSpacing: "0.28em" }}
             animate={{ opacity: 1, scale: 1, letterSpacing: "0.14em" }}
             exit={{ opacity: 0, scale: 0.94, letterSpacing: "0.06em" }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="font-black uppercase leading-none whitespace-nowrap"
+            transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
+            className="font-display watermark-drift font-black uppercase leading-none whitespace-nowrap"
             style={{
-              fontSize: "clamp(4.4rem, 18.5vw, 17.5rem)",
+              fontSize: "clamp(4.1rem, 16.5vw, 15.5rem)",
               color: theme.watermarkColor,
-              fontFamily: "'Inter', 'Plus Jakarta Sans', system-ui, sans-serif",
             }}
           >
             {theme.watermark}
@@ -255,7 +254,7 @@ export function FlagshipStage({
               className="space-y-3"
             >
               <span
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em]"
+                className="font-mono-tech inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em]"
                 style={{
                   backgroundColor: theme.accentSoft,
                   color: theme.accentText,
@@ -267,38 +266,38 @@ export function FlagshipStage({
               </span>
 
               <h1
-                className="font-black uppercase tracking-[-0.03em] leading-[0.98]"
-                style={{ fontSize: "clamp(2.25rem, 4.2vw, 3.65rem)" }}
+                className="font-display font-black uppercase leading-[1.02]"
+                style={{ fontSize: "clamp(1.9rem, 3.3vw, 2.95rem)", letterSpacing: "-0.03em" }}
               >
                 {theme.title}
               </h1>
 
               <p
                 className="text-sm leading-relaxed max-w-xs mx-auto lg:mx-0"
-                style={{ color: isLight ? "#334155" : "rgba(226,232,240,0.82)" }}
+                style={{ color: isLight ? "#334155" : "rgba(226,232,240,0.84)" }}
               >
                 {theme.subtitle}
               </p>
 
               <p
-                className="text-[11px] font-semibold uppercase tracking-[0.14em]"
-                style={{ color: isLight ? "#475569" : "rgba(203,213,225,0.68)" }}
+                className="font-mono-tech text-[10.5px] font-medium uppercase tracking-[0.12em]"
+                style={{ color: isLight ? "#475569" : "rgba(203,213,225,0.72)" }}
               >
                 {theme.specLine}
               </p>
 
               <div
-                className="h-px w-full max-w-[210px] mx-auto lg:mx-0"
+                className="h-px w-full max-w-[220px] mx-auto lg:mx-0"
                 style={{ backgroundColor: isLight ? "rgba(15,23,42,0.14)" : "rgba(255,255,255,0.14)" }}
               />
 
               <div className="flex flex-col items-center lg:items-start">
-                <span className="text-3xl sm:text-4xl font-black tracking-tight tabular-nums">
+                <span className="font-display text-3xl sm:text-[2.2rem] font-extrabold tracking-tight tabular-nums leading-none">
                   {theme.price}
                 </span>
                 <span
-                  className="text-[11px] font-medium mt-0.5"
-                  style={{ color: isLight ? "#475569" : "rgba(203,213,225,0.72)" }}
+                  className="font-mono-tech text-[10.5px] font-medium mt-1.5"
+                  style={{ color: isLight ? "#475569" : "rgba(203,213,225,0.74)" }}
                 >
                   {theme.priceNote}
                 </span>
@@ -340,13 +339,19 @@ export function FlagshipStage({
           className="lg:col-span-6 order-1 lg:order-2 flex items-center justify-center relative"
           style={{ perspective: "1200px" }}
         >
-          {/* Ambient pulsing orbital ring */}
+          {/* Dual counter-rotating 3D orbital halo rings */}
           <div
-            className="pointer-events-none absolute w-[78%] max-w-[460px] aspect-square rounded-full"
+            className="orbital-ring-a pointer-events-none absolute w-[82%] max-w-[490px] aspect-square rounded-full"
             style={{
-              border: `1px solid ${theme.accent}33`,
-              boxShadow: `0 0 80px ${theme.accent}22`,
-              transform: "rotateX(72deg) rotateZ(-14deg)",
+              border: `1px dashed ${theme.accent}52`,
+              boxShadow: `0 0 70px ${theme.accent}1E`,
+            }}
+            aria-hidden="true"
+          />
+          <div
+            className="orbital-ring-b pointer-events-none absolute w-[94%] max-w-[560px] aspect-square rounded-full"
+            style={{
+              border: `1px solid ${theme.accent}2B`,
             }}
             aria-hidden="true"
           />
@@ -355,23 +360,25 @@ export function FlagshipStage({
             style={{ rotateX, rotateY, x: shiftX, y: shiftY }}
             className="relative w-[265px] sm:w-[370px] lg:w-[440px] xl:w-[475px] aspect-square flex items-center justify-center"
           >
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={`globe-${theme.id}`}
-                src={theme.globeImage}
-                alt={`RevPilot ${theme.name} 3D AI sales globe`}
-                initial={{ opacity: 0, scale: 0.84, rotate: -6 }}
-                animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                exit={{ opacity: 0, scale: 1.08, rotate: 6 }}
-                transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full h-full object-contain select-none pointer-events-none"
-                style={{
-                  filter: isLight
-                    ? "drop-shadow(0 32px 48px rgba(15,23,42,0.18))"
-                    : `drop-shadow(0 34px 60px rgba(0,0,0,0.75)) drop-shadow(0 0 42px ${theme.accent}2A)`,
-                }}
-              />
-            </AnimatePresence>
+            <div className="globe-levitate w-full h-full flex items-center justify-center">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={`globe-${theme.id}`}
+                  src={theme.globeImage}
+                  alt={`RevPilot ${theme.name} 3D AI sales globe`}
+                  initial={{ opacity: 0, scale: 0.84, rotate: -6 }}
+                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                  exit={{ opacity: 0, scale: 1.08, rotate: 6 }}
+                  transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
+                  className="w-full h-full object-contain select-none pointer-events-none"
+                  style={{
+                    filter: isLight
+                      ? "drop-shadow(0 32px 48px rgba(15,23,42,0.18))"
+                      : `drop-shadow(0 34px 60px rgba(0,0,0,0.75)) drop-shadow(0 0 44px ${theme.accent}30)`,
+                  }}
+                />
+              </AnimatePresence>
+            </div>
           </motion.div>
         </div>
 
@@ -390,8 +397,8 @@ export function FlagshipStage({
             {/* Card header */}
             <div className="flex items-center justify-between gap-2">
               <span
-                className="text-[10px] font-bold uppercase tracking-[0.2em]"
-                style={{ color: isLight ? "#334155" : "rgba(226,232,240,0.75)" }}
+                className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.18em]"
+                style={{ color: isLight ? "#334155" : "rgba(226,232,240,0.78)" }}
               >
                 Command Dock
               </span>
@@ -565,8 +572,8 @@ export function FlagshipStage({
         </div>
 
         <p
-          className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em]"
-          style={{ color: isLight ? "rgba(15,23,42,0.62)" : "rgba(255,255,255,0.56)" }}
+          className="font-mono-tech text-[10px] sm:text-[10.5px] font-medium uppercase tracking-[0.2em]"
+          style={{ color: isLight ? "rgba(15,23,42,0.62)" : "rgba(255,255,255,0.58)" }}
         >
           {theme.name} · Tap any globe to switch theme
         </p>

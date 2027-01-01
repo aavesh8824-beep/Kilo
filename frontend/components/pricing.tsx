@@ -412,7 +412,7 @@ export function Pricing() {
               <Sparkles className="w-3.5 h-3.5 text-[#10B981]" />
               Small Business &amp; Big Business Plans (USD)
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#061426]">
+            <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#061426] leading-tight">
               Simple pricing for every business size.
             </h2>
           </div>

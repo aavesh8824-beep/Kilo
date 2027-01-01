@@ -179,7 +179,7 @@ export function AgentsGrid() {
             <Sparkles className="w-3.5 h-3.5 text-amber-300" />
             20 Connected AI Agents
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold text-white leading-tight">
             Global sales captured by 20 synced AI agents.
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 mt-2">
@@ -244,7 +244,7 @@ export function AgentsGrid() {
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
-            <h3 className="text-2xl font-bold text-white">Spotlight AI Agents</h3>
+            <h3 className="font-display text-xl sm:text-2xl font-bold text-white">Spotlight AI Agents</h3>
             <p className="text-xs text-slate-300 mt-0.5">Showing {list.length} of {filtered.length} roles — pick a category or expand all 20.</p>
           </div>
           <div className="flex flex-wrap gap-1.5">

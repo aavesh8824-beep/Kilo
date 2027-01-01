@@ -93,7 +93,7 @@ export function CinematicStory() {
               <Sparkles className="w-3 h-3 text-amber-300" />
               How RevPilot Works
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            <h2 className="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
               From one voice prompt to autonomous revenue.
             </h2>
           </motion.div>
@@ -145,7 +145,7 @@ export function CinematicStory() {
               <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-200 mb-1.5">
                 Live Demo Walkthrough
               </span>
-              <h3 className="text-xl sm:text-2xl font-bold text-white">
+              <h3 className="font-display text-lg sm:text-2xl font-bold text-white">
                 See RevPilot in 46 Seconds
               </h3>
             </div>
