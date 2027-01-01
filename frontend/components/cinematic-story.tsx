@@ -122,7 +122,7 @@ export function CinematicStory() {
                   </div>
                   <h3 className="text-base font-bold text-white">{item.title}</h3>
                   <p className="text-xs text-slate-300 leading-relaxed flex-1">{item.desc}</p>
-                  <span className="inline-flex w-fit items-center rounded-full bg-cyan-500/15 border border-cyan-400/35 px-2.5 py-0.5 text-[10px] font-semibold text-cyan-200">
+                  <span className="inline-flex w-fit items-center rounded-full bg-amber-400/12 border border-amber-300/30 px-2.5 py-0.5 text-[10px] font-semibold text-amber-200">
                     {item.badge}
                   </span>
                 </motion.div>
@@ -138,30 +138,30 @@ export function CinematicStory() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.3 }}
-          className="scroll-mt-24 rounded-3xl bg-[#061426] border border-cyan-400/30 p-5 sm:p-7 text-white shadow-[0_24px_64px_rgba(3,8,18,0.35)]"
+          className="scroll-mt-24 rounded-3xl bg-[#111113] border border-white/15 p-5 sm:p-7 text-white shadow-[0_24px_64px_rgba(3,8,18,0.35)]"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-200 mb-1.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/12 border border-amber-300/30 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-200 mb-1.5">
                 Live Demo Walkthrough
               </span>
               <h3 className="font-display text-lg sm:text-2xl font-bold text-white">
-                See RevPilot in 46 Seconds
+                See RevPilot Capture Global Leads in 24 Seconds
               </h3>
             </div>
-            <span className="text-[11px] font-medium text-cyan-200/85">
-              Self-hosted MP4 · Swap with your custom walkthrough anytime
+            <span className="font-mono-tech text-[10.5px] font-medium text-amber-200/85 uppercase tracking-wider">
+              3D Earth Sales Demo · Classic Noir &amp; Gold
             </span>
           </div>
-          <div className="overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl">
+          <div className="overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-black shadow-2xl">
             <video
               controls
               playsInline
               preload="metadata"
-              poster="/demo/revpilot-demo-poster.jpg"
+              poster="/demo/revpilot-demo-poster.jpg?v=13"
               className="w-full h-auto aspect-video block bg-black"
             >
-              <source src="/demo/revpilot-demo.mp4" type="video/mp4" />
+              <source src="/demo/revpilot-demo.mp4?v=13" type="video/mp4" />
               Your browser does not support HTML5 video.
             </video>
           </div>
@@ -180,7 +180,7 @@ export function CinematicStory() {
           <div className="backend-cine-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
           <div className="backend-scanline" aria-hidden="true" />
           <div className="aurora-orb-a pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#E5C158]/22 blur-[95px]" aria-hidden="true" />
-          <div className="aurora-orb-b pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#10B981]/18 blur-[100px]" aria-hidden="true" />
+          <div className="aurora-orb-b pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#D4AF37]/18 blur-[100px]" aria-hidden="true" />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             <div>
@@ -212,10 +212,10 @@ export function CinematicStory() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 p-5">
-                <div className="text-[11px] uppercase tracking-wider text-purple-200">Typical Agency</div>
+                <div className="text-[11px] uppercase tracking-wider text-zinc-200">Typical Agency</div>
                 <div className="text-3xl font-bold mt-2 line-through opacity-75">$1,500</div>
-                <div className="text-xs text-purple-200 mt-1">per single AI bot / month</div>
-                <ul className="mt-4 space-y-1.5 text-xs text-purple-100/80">
+                <div className="text-xs text-zinc-200 mt-1">per single AI bot / month</div>
+                <ul className="mt-4 space-y-1.5 text-xs text-zinc-200">
                   <li>× Shared email limits</li>
                   <li>× No full workforce sync</li>
                   <li>× Extra setup retainers</li>
@@ -257,7 +257,7 @@ export function CinematicStory() {
             </p>
           </div>
           <div className="space-y-1">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Founder &amp; Support</div>
+            <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300">Founder &amp; Support</div>
             <p className="font-bold text-white">Aavesh Khan · Independent Project</p>
             <p className="text-slate-300 leading-relaxed">
               Jodhpur, Rajasthan, India · Support:{" "}
@@ -281,7 +281,7 @@ export function CinematicStory() {
                 transition={{ duration: 0.24, delay: idx * 0.025 }}
                 className="cine-card-agent flex items-start gap-3 rounded-2xl p-4 shadow-sm"
               >
-                <span className="agent-orb-icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-cyan-400/30 text-cyan-300">
+                <span className="agent-orb-icon inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-white/15 text-amber-300">
                   <Icon className="w-4 h-4" />
                 </span>
                 <div>

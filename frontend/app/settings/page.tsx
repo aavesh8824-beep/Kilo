@@ -321,10 +321,10 @@ export default function SettingsPage() {
             <h1 className="text-3xl font-bold">{t.settingsTitle}</h1>
             <p className="text-gray-400 text-sm mt-1">
               {user?.full_name} • {user?.email} • Role:{" "}
-              <span className="text-purple-300 font-semibold uppercase">{user?.role}</span>
+              <span className="text-amber-200 font-semibold uppercase">{user?.role}</span>
             </p>
           </div>
-          <Link href="/dashboard" className="text-sm text-purple-200 hover:underline">
+          <Link href="/dashboard" className="text-sm text-zinc-200 hover:underline">
             ← Back to {t.dashboard}
           </Link>
         </div>
@@ -354,7 +354,7 @@ export default function SettingsPage() {
                   onClick={() => setLang(item.code as LanguageCode)}
                   className={`px-3 py-2 rounded-lg text-sm border transition ${
                     lang === item.code
-                      ? "bg-purple-600 border-purple-500 text-white"
+                      ? "bg-[#D4AF37] text-[#09090B] border-purple-500 text-white"
                       : "bg-white/5 border-white/10 text-gray-300 hover:text-white"
                   }`}
                 >
@@ -377,7 +377,7 @@ export default function SettingsPage() {
                   onClick={() => handleNicheSelect(item)}
                   className={`px-3 py-1.5 rounded-full text-xs border transition ${
                     niche === item
-                      ? "bg-purple-600/30 border-purple-400 text-purple-100"
+                      ? "bg-white/10 border-amber-300 text-zinc-100"
                       : "bg-white/5 border-white/10 text-gray-300 hover:text-white"
                   }`}
                 >
@@ -431,7 +431,7 @@ export default function SettingsPage() {
             </div>
             <button
               type="submit"
-              className="py-2.5 px-4 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white text-sm font-semibold hover:opacity-90 transition"
+              className="py-2.5 px-4 rounded-lg bg-gradient-to-r from-[#9A7418] to-[#D4AF37] text-white text-sm font-semibold hover:opacity-90 transition"
             >
               {t.changePassword}
             </button>
@@ -463,7 +463,7 @@ export default function SettingsPage() {
               <button
                 type="button"
                 onClick={handleConnectGmail}
-                className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white text-xs font-semibold hover:opacity-90"
+                className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#9A7418] to-[#D4AF37] text-white text-xs font-semibold hover:opacity-90"
               >
                 Connect Gmail →
               </button>
@@ -482,7 +482,7 @@ export default function SettingsPage() {
               />
               <button
                 type="submit"
-                className="px-4 py-2 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-100 text-xs font-semibold hover:bg-purple-500/30"
+                className="px-4 py-2 rounded-lg bg-amber-400/15 border border-amber-300/35 text-zinc-100 text-xs font-semibold hover:bg-zinc-1000/30"
               >
                 Send Test Email
               </button>
@@ -495,14 +495,14 @@ export default function SettingsPage() {
             <h2 className="text-xl font-bold">Auto-Message &amp; Payment Due-Date Templates</h2>
             <p className="text-xs text-gray-400 mt-1">
               Automatically send welcome emails when new leads are saved in CRM, and customize payment-date reminders. Placeholders:{" "}
-              <code className="text-purple-200">{"{{client_name}}"}</code>,{" "}
-              <code className="text-purple-200">{"{{plan_name}}"}</code>,{" "}
-              <code className="text-purple-200">{"{{amount_usd}}"}</code>,{" "}
-              <code className="text-purple-200">{"{{payment_due_date}}"}</code>.
+              <code className="text-zinc-200">{"{{client_name}}"}</code>,{" "}
+              <code className="text-zinc-200">{"{{plan_name}}"}</code>,{" "}
+              <code className="text-zinc-200">{"{{amount_usd}}"}</code>,{" "}
+              <code className="text-zinc-200">{"{{payment_due_date}}"}</code>.
             </p>
           </div>
           <form onSubmit={handleSaveAutoEmail} className="space-y-3">
-            <label className="flex items-center gap-2.5 text-sm text-purple-100 cursor-pointer">
+            <label className="flex items-center gap-2.5 text-sm text-zinc-100 cursor-pointer">
               <input
                 type="checkbox"
                 checked={autoWelcomeEnabled}
@@ -559,7 +559,7 @@ export default function SettingsPage() {
               <button
                 type="submit"
                 disabled={savingAutoEmail}
-                className="px-5 py-2 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white text-xs font-semibold hover:opacity-90 disabled:opacity-50"
+                className="px-5 py-2 rounded-lg bg-gradient-to-r from-[#9A7418] to-[#D4AF37] text-white text-xs font-semibold hover:opacity-90 disabled:opacity-50"
               >
                 {savingAutoEmail ? "Saving..." : "Save Auto-Message Settings"}
               </button>
@@ -581,11 +581,11 @@ export default function SettingsPage() {
           </div>
 
           <form onSubmit={handleSaveVoice} className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div className="md:col-span-2 rounded-xl bg-purple-500/10 border border-purple-400/30 p-4 space-y-3">
+            <div className="md:col-span-2 rounded-xl bg-zinc-1000/10 border border-amber-300/30 p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 className="text-sm font-bold text-white">Studio Neural Voice (Edge TTS — $0 Unlimited)</h3>
-                  <p className="text-[11px] text-purple-200/80">
+                  <p className="text-[11px] text-zinc-300">
                     Microsoft Neural Studio Voices across all 10 languages (English, Hindi, Arabic, French, Russian &amp; more) with zero API key required.
                   </p>
                 </div>
@@ -630,7 +630,7 @@ export default function SettingsPage() {
                 <button
                   type="button"
                   onClick={handleTestStudioVoice}
-                  className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white text-xs font-semibold hover:opacity-90 transition"
+                  className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#9A7418] to-[#D4AF37] text-white text-xs font-semibold hover:opacity-90 transition"
                 >
                   {testingVoice ? "Stop Preview" : "Test Studio Voice"}
                 </button>
@@ -693,7 +693,7 @@ export default function SettingsPage() {
             <div className="md:col-span-2 flex flex-wrap gap-3 pt-1">
               <button
                 type="submit"
-                className="px-5 py-2 rounded-lg bg-purple-600 text-white text-xs font-semibold hover:bg-purple-500 transition"
+                className="px-5 py-2 rounded-lg bg-[#D4AF37] text-[#09090B] font-bold text-xs font-semibold hover:bg-zinc-1000 transition"
               >
                 Save Voice Setup
               </button>

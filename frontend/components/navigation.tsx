@@ -65,10 +65,10 @@ export function Navigation({ tone = "light" }: { tone?: "light" | "dark" }) {
             isDark ? "text-slate-200" : "text-[#374151]"
           }`}
         >
-          <Link href="/" className={`transition font-semibold ${isDark ? "hover:text-amber-300" : "hover:text-[#0284C7]"}`}>Home</Link>
-          <Link href="/#workforce" className={`transition ${isDark ? "hover:text-amber-300" : "hover:text-[#0284C7]"}`}>{t.workforce}</Link>
-          <Link href="/#pricing" className={`transition ${isDark ? "hover:text-amber-300" : "hover:text-[#0284C7]"}`}>{t.pricing}</Link>
-          <Link href="/analyze" className={`transition ${isDark ? "hover:text-amber-300" : "hover:text-[#0284C7]"}`}>Analyze</Link>
+          <Link href="/" className={`transition font-semibold ${isDark ? "hover:text-amber-300" : "hover:text-[#111113]"}`}>Home</Link>
+          <Link href="/#workforce" className={`transition ${isDark ? "hover:text-amber-300" : "hover:text-[#111113]"}`}>{t.workforce}</Link>
+          <Link href="/#pricing" className={`transition ${isDark ? "hover:text-amber-300" : "hover:text-[#111113]"}`}>{t.pricing}</Link>
+          <Link href="/analyze" className={`transition ${isDark ? "hover:text-amber-300" : "hover:text-[#111113]"}`}>Analyze</Link>
           <select
             aria-label="Select language"
             value={lang}
@@ -96,7 +96,7 @@ export function Navigation({ tone = "light" }: { tone?: "light" | "dark" }) {
                 className={`text-[12px] font-semibold transition whitespace-nowrap pr-3 border-r ${
                   isDark
                     ? "text-slate-300 hover:text-white border-white/20"
-                    : "text-[#4B5563] hover:text-[#0284C7] border-gray-200"
+                    : "text-[#4B5563] hover:text-[#111113] border-gray-200"
                 }`}
               >
                 {t.settings}
@@ -104,7 +104,7 @@ export function Navigation({ tone = "light" }: { tone?: "light" | "dark" }) {
               <Link
                 href="/billing"
                 className={`text-[13px] font-semibold transition whitespace-nowrap ${
-                  isDark ? "text-slate-200 hover:text-white" : "text-[#374151] hover:text-[#0284C7]"
+                  isDark ? "text-slate-200 hover:text-white" : "text-[#374151] hover:text-[#111113]"
                 }`}
               >
                 {user.is_platform_owner ? "Free Plan" : "Billing"}
@@ -125,7 +125,7 @@ export function Navigation({ tone = "light" }: { tone?: "light" | "dark" }) {
               <Link
                 href="/login"
                 className={`text-[13px] font-semibold transition whitespace-nowrap ${
-                  isDark ? "text-slate-200 hover:text-white" : "text-[#374151] hover:text-[#0284C7]"
+                  isDark ? "text-slate-200 hover:text-white" : "text-[#374151] hover:text-[#111113]"
                 }`}
               >
                 {t.signIn}
@@ -191,7 +191,7 @@ export function Navigation({ tone = "light" }: { tone?: "light" | "dark" }) {
       </header>
 
       {menuOpen && (
-        <div className="md:hidden max-w-5xl mx-auto mt-2 rounded-2xl bg-white text-[#111827] shadow-xl border border-[#EDE9FE] p-4 flex flex-col gap-3 text-sm font-medium">
+        <div className="md:hidden max-w-5xl mx-auto mt-2 rounded-2xl bg-white text-[#111827] shadow-xl border border-[#E4E4E7] p-4 flex flex-col gap-3 text-sm font-medium">
           <Link href="/" onClick={() => setMenuOpen(false)}>Home</Link>
           <Link href="/#workforce" onClick={() => setMenuOpen(false)}>{t.workforce}</Link>
           <Link href="/#pricing" onClick={() => setMenuOpen(false)}>{t.pricing}</Link>
@@ -218,7 +218,7 @@ export function Navigation({ tone = "light" }: { tone?: "light" | "dark" }) {
               <Link
                 href="/dashboard"
                 onClick={() => setMenuOpen(false)}
-                className="text-center py-2.5 rounded-full bg-[#6D28D9] text-white font-semibold"
+                className="text-center py-2.5 rounded-full bg-[#9A7418] text-white font-semibold"
               >
                 Dashboard
               </Link>
@@ -232,7 +232,7 @@ export function Navigation({ tone = "light" }: { tone?: "light" | "dark" }) {
                     setUser(null)
                   }
                 }}
-                className="text-center py-2.5 rounded-full border border-purple-200 bg-purple-50 text-[#4C1D95] font-semibold"
+                className="text-center py-2.5 rounded-full border border-zinc-300 bg-zinc-100 text-[#18181B] font-semibold"
               >
                 Logout
               </button>
@@ -242,14 +242,14 @@ export function Navigation({ tone = "light" }: { tone?: "light" | "dark" }) {
               <Link
                 href="/login"
                 onClick={() => setMenuOpen(false)}
-                className="text-center py-2.5 rounded-full border border-purple-200 bg-purple-50 text-[#4C1D95] font-semibold"
+                className="text-center py-2.5 rounded-full border border-zinc-300 bg-zinc-100 text-[#18181B] font-semibold"
               >
                 {t.signIn}
               </Link>
               <Link
                 href="/signup"
                 onClick={() => setMenuOpen(false)}
-                className="text-center py-2.5 rounded-full bg-[#6D28D9] text-white font-semibold"
+                className="text-center py-2.5 rounded-full bg-[#9A7418] text-white font-semibold"
               >
                 Try For Free
               </Link>
