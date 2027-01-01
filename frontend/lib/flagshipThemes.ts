@@ -33,7 +33,7 @@ export const FLAGSHIP_THEMES: FlagshipTheme[] = [
     title: "REVPILOT",
     eyebrow: "Flagship Edition · 20 Agents",
     subtitle: "Autonomous AI Workforce for clinics, stores & scaling brands.",
-    specLine: "Gmail OAuth · Website Scan · Voice AI · CRM",
+    specLine: "Gmail OAuth · Site Scan · Voice · CRM",
     price: "$79.20",
     priceNote: "/mo promo · first 2 mo (USD)",
     ctaHref: "/analyze",

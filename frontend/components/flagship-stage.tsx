@@ -361,15 +361,15 @@ export function FlagshipStage({
             className="relative w-[265px] sm:w-[370px] lg:w-[440px] xl:w-[475px] aspect-square flex items-center justify-center"
           >
             <div className="globe-levitate w-full h-full flex items-center justify-center">
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.img
                   key={`globe-${theme.id}`}
                   src={theme.globeImage}
                   alt={`RevPilot ${theme.name} 3D AI sales globe`}
-                  initial={{ opacity: 0, scale: 0.84, rotate: -6 }}
+                  initial={{ opacity: 0, scale: 0.88, rotate: -4 }}
                   animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                  exit={{ opacity: 0, scale: 1.08, rotate: 6 }}
-                  transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
+                  exit={{ opacity: 0, scale: 1.06, rotate: 4 }}
+                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
                   className="w-full h-full object-contain select-none pointer-events-none"
                   style={{
                     filter: isLight
