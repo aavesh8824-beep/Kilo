@@ -11,12 +11,12 @@ import { playStudioVoice, stopStudioVoice } from "@/lib/studioVoice"
 type PanelTab = "scan" | "voice" | "stack"
 
 const PARTICLE_SLOTS = [
-  { left: "10%", top: "20%", size: 48, depth: 1.2, rot: -22, delay: 0 },
-  { left: "82%", top: "18%", size: 40, depth: 0.9, rot: 28, delay: 0.8 },
-  { left: "17%", top: "74%", size: 54, depth: 1.1, rot: 14, delay: 1.4 },
-  { left: "80%", top: "73%", size: 46, depth: 1.3, rot: -30, delay: 0.4 },
-  { left: "44%", top: "13%", size: 22, depth: 0.6, rot: 45, delay: 1.9 },
-  { left: "63%", top: "82%", size: 26, depth: 0.7, rot: -16, delay: 1.1 },
+  { left: "30%", top: "14%", size: 44, depth: 1.2, rot: -22, delay: 0 },
+  { left: "67%", top: "16%", size: 40, depth: 0.9, rot: 28, delay: 0.8 },
+  { left: "31%", top: "76%", size: 48, depth: 1.1, rot: 14, delay: 1.4 },
+  { left: "68%", top: "74%", size: 44, depth: 1.3, rot: -30, delay: 0.4 },
+  { left: "48%", top: "11%", size: 22, depth: 0.6, rot: 45, delay: 1.9 },
+  { left: "58%", top: "82%", size: 26, depth: 0.7, rot: -16, delay: 1.1 },
 ]
 
 function AmbientParticles({ theme }: { theme: FlagshipTheme }) {
@@ -219,7 +219,7 @@ export function FlagshipStage({
 
       {/* Giant Edge-to-Edge Layered Watermark Wordmark BEHIND the 3D Globe */}
       <div
-        className="pointer-events-none absolute inset-0 z-[3] flex items-center justify-center overflow-hidden select-none"
+        className="pointer-events-none absolute inset-0 z-[3] flex items-start pt-[148px] sm:items-center sm:pt-0 justify-center overflow-hidden select-none"
         aria-hidden="true"
       >
         <AnimatePresence mode="wait">
@@ -500,8 +500,14 @@ export function FlagshipStage({
             )}
 
             {panelTab === "voice" && (
-              <div className="rounded-2xl bg-white p-2.5 text-[#0F172A] shadow-inner">
-                <VoiceCommandAgent />
+              <div
+                className="rounded-2xl p-2.5"
+                style={{
+                  backgroundColor: isLight ? "rgba(255,255,255,0.85)" : "rgba(0,0,0,0.34)",
+                  border: `1px solid ${isLight ? "rgba(15,23,42,0.10)" : "rgba(255,255,255,0.12)"}`,
+                }}
+              >
+                <VoiceCommandAgent compact dark={!isLight} />
               </div>
             )}
           </div>
