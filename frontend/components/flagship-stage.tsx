@@ -1,0 +1,570 @@
+"use client"
+
+import { useCallback, useEffect, useRef, useState } from "react"
+import Link from "next/link"
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion"
+import { ArrowRight, Check, Mic, Play, ScanSearch, Sparkles, Volume2, VolumeX } from "lucide-react"
+import { FLAGSHIP_THEMES, FlagshipTheme, FlagshipThemeId } from "@/lib/flagshipThemes"
+import { VoiceCommandAgent } from "@/components/voice-command-agent"
+import { playStudioVoice, stopStudioVoice } from "@/lib/studioVoice"
+
+type PanelTab = "scan" | "voice" | "stack"
+
+const PARTICLE_SLOTS = [
+  { left: "10%", top: "20%", size: 48, depth: 1.2, rot: -22, delay: 0 },
+  { left: "82%", top: "18%", size: 40, depth: 0.9, rot: 28, delay: 0.8 },
+  { left: "17%", top: "74%", size: 54, depth: 1.1, rot: 14, delay: 1.4 },
+  { left: "80%", top: "73%", size: 46, depth: 1.3, rot: -30, delay: 0.4 },
+  { left: "44%", top: "13%", size: 22, depth: 0.6, rot: 45, delay: 1.9 },
+  { left: "63%", top: "82%", size: 26, depth: 0.7, rot: -16, delay: 1.1 },
+]
+
+function AmbientParticles({ theme }: { theme: FlagshipTheme }) {
+  const isLight = theme.mode === "light"
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden z-[4]" aria-hidden="true">
+      {PARTICLE_SLOTS.map((p, i) => {
+        const commonStyle = {
+          left: p.left,
+          top: p.top,
+          width: `${p.size}px`,
+          height: `${p.size}px`,
+        }
+        return (
+          <motion.div
+            key={`${theme.id}-${i}`}
+            initial={{ opacity: 0, scale: 0.5, y: 16 }}
+            animate={{
+              opacity: isLight ? 0.82 : 0.78,
+              scale: 1,
+              y: [0, i % 2 === 0 ? -14 : 12, 0],
+              rotate: [p.rot, p.rot + (i % 2 === 0 ? 18 : -18), p.rot],
+            }}
+            exit={{ opacity: 0, scale: 0.4 }}
+            transition={{
+              opacity: { duration: 0.45 },
+              scale: { duration: 0.5 },
+              y: { duration: 5.5 + i * 0.7, repeat: Infinity, ease: "easeInOut", delay: p.delay },
+              rotate: { duration: 9 + i * 1.1, repeat: Infinity, ease: "easeInOut", delay: p.delay },
+            }}
+            className="absolute hidden sm:flex items-center justify-center"
+            style={commonStyle}
+          >
+            {theme.particleKind === "torus" && (
+              <span
+                className="block w-full h-full rounded-full"
+                style={{
+                  border: `${Math.max(5, Math.round(p.size * 0.22))}px solid ${theme.accent}`,
+                  boxShadow: `0 0 28px ${theme.accent}66, inset 0 0 10px rgba(0,0,0,0.45)`,
+                  transform: "perspective(200px) rotateX(48deg) rotateY(16deg)",
+                }}
+              />
+            )}
+            {theme.particleKind === "embers" && (
+              <span
+                className="block w-full h-full rounded-full"
+                style={{
+                  background: `radial-gradient(circle at 32% 30%, #FFD5A8 0%, ${theme.accent} 48%, #4C0D00 100%)`,
+                  boxShadow: `0 0 34px ${theme.accent}77`,
+                }}
+              />
+            )}
+            {theme.particleKind === "crystals" && (
+              <span
+                className="block w-[78%] h-[78%]"
+                style={{
+                  background: "linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(165,204,240,0.65) 55%, rgba(110,152,196,0.4) 100%)",
+                  border: "1px solid rgba(255,255,255,0.85)",
+                  clipPath: "polygon(50% 0%, 92% 30%, 75% 100%, 20% 92%, 4% 38%)",
+                  boxShadow: "0 14px 28px rgba(30,64,104,0.18)",
+                }}
+              />
+            )}
+            {theme.particleKind === "petals" && (
+              <span
+                className="block w-[84%] h-[58%] rounded-full"
+                style={{
+                  background: "linear-gradient(135deg, #FFF5F7 0%, #F2BBC9 55%, #C97A90 100%)",
+                  borderRadius: "80% 18% 80% 18%",
+                  boxShadow: "0 10px 24px rgba(157,63,89,0.20)",
+                }}
+              />
+            )}
+            {theme.particleKind === "shards" && (
+              <span
+                className="block w-[72%] h-[92%]"
+                style={{
+                  background: "linear-gradient(145deg, #1F1F23 0%, #09090B 62%, #443714 100%)",
+                  border: `1px solid ${theme.accent}88`,
+                  clipPath: "polygon(50% 0%, 96% 36%, 68% 100%, 10% 78%)",
+                  boxShadow: `0 18px 32px rgba(0,0,0,0.65), 0 0 18px ${theme.accent}33`,
+                }}
+              />
+            )}
+            {theme.particleKind === "stones" && (
+              <span
+                className="block w-[88%] h-[72%]"
+                style={{
+                  background: "linear-gradient(135deg, #2B2958 0%, #12102C 60%, #4E458F 100%)",
+                  border: `1px solid ${theme.accent}55`,
+                  borderRadius: "38% 62% 52% 48% / 56% 42% 58% 44%",
+                  boxShadow: `0 16px 32px rgba(0,0,0,0.55), 0 0 20px ${theme.accent}30`,
+                }}
+              />
+            )}
+          </motion.div>
+        )
+      })}
+    </div>
+  )
+}
+
+export function FlagshipStage({
+  activeId,
+  onSelectTheme,
+}: {
+  activeId: FlagshipThemeId
+  onSelectTheme: (id: FlagshipThemeId) => void
+}) {
+  const theme = FLAGSHIP_THEMES.find((t) => t.id === activeId) || FLAGSHIP_THEMES[0]
+  const isLight = theme.mode === "light"
+
+  const [panelTab, setPanelTab] = useState<PanelTab>("scan")
+  const [speaking, setSpeaking] = useState(false)
+  const stageRef = useRef<HTMLDivElement>(null)
+
+  // Smooth mouse-reactive 3D tilt for the centerpiece Earth globe (desktop)
+  const mx = useMotionValue(0)
+  const my = useMotionValue(0)
+  const springX = useSpring(mx, { stiffness: 120, damping: 20 })
+  const springY = useSpring(my, { stiffness: 120, damping: 20 })
+  const rotateY = useTransform(springX, [-0.5, 0.5], [-12, 12])
+  const rotateX = useTransform(springY, [-0.5, 0.5], [10, -10])
+  const shiftX = useTransform(springX, [-0.5, 0.5], [-14, 14])
+  const shiftY = useTransform(springY, [-0.5, 0.5], [-10, 10])
+
+  const handlePointerMove = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (!stageRef.current) return
+      const r = stageRef.current.getBoundingClientRect()
+      mx.set((e.clientX - r.left) / r.width - 0.5)
+      my.set((e.clientY - r.top) / r.height - 0.5)
+    },
+    [mx, my]
+  )
+
+  const handlePointerLeave = useCallback(() => {
+    mx.set(0)
+    my.set(0)
+  }, [mx, my])
+
+  useEffect(() => {
+    return () => {
+      stopStudioVoice()
+    }
+  }, [])
+
+  function toggleVoiceBrief() {
+    if (speaking) {
+      stopStudioVoice()
+      setSpeaking(false)
+      return
+    }
+    setSpeaking(true)
+    void playStudioVoice({
+      text: `Welcome to RevPilot. Twenty autonomous AI agents connect to your Gmail, scan any website in seconds, reply by voice in ten languages, and help close global revenue — starting at seventy-nine dollars twenty cents per month.`,
+      lang: "en",
+      onStart: () => setSpeaking(true),
+      onEnd: () => setSpeaking(false),
+    })
+  }
+
+  return (
+    <section
+      ref={stageRef}
+      onMouseMove={handlePointerMove}
+      onMouseLeave={handlePointerLeave}
+      className="relative w-full min-h-[calc(100svh-72px)] flex flex-col justify-between overflow-hidden px-4 sm:px-8 pt-4 pb-8 sm:pb-10 transition-colors duration-700"
+      style={{
+        backgroundColor: theme.bgBase,
+        color: isLight ? "#0F172A" : "#FFFFFF",
+      }}
+    >
+      {/* Dynamic radial studio spotlight */}
+      <motion.div
+        key={`glow-${theme.id}`}
+        initial={{ opacity: 0.4 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.65 }}
+        className="pointer-events-none absolute inset-0 z-[1]"
+        style={{ background: theme.bgGlow }}
+        aria-hidden="true"
+      />
+
+      {/* Subtle architectural vignette */}
+      <div
+        className="pointer-events-none absolute inset-0 z-[2]"
+        style={{
+          background: isLight
+            ? "radial-gradient(ellipse at center, transparent 48%, rgba(15,23,42,0.08) 100%)"
+            : "radial-gradient(ellipse at center, transparent 42%, rgba(0,0,0,0.58) 100%)",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Theme-matched floating 3D perimeter objects */}
+      <AnimatePresence mode="wait">
+        <AmbientParticles key={`particles-${theme.id}`} theme={theme} />
+      </AnimatePresence>
+
+      {/* Giant Edge-to-Edge Layered Watermark Wordmark BEHIND the 3D Globe */}
+      <div
+        className="pointer-events-none absolute inset-0 z-[3] flex items-center justify-center overflow-hidden select-none"
+        aria-hidden="true"
+      >
+        <AnimatePresence mode="wait">
+          <motion.span
+            key={`wm-${theme.id}`}
+            initial={{ opacity: 0, scale: 1.08, letterSpacing: "0.28em" }}
+            animate={{ opacity: 1, scale: 1, letterSpacing: "0.14em" }}
+            exit={{ opacity: 0, scale: 0.94, letterSpacing: "0.06em" }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="font-black uppercase leading-none whitespace-nowrap"
+            style={{
+              fontSize: "clamp(4.4rem, 18.5vw, 17.5rem)",
+              color: theme.watermarkColor,
+              fontFamily: "'Inter', 'Plus Jakarta Sans', system-ui, sans-serif",
+            }}
+          >
+            {theme.watermark}
+          </motion.span>
+        </AnimatePresence>
+      </div>
+
+      {/* Main 3-column flagship stage */}
+      <div className="relative z-10 max-w-7xl w-full mx-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center my-auto pt-4 pb-6">
+        {/* LEFT EDITORIAL INFO BLOCK */}
+        <div className="lg:col-span-3 order-2 lg:order-1 text-center lg:text-left space-y-4 px-1">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`info-${theme.id}`}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.32 }}
+              className="space-y-3"
+            >
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em]"
+                style={{
+                  backgroundColor: theme.accentSoft,
+                  color: theme.accentText,
+                  border: `1px solid ${theme.accent}44`,
+                }}
+              >
+                <Sparkles className="w-3 h-3" style={{ color: theme.accent }} />
+                {theme.eyebrow}
+              </span>
+
+              <h1
+                className="font-black uppercase tracking-[-0.03em] leading-[0.98]"
+                style={{ fontSize: "clamp(2.25rem, 4.2vw, 3.65rem)" }}
+              >
+                {theme.title}
+              </h1>
+
+              <p
+                className="text-sm leading-relaxed max-w-xs mx-auto lg:mx-0"
+                style={{ color: isLight ? "#334155" : "rgba(226,232,240,0.82)" }}
+              >
+                {theme.subtitle}
+              </p>
+
+              <p
+                className="text-[11px] font-semibold uppercase tracking-[0.14em]"
+                style={{ color: isLight ? "#475569" : "rgba(203,213,225,0.68)" }}
+              >
+                {theme.specLine}
+              </p>
+
+              <div
+                className="h-px w-full max-w-[210px] mx-auto lg:mx-0"
+                style={{ backgroundColor: isLight ? "rgba(15,23,42,0.14)" : "rgba(255,255,255,0.14)" }}
+              />
+
+              <div className="flex flex-col items-center lg:items-start">
+                <span className="text-3xl sm:text-4xl font-black tracking-tight tabular-nums">
+                  {theme.price}
+                </span>
+                <span
+                  className="text-[11px] font-medium mt-0.5"
+                  style={{ color: isLight ? "#475569" : "rgba(203,213,225,0.72)" }}
+                >
+                  {theme.priceNote}
+                </span>
+              </div>
+
+              <div className="pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                <a
+                  href="#demo-video"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold hover:opacity-80 transition"
+                  style={{ color: theme.accentText }}
+                >
+                  <Play className="w-3.5 h-3.5" style={{ color: theme.accent }} />
+                  <span>Watch 46s Real Demo</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={toggleVoiceBrief}
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold transition"
+                  style={{
+                    backgroundColor: isLight ? "rgba(15,23,42,0.06)" : "rgba(255,255,255,0.08)",
+                    border: `1px solid ${isLight ? "rgba(15,23,42,0.12)" : "rgba(255,255,255,0.14)"}`,
+                    color: isLight ? "#0F172A" : "#E2E8F0",
+                  }}
+                >
+                  {speaking ? (
+                    <VolumeX className="w-3.5 h-3.5" style={{ color: theme.accent }} />
+                  ) : (
+                    <Volume2 className="w-3.5 h-3.5" style={{ color: theme.accent }} />
+                  )}
+                  <span>{speaking ? "Stop Voice" : "Hear Intro"}</span>
+                </button>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* CENTER 3D EARTH GLOBE */}
+        <div
+          className="lg:col-span-6 order-1 lg:order-2 flex items-center justify-center relative"
+          style={{ perspective: "1200px" }}
+        >
+          {/* Ambient pulsing orbital ring */}
+          <div
+            className="pointer-events-none absolute w-[78%] max-w-[460px] aspect-square rounded-full"
+            style={{
+              border: `1px solid ${theme.accent}33`,
+              boxShadow: `0 0 80px ${theme.accent}22`,
+              transform: "rotateX(72deg) rotateZ(-14deg)",
+            }}
+            aria-hidden="true"
+          />
+
+          <motion.div
+            style={{ rotateX, rotateY, x: shiftX, y: shiftY }}
+            className="relative w-[265px] sm:w-[370px] lg:w-[440px] xl:w-[475px] aspect-square flex items-center justify-center"
+          >
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={`globe-${theme.id}`}
+                src={theme.globeImage}
+                alt={`RevPilot ${theme.name} 3D AI sales globe`}
+                initial={{ opacity: 0, scale: 0.84, rotate: -6 }}
+                animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                exit={{ opacity: 0, scale: 1.08, rotate: 6 }}
+                transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
+                className="w-full h-full object-contain select-none pointer-events-none"
+                style={{
+                  filter: isLight
+                    ? "drop-shadow(0 32px 48px rgba(15,23,42,0.18))"
+                    : `drop-shadow(0 34px 60px rgba(0,0,0,0.75)) drop-shadow(0 0 42px ${theme.accent}2A)`,
+                }}
+              />
+            </AnimatePresence>
+          </motion.div>
+        </div>
+
+        {/* RIGHT COMPACT GLASS CONFIGURATOR CARD */}
+        <div className="lg:col-span-3 order-3 w-full max-w-md lg:max-w-none mx-auto">
+          <div
+            className="rounded-3xl p-4 sm:p-5 backdrop-blur-2xl shadow-2xl space-y-4 transition-colors duration-500"
+            style={{
+              backgroundColor: isLight ? "rgba(255,255,255,0.72)" : "rgba(255,255,255,0.055)",
+              border: `1px solid ${isLight ? "rgba(15,23,42,0.12)" : "rgba(255,255,255,0.14)"}`,
+              boxShadow: isLight
+                ? "0 20px 50px rgba(15,23,42,0.10)"
+                : "0 24px 64px rgba(0,0,0,0.52)",
+            }}
+          >
+            {/* Card header */}
+            <div className="flex items-center justify-between gap-2">
+              <span
+                className="text-[10px] font-bold uppercase tracking-[0.2em]"
+                style={{ color: isLight ? "#334155" : "rgba(226,232,240,0.75)" }}
+              >
+                Command Dock
+              </span>
+              <span
+                className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full"
+                style={{
+                  backgroundColor: theme.accentSoft,
+                  color: theme.accentText,
+                }}
+              >
+                <span
+                  className="h-1.5 w-1.5 rounded-full animate-pulse"
+                  style={{ backgroundColor: theme.accent }}
+                />
+                Live
+              </span>
+            </div>
+
+            {/* 2-tab mode toggle */}
+            <div
+              className="grid grid-cols-2 gap-1 p-1 rounded-2xl"
+              style={{
+                backgroundColor: isLight ? "rgba(15,23,42,0.06)" : "rgba(0,0,0,0.34)",
+              }}
+            >
+              {(
+                [
+                  { id: "scan", label: "Site Scan", icon: ScanSearch },
+                  { id: "voice", label: "Ask AI", icon: Mic },
+                ] as const
+              ).map((tab) => {
+                const Icon = tab.icon
+                const active = panelTab === tab.id
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setPanelTab(tab.id)}
+                    className="flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-bold transition"
+                    style={{
+                      backgroundColor: active
+                        ? isLight
+                          ? "#0F172A"
+                          : "#FFFFFF"
+                        : "transparent",
+                      color: active
+                        ? isLight
+                          ? "#FFFFFF"
+                          : "#09090B"
+                        : isLight
+                        ? "#334155"
+                        : "rgba(226,232,240,0.72)",
+                    }}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    <span>{tab.label}</span>
+                  </button>
+                )
+              })}
+            </div>
+
+            {panelTab === "scan" && (
+              <div className="space-y-3.5">
+                <ul className="space-y-2 text-xs">
+                  {theme.highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-2"
+                      style={{ color: isLight ? "#1E293B" : "rgba(241,245,249,0.88)" }}
+                    >
+                      <Check className="w-3.5 h-3.5 shrink-0" style={{ color: theme.accent }} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <Link
+                  href={theme.ctaHref}
+                  className="btn-sheen w-full inline-flex items-center justify-center gap-2 rounded-2xl py-3 px-4 text-xs sm:text-sm font-bold transition hover:brightness-110 shadow-lg"
+                  style={{
+                    backgroundColor: theme.accent,
+                    color: isLight ? "#FFFFFF" : "#09090B",
+                  }}
+                >
+                  <span>{theme.ctaLabel}</span>
+                </Link>
+
+                <div className="flex items-center justify-between text-[11px] pt-0.5">
+                  <Link
+                    href="/#one-prompt"
+                    className="font-semibold hover:underline"
+                    style={{ color: isLight ? "#334155" : "rgba(226,232,240,0.78)" }}
+                  >
+                    1-Prompt Builder
+                  </Link>
+                  <Link
+                    href="/#pricing"
+                    className="inline-flex items-center gap-1 font-semibold hover:underline"
+                    style={{ color: theme.accentText }}
+                  >
+                    <span>All Plans</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </Link>
+                </div>
+              </div>
+            )}
+
+            {panelTab === "voice" && (
+              <div className="rounded-2xl bg-white p-2.5 text-[#0F172A] shadow-inner">
+                <VoiceCommandAgent />
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* BOTTOM SIGNATURE 6-COLORWAY SWATCH DOCK */}
+      <div className="relative z-20 flex flex-col items-center gap-2.5 pt-2">
+        <div
+          className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full px-2.5 py-2 backdrop-blur-xl transition-colors duration-500"
+          style={{
+            backgroundColor: isLight ? "rgba(255,255,255,0.68)" : "rgba(255,255,255,0.07)",
+            border: `1px solid ${isLight ? "rgba(15,23,42,0.12)" : "rgba(255,255,255,0.16)"}`,
+            boxShadow: isLight
+              ? "0 12px 32px rgba(15,23,42,0.10)"
+              : "0 14px 40px rgba(0,0,0,0.55)",
+          }}
+          role="tablist"
+          aria-label="Choose RevPilot flagship theme"
+        >
+          {FLAGSHIP_THEMES.map((item) => {
+            const active = item.id === theme.id
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-label={`Switch to ${item.name} theme`}
+                title={item.name}
+                onClick={() => onSelectTheme(item.id)}
+                className={`relative h-9 w-9 sm:h-10 sm:w-10 rounded-full p-0.5 transition-all duration-300 ${
+                  active ? "scale-110" : "opacity-75 hover:opacity-100 hover:scale-105"
+                }`}
+                style={{
+                  background: active
+                    ? `linear-gradient(135deg, ${item.accent}, ${item.mode === "light" ? "#FFFFFF" : "#18181B"})`
+                    : "transparent",
+                  boxShadow: active ? `0 0 18px ${item.accent}88` : "none",
+                }}
+              >
+                <span
+                  className="flex h-full w-full items-center justify-center rounded-full overflow-hidden"
+                  style={{ backgroundColor: item.bgBase }}
+                >
+                  <img
+                    src={item.thumbImage}
+                    alt={item.name}
+                    className="h-[88%] w-[88%] object-contain"
+                  />
+                </span>
+              </button>
+            )
+          })}
+        </div>
+
+        <p
+          className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em]"
+          style={{ color: isLight ? "rgba(15,23,42,0.62)" : "rgba(255,255,255,0.56)" }}
+        >
+          {theme.name} · Tap any globe to switch theme
+        </p>
+      </div>
+    </section>
+  )
+}

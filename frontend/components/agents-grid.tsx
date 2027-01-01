@@ -175,15 +175,15 @@ export function AgentsGrid() {
     <section id="workforce" className="below-fold-perf relative z-10 px-5 py-20 scroll-mt-20">
       <div className="max-w-5xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-6">
-          <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0284C7] mb-2">
-            <Sparkles className="w-3.5 h-3.5 crown-float text-[#10B981]" />
+          <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-amber-300 mb-2">
+            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
             20 Connected AI Agents
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-[#061426]">
+          <h2 className="text-3xl sm:text-4xl font-bold text-white">
             Global sales captured by 20 synced AI agents.
           </h2>
-          <p className="text-xs sm:text-sm text-[#475569] mt-2">
-            Illustrative worldwide view — hundreds of glowing cyan &amp; emerald neural threads connect all 20 AI agents straight into global buyers.
+          <p className="text-xs sm:text-sm text-slate-300 mt-2">
+            Illustrative worldwide view — glowing neural threads connect all 20 AI roles straight into global buyers.
           </p>
         </div>
 
@@ -244,8 +244,8 @@ export function AgentsGrid() {
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
-            <h3 className="text-2xl font-bold text-[#061426]">Spotlight AI Agents</h3>
-            <p className="text-xs text-[#475569] mt-0.5">Showing {list.length} of {filtered.length} roles — pick a category or expand all 20.</p>
+            <h3 className="text-2xl font-bold text-white">Spotlight AI Agents</h3>
+            <p className="text-xs text-slate-300 mt-0.5">Showing {list.length} of {filtered.length} roles — pick a category or expand all 20.</p>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {CATEGORIES.map((cat) => (
@@ -258,8 +258,8 @@ export function AgentsGrid() {
                 }}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
                   selected === cat
-                    ? "bg-gradient-to-r from-[#0284C7] to-[#10B981] text-white shadow-md btn-sheen"
-                    : "bg-white text-[#334155] border border-cyan-200 hover:border-emerald-400"
+                    ? "bg-amber-300 text-[#09090B] shadow-md"
+                    : "bg-white/[0.06] text-slate-200 border border-white/15 hover:border-amber-300/60"
                 }`}
               >
                 {cat === "All" ? "All (20)" : cat}
@@ -326,7 +326,7 @@ export function AgentsGrid() {
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="px-6 py-2.5 rounded-full bg-white border border-cyan-300 text-[#061426] text-xs font-bold shadow-sm hover:bg-cyan-50 transition"
+              className="px-6 py-2.5 rounded-full bg-white text-[#09090B] text-xs font-bold shadow-md hover:bg-amber-200 transition"
             >
               {showAll ? "Show Top 4 Spotlight Agents ↑" : "Browse All 20 AI Agents ↓"}
             </button>

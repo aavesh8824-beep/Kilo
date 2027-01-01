@@ -1,38 +1,32 @@
 import Link from "next/link"
 import type { Metadata } from "next"
-import { Navigation } from "@/components/navigation"
 
 export const metadata: Metadata = {
   alternates: {
     canonical: "https://revpilothq.pages.dev/",
   },
 }
-import { SleekoStage } from "@/components/sleeko-stage"
+import { FlagshipHeroShell } from "@/components/flagship-home-client"
 import { CinematicStory } from "@/components/cinematic-story"
 import { AgentsGrid } from "@/components/agents-grid"
 import { Pricing } from "@/components/pricing"
 import { GrowthLogo } from "@/components/growth-logo"
-import { CinematicBgCanvas } from "@/components/cinematic-bg-canvas"
 import { LogoIntroSplash } from "@/components/logo-intro-splash"
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[#F0F9FF] text-[#0B192C]">
+    <main className="min-h-screen bg-[#070709] text-white">
       <LogoIntroSplash />
-      {/* Signature black -> royal purple -> neon lilac -> lavender-white showcase wrapper with rich cinematic FX */}
-      <div className="sleeko-canvas">
-        <Navigation />
-        <SleekoStage />
-      </div>
+      {/* Flagship 3D Multi-Theme Earth Globe Stage (6-theme switcher dock: dark & light modes) */}
+      <FlagshipHeroShell />
 
-      {/* Full-depth cinematic animated background (robots, circuits, data packets & growth bars) */}
-      <div className="relative overflow-hidden bg-gradient-to-b from-[#F0F9FF] via-white to-[#ECFDF5]">
-        <CinematicBgCanvas />
+      {/* Sleek obsidian editorial gallery — zero robotic clip-art */}
+      <div className="relative overflow-hidden bg-gradient-to-b from-[#070709] via-[#0B0B10] to-[#070709] border-t border-white/10">
         <div className="relative z-10">
-          {/* Scroll-revealed cinematic workflow pipeline, ROI comparison & security stack */}
+          {/* Workflow pipeline, 46s demo video, ROI comparison & security stack */}
           <CinematicStory />
 
-          {/* Diagonal crossing agent marquee + opposing diagonal sliding rows */}
+          {/* Live globe, verified Scan->Score->Draft output, 1-Prompt Builder & 20 AI Agents */}
           <AgentsGrid />
 
           {/* Complete USD pricing: 20% promo, regular monthly, annual, 4 FREE bonuses & Membership Club */}
@@ -40,7 +34,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      <footer className="bg-[#030812] text-cyan-50 px-5 pt-14 pb-24 border-t border-cyan-500/20">
+      <footer className="bg-[#050507] text-slate-200 px-5 pt-14 pb-24 border-t border-white/10">
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 text-xs">
           <div className="md:col-span-2 space-y-3">
             <GrowthLogo size={28} />

@@ -382,7 +382,7 @@ export function Pricing() {
   }, [])
 
   return (
-    <section id="pricing" className="below-fold-perf relative z-10 px-5 py-20 scroll-mt-20 bg-white/80 border-t border-cyan-100">
+    <section id="pricing" className="below-fold-perf relative z-10 px-5 py-20 scroll-mt-20 bg-[#F8FAFC] text-[#09090B] border-t border-white/10">
       <div className="max-w-5xl mx-auto">
         {/* Limited-Time Sale Banner */}
         <motion.div
