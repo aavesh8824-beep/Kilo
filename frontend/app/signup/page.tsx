@@ -88,7 +88,7 @@ function SignupForm() {
 
   return (
     <div className="auth-card-enter cine-laser-violet w-full max-w-md !rounded-[26px]">
-      <div className="relative overflow-hidden rounded-[24px] bg-[#120726]/95 border border-white/15 p-8 text-white shadow-2xl">
+      <div className="relative overflow-hidden rounded-[24px] bg-[#0E0E11]/95 border border-[#D4AF37]/25 p-8 text-white shadow-2xl">
       <span className="agent-signal-rail" aria-hidden="true" />
       <div className="inline-block text-xs font-semibold uppercase tracking-wider text-amber-300 mb-2">
         Selected Plan: {planDisplayLabel}
@@ -224,7 +224,7 @@ function SignupForm() {
 export default function SignupPage() {
   return (
     <main className="min-h-screen bg-obsidian flex flex-col">
-      <Navigation />
+      <Navigation tone="dark" />
       <div className="flex-1 flex items-center justify-center px-6 pt-8 pb-10">
         <Suspense fallback={<LoadingPanel title="Opening Sign Up..." subtitle="Preparing your AI workspace" />}>
           <SignupForm />

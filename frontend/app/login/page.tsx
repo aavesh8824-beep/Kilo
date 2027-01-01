@@ -57,7 +57,7 @@ function LoginForm() {
 
   return (
     <div className="auth-card-enter cine-laser-violet w-full max-w-md !rounded-[26px]">
-      <div className="relative overflow-hidden rounded-[24px] bg-[#120726]/95 border border-white/15 p-8 text-white shadow-2xl">
+      <div className="relative overflow-hidden rounded-[24px] bg-[#0E0E11]/95 border border-[#D4AF37]/25 p-8 text-white shadow-2xl">
       <span className="agent-signal-rail" aria-hidden="true" />
       <h1 className="text-3xl font-bold mb-2">Welcome back</h1>
       <p className="text-zinc-300 text-sm mb-6">
@@ -159,7 +159,7 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <main className="min-h-screen bg-obsidian flex flex-col">
-      <Navigation />
+      <Navigation tone="dark" />
       <div className="flex-1 flex items-center justify-center px-6 pt-16 pb-12">
         <Suspense fallback={<LoadingPanel title="Opening Sign In..." subtitle="Preparing secure login" />}>
           <LoginForm />

@@ -397,7 +397,7 @@ export function Pricing() {
               <Flame className="w-4 h-4 text-amber-300 crown-float" />
             </span>
             <span>
-              Launch Sale: <span className="text-amber-200 font-bold">20% OFF</span> first 2 months — Small Business starts at <strong className="text-emerald-200">$79.20/mo</strong> (7-day refund guarantee)!
+              Launch Sale: <span className="text-amber-300 font-bold">20% OFF</span> first 2 months — Small Business starts at <strong className="text-white">$79.20/mo</strong> (7-day refund guarantee)!
             </span>
           </div>
           <span className="inline-flex items-center gap-1 rounded-full bg-white/15 border border-white/25 px-3 py-1 text-[11px] font-bold uppercase tracking-wide shrink-0">
@@ -419,7 +419,7 @@ export function Pricing() {
 
           <div className="flex flex-wrap gap-2">
             {/* Business Size Switcher */}
-            <div className="inline-flex rounded-full bg-emerald-50 border border-emerald-200 p-1 gap-1">
+            <div className="inline-flex rounded-full bg-zinc-100 border border-zinc-300 p-1 gap-1">
               {[
                 { id: "small", label: "Small Biz" },
                 { id: "big", label: "Big Biz" },
@@ -430,7 +430,7 @@ export function Pricing() {
                   type="button"
                   onClick={() => setSegment(tab.id as "all" | "small" | "big")}
                   className={`px-3 py-1.5 rounded-full text-xs font-bold transition ${
-                    segment === tab.id ? "bg-emerald-700 text-white shadow-sm" : "text-emerald-900 hover:bg-emerald-100"
+                    segment === tab.id ? "bg-[#09090B] text-white shadow-sm" : "text-zinc-700 hover:bg-zinc-200"
                   }`}
                 >
                   {tab.label}
@@ -465,15 +465,15 @@ export function Pricing() {
           <div className="mb-12">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div className="inline-flex items-center gap-2">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-zinc-900 text-amber-300">
                   <Store className="w-4 h-4" />
                 </span>
                 <div>
-                  <h3 className="text-lg font-extrabold text-[#111113]">Small Business Pricing</h3>
-                  <p className="text-xs text-[#4B5563]">Affordable short pricing &amp; focused AI access (1–3 agents) for solo shops, clinics &amp; local businesses.</p>
+                  <h3 className="text-lg font-extrabold text-[#09090B]">Small Business Pricing</h3>
+                  <p className="text-xs text-zinc-600">Affordable short pricing &amp; focused AI access (1–3 agents) for solo shops, clinics &amp; local businesses.</p>
                 </div>
               </div>
-              <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[10px] font-bold uppercase text-emerald-800">
+              <span className="rounded-full bg-zinc-100 border border-zinc-300 px-3 py-1 text-[10px] font-bold uppercase text-zinc-800">
                 {cycle === "promo"
                   ? "$79.20 – $479.20 / mo promo"
                   : cycle === "monthly"

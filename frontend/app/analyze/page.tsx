@@ -86,7 +86,7 @@ export default function AnalyzePage() {
 
   return (
     <main className="min-h-screen bg-obsidian text-white flex flex-col">
-      <Navigation />
+      <Navigation tone="dark" />
       <div className="max-w-4xl w-full mx-auto px-6 pt-12 sm:pt-20 pb-16">
         <h1 className="text-4xl font-bold mb-3">Website Intelligence</h1>
         <p className="text-gray-400 mb-5">

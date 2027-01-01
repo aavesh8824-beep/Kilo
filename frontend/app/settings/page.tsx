@@ -314,7 +314,7 @@ export default function SettingsPage() {
 
   return (
     <main className="min-h-screen bg-obsidian text-white">
-      <Navigation />
+      <Navigation tone="dark" />
       <div className="max-w-5xl mx-auto px-6 pt-28 pb-16 space-y-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
