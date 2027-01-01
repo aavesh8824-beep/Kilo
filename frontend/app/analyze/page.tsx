@@ -86,7 +86,7 @@ export default function AnalyzePage() {
 
   return (
     <main className="min-h-screen bg-obsidian text-white flex flex-col">
-      <Navigation />
+      <Navigation tone="dark" />
       <div className="max-w-4xl w-full mx-auto px-6 pt-12 sm:pt-20 pb-16">
         <h1 className="text-4xl font-bold mb-3">Website Intelligence</h1>
         <p className="text-gray-400 mb-5">
@@ -106,7 +106,7 @@ export default function AnalyzePage() {
             </Link>
           </div>
         ) : (
-          <div className="mb-6 rounded-xl border border-cyan-400/25 bg-cyan-500/10 px-4 py-3 text-xs sm:text-sm text-cyan-100 flex flex-wrap items-center justify-between gap-3">
+          <div className="mb-6 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-3 text-xs sm:text-sm text-cyan-100 flex flex-wrap items-center justify-between gap-3">
             <span>
               <strong>No login needed!</strong> Paste any website below for a free live preview scan (5/hr). Sign in free anytime for the full unlimited AI audit.
             </span>
@@ -126,12 +126,12 @@ export default function AnalyzePage() {
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder="https://example.com"
-            className="flex-1 rounded-lg bg-white/5 border border-white/10 px-4 py-3 text-white focus:outline-none focus:border-purple-400"
+            className="flex-1 rounded-lg bg-white/5 border border-white/10 px-4 py-3 text-white focus:outline-none focus:border-amber-300"
           />
           <button
             type="submit"
             disabled={loading}
-            className="px-6 py-3 rounded-lg bg-gradient-to-r from-[#6D28D9] to-[#9333EA] text-white font-semibold hover:opacity-90 transition disabled:opacity-50"
+            className="px-6 py-3 rounded-lg bg-gradient-to-r from-[#9A7418] to-[#D4AF37] text-white font-semibold hover:opacity-90 transition disabled:opacity-50"
           >
             {loading ? "Analyzing..." : "Analyze Website"}
           </button>
@@ -147,7 +147,7 @@ export default function AnalyzePage() {
         {error && (
           <div className="glass rounded-xl border border-red-500/40 bg-red-500/10 p-5 text-sm text-red-200 mb-6 flex flex-col gap-3">
             <span>{error}</span>
-            <Link href="/login" className="text-purple-200 hover:underline w-fit">
+            <Link href="/login" className="text-zinc-200 hover:underline w-fit">
               Go to Sign In →
             </Link>
           </div>
@@ -159,16 +159,16 @@ export default function AnalyzePage() {
               <div className="cine-laser-violet !rounded-[18px]">
               <div className="h-full rounded-[16px] bg-gradient-to-br from-[#231047] via-[#170A32] to-[#110824] p-6 space-y-2">
                 <h2 className="text-lg font-semibold mb-2 text-fuchsia-200 inline-flex items-center gap-2">
-                  <Globe className="w-4 h-4 text-purple-300" />
+                  <Globe className="w-4 h-4 text-amber-200" />
                   Overview
                 </h2>
-                <p className="text-sm text-purple-100/90">
-                  <span className="text-purple-300/75">Business:</span>{" "}
+                <p className="text-sm text-zinc-200">
+                  <span className="text-amber-200/75">Business:</span>{" "}
                   <strong className="text-white">{result.business_name || "Unknown"}</strong>
                 </p>
                 <div className="flex flex-wrap items-center gap-2 pt-0.5">
                   {result.platform && (
-                    <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/35 text-cyan-100 font-medium">
+                    <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-zinc-1000/20 border border-amber-300/30 text-cyan-100 font-medium">
                       Platform: {result.platform}
                     </span>
                   )}
@@ -182,12 +182,12 @@ export default function AnalyzePage() {
                     {result.ai_powered ? "AI-Deep Audit" : "Live Storefront Scan"}
                   </span>
                 </div>
-                <p className="text-sm text-purple-100/90">
-                  <span className="text-purple-300/75">Discovered pages:</span>{" "}
+                <p className="text-sm text-zinc-200">
+                  <span className="text-amber-200/75">Discovered pages:</span>{" "}
                   {result.page_count}
                 </p>
-                <p className="text-sm text-purple-100/90">
-                  <span className="text-purple-300/75">CTAs found:</span>{" "}
+                <p className="text-sm text-zinc-200">
+                  <span className="text-amber-200/75">CTAs found:</span>{" "}
                   <strong className={result.ctas.length > 0 ? "text-emerald-300" : "text-rose-300"}>
                     {result.ctas.length}
                   </strong>
@@ -267,20 +267,20 @@ export default function AnalyzePage() {
             </div>
 
             {result.deep_audit && (
-              <div className="glass rounded-2xl p-6 space-y-5 border border-cyan-400/30">
+              <div className="glass rounded-2xl p-6 space-y-5 border border-white/15">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
                       Deep Conversion &amp; Trust Audit
                     </span>
                     <h2 className="text-xl font-bold text-white mt-0.5">
                       Site Readiness Score
                     </h2>
                   </div>
-                  <div className="rounded-2xl bg-cyan-500/15 border border-cyan-400/40 px-5 py-2 text-center">
+                  <div className="rounded-2xl bg-amber-400/12 border border-amber-300/35 px-5 py-2 text-center">
                     <div className="text-3xl font-extrabold text-white">
                       {result.deep_audit.overall_score}
-                      <span className="text-sm font-semibold text-cyan-200"> / 100</span>
+                      <span className="text-sm font-semibold text-amber-200"> / 100</span>
                     </div>
                   </div>
                 </div>
@@ -356,7 +356,7 @@ export default function AnalyzePage() {
               <div className="glass rounded-2xl p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {result.products.length > 0 && (
                   <div>
-                    <h3 className="text-sm font-semibold text-purple-200 mb-2">Products Detected</h3>
+                    <h3 className="text-sm font-semibold text-zinc-200 mb-2">Products Detected</h3>
                     <div className="flex flex-wrap gap-1.5">
                       {result.products.slice(0, 12).map((p, i) => (
                         <span key={i} className="text-xs px-2.5 py-1 rounded-full bg-white/10 text-gray-100">
@@ -368,7 +368,7 @@ export default function AnalyzePage() {
                 )}
                 {result.services.length > 0 && (
                   <div>
-                    <h3 className="text-sm font-semibold text-purple-200 mb-2">Services Detected</h3>
+                    <h3 className="text-sm font-semibold text-zinc-200 mb-2">Services Detected</h3>
                     <div className="flex flex-wrap gap-1.5">
                       {result.services.slice(0, 12).map((s, i) => (
                         <span key={i} className="text-xs px-2.5 py-1 rounded-full bg-white/10 text-gray-100">
@@ -381,8 +381,8 @@ export default function AnalyzePage() {
               </div>
             )}
 
-            <div className="glass rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 border border-cyan-400/35">
-              <div className="flex items-center gap-2.5 text-sm text-cyan-50">
+            <div className="glass rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 border border-amber-300/30">
+              <div className="flex items-center gap-2.5 text-sm text-zinc-100">
                 <Sparkles className="w-4 h-4 text-emerald-300 shrink-0" />
                 {result.teaser ? (
                   <span>
@@ -398,7 +398,7 @@ export default function AnalyzePage() {
               </div>
               <Link
                 href={result.teaser ? "/signup?plan=micro" : "/dashboard"}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#10B981] text-white text-xs font-bold hover:brightness-105 transition"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#09090B] via-[#1C1917] to-[#292524] text-white text-xs font-bold hover:brightness-105 transition"
               >
                 <span>{result.teaser ? "Unlock Full Free Report" : "Open Autopilot Dashboard"}</span>
                 <ArrowRight className="w-3.5 h-3.5" />

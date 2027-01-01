@@ -1,38 +1,32 @@
 import Link from "next/link"
 import type { Metadata } from "next"
-import { Navigation } from "@/components/navigation"
 
 export const metadata: Metadata = {
   alternates: {
     canonical: "https://revpilothq.pages.dev/",
   },
 }
-import { SleekoStage } from "@/components/sleeko-stage"
+import { FlagshipHeroShell } from "@/components/flagship-home-client"
 import { CinematicStory } from "@/components/cinematic-story"
 import { AgentsGrid } from "@/components/agents-grid"
 import { Pricing } from "@/components/pricing"
 import { GrowthLogo } from "@/components/growth-logo"
-import { CinematicBgCanvas } from "@/components/cinematic-bg-canvas"
 import { LogoIntroSplash } from "@/components/logo-intro-splash"
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[#F0F9FF] text-[#0B192C]">
+    <main className="min-h-screen bg-[#070709] text-white">
       <LogoIntroSplash />
-      {/* Signature black -> royal purple -> neon lilac -> lavender-white showcase wrapper with rich cinematic FX */}
-      <div className="sleeko-canvas">
-        <Navigation />
-        <SleekoStage />
-      </div>
+      {/* Flagship 3D Multi-Theme Earth Globe Stage (6-theme switcher dock: dark & light modes) */}
+      <FlagshipHeroShell />
 
-      {/* Full-depth cinematic animated background (robots, circuits, data packets & growth bars) */}
-      <div className="relative overflow-hidden bg-gradient-to-b from-[#F0F9FF] via-white to-[#ECFDF5]">
-        <CinematicBgCanvas />
+      {/* Sleek obsidian editorial gallery — zero robotic clip-art */}
+      <div className="relative overflow-hidden bg-gradient-to-b from-[#070709] via-[#0B0B10] to-[#070709] border-t border-white/10">
         <div className="relative z-10">
-          {/* Scroll-revealed cinematic workflow pipeline, ROI comparison & security stack */}
+          {/* Workflow pipeline, 46s demo video, ROI comparison & security stack */}
           <CinematicStory />
 
-          {/* Diagonal crossing agent marquee + opposing diagonal sliding rows */}
+          {/* Live globe, verified Scan->Score->Draft output, 1-Prompt Builder & 20 AI Agents */}
           <AgentsGrid />
 
           {/* Complete USD pricing: 20% promo, regular monthly, annual, 4 FREE bonuses & Membership Club */}
@@ -40,26 +34,26 @@ export default function HomePage() {
         </div>
       </div>
 
-      <footer className="bg-[#030812] text-cyan-50 px-5 pt-14 pb-24 border-t border-cyan-500/20">
+      <footer className="bg-[#050507] text-slate-200 px-5 pt-14 pb-24 border-t border-white/10">
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 text-xs">
           <div className="md:col-span-2 space-y-3">
             <GrowthLogo size={28} />
-            <p className="text-purple-200/80 max-w-sm leading-relaxed">
+            <p className="text-zinc-300 max-w-sm leading-relaxed">
               Autonomous AI Workforce with 20 specialized agents, voice intro & commands, Gmail OAuth sending, installable PWA app, and USD-only pricing.
             </p>
             <div className="flex flex-wrap gap-2 pt-1 text-[10px] font-semibold">
-              <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-purple-100">PWA Ready</span>
-              <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-purple-100">10 Languages (RTL)</span>
-              <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-purple-100">Google Sign-In</span>
-              <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-purple-100">USD Billing</span>
-              <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-purple-100">Gmail OAuth</span>
+              <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-zinc-100">PWA Ready</span>
+              <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-zinc-100">10 Languages (RTL)</span>
+              <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-zinc-100">Google Sign-In</span>
+              <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-zinc-100">USD Billing</span>
+              <span className="rounded-full bg-white/10 border border-white/15 px-2.5 py-1 text-zinc-100">Gmail OAuth</span>
             </div>
-            <div className="text-[11px] text-purple-200/85 space-y-1 pt-1">
+            <div className="text-[11px] text-zinc-300 space-y-1 pt-1">
               <p><strong className="text-white">Built by:</strong> Aavesh Khan · Independent Founder Project (Jodhpur, Rajasthan, India)</p>
               <p><strong className="text-white">Support Window:</strong> Replies within 24–48 hrs IST · <strong className="text-white">Billing:</strong> PayPal USD · 7-day refund guarantee</p>
               <p>
                 <strong className="text-white">Live API Health:</strong>{" "}
-                <a href="https://growthai-backend-49mp.onrender.com/health" target="_blank" rel="noopener noreferrer" className="underline text-cyan-300 hover:text-white">
+                <a href="https://growthai-backend-49mp.onrender.com/health" target="_blank" rel="noopener noreferrer" className="underline text-amber-300 hover:text-white">
                   status/health check
                 </a>
               </p>
@@ -67,7 +61,7 @@ export default function HomePage() {
             <div className="pt-2 flex flex-wrap items-center gap-2.5">
               <a
                 href="mailto:supportrevpilot@gmail.com?subject=RevPilot%20Inquiry"
-                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0284C7] to-[#10B981] px-4 py-2 text-xs font-bold text-white shadow-md hover:brightness-110 transition"
+                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#09090B] to-[#27272A] px-4 py-2 text-xs font-bold text-white shadow-md hover:brightness-110 transition"
               >
                 Email Support: supportrevpilot@gmail.com
               </a>
@@ -84,7 +78,7 @@ export default function HomePage() {
 
           <div className="space-y-2.5">
             <h4 className="font-bold text-white uppercase tracking-wider text-[11px]">Product</h4>
-            <div className="flex flex-col gap-2 text-purple-200/85">
+            <div className="flex flex-col gap-2 text-zinc-300">
               <Link href="/#workforce" className="hover:text-white transition">20 AI Agents</Link>
               <Link href="/#pricing" className="hover:text-white transition">Pricing & Annual USD</Link>
               <Link href="/analyze" className="hover:text-white transition">Website Analyzer</Link>
@@ -97,7 +91,7 @@ export default function HomePage() {
 
           <div className="space-y-2.5">
             <h4 className="font-bold text-white uppercase tracking-wider text-[11px]">Account</h4>
-            <div className="flex flex-col gap-2 text-purple-200/85">
+            <div className="flex flex-col gap-2 text-zinc-300">
               <Link href="/billing" className="hover:text-white transition">Billing & Checkout</Link>
               <Link href="/settings" className="hover:text-white transition">Security & Gmail Settings</Link>
               <Link href="/login" className="hover:text-white transition">Sign In</Link>
@@ -108,7 +102,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="max-w-5xl mx-auto mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-purple-300/75">
+        <div className="max-w-5xl mx-auto mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-amber-200/75">
           <span>© 2026 RevPilot. All rights reserved.</span>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/privacy" className="hover:text-white transition">Privacy</Link>
