@@ -163,8 +163,8 @@ export function FloatingVoiceAgent() {
   return (
     <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-[60]">
       {open ? (
-        <div className="w-[330px] sm:w-[360px] rounded-3xl bg-[#0F0820] border border-purple-400/45 shadow-[0_24px_70px_rgba(0,0,0,0.75)] overflow-hidden text-white flex flex-col">
-          <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-[#5B21B6] to-[#9333EA] border-b border-purple-300/20">
+        <div className="w-[330px] sm:w-[360px] rounded-3xl bg-zinc-950 border border-zinc-800 shadow-[0_24px_70px_rgba(9,9,11,0.45)] overflow-hidden text-white flex flex-col">
+          <div className="flex items-center justify-between px-4 py-3 bg-zinc-900 border-b border-zinc-800">
             <div className="flex items-center gap-2">
               <Mic className="w-4 h-4 text-white" />
               <span className="text-sm font-bold">
@@ -275,7 +275,7 @@ export function FloatingVoiceAgent() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open Voice AI"
-          className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-gradient-to-r from-[#5B21B6] via-[#7C3AED] to-[#C026D3] h-11 w-11 sm:h-auto sm:w-auto justify-center sm:px-4 sm:py-3 text-xs font-bold text-white shadow-[0_14px_38px_rgba(124,58,237,0.52)] border border-purple-200/40 hover:scale-105 transition"
+          className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-zinc-950 h-11 w-11 sm:h-auto sm:w-auto justify-center sm:px-4 sm:py-3 text-xs font-bold text-white shadow-[0_14px_38px_rgba(9,9,11,0.28)] border border-zinc-800 hover:bg-indigo-600 hover:border-indigo-500 hover:scale-105 transition"
         >
           <MessageSquare className="w-4 h-4 shrink-0" />
           <span className="hidden sm:inline">Voice AI</span>

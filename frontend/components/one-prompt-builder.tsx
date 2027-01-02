@@ -147,7 +147,7 @@ export function OnePromptBuilder({
       <div className="rounded-[24px] bg-gradient-to-br from-[#FFFFFF] via-[#FAF9F6] to-[#F5F3EE] p-5 sm:p-7 text-[#111113]">
         <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
           <div className="space-y-1 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 border border-zinc-300 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#5B21B6]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 border border-zinc-200 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-indigo-700">
               <Wand2 className="w-3.5 h-3.5 text-[#D4AF37]" />
               1-Prompt AI Team Builder
             </span>
@@ -175,7 +175,7 @@ export function OnePromptBuilder({
                 setPrompt(ex.prompt)
                 setErr(null)
               }}
-              className="rounded-full border border-purple-200 bg-white px-3 py-1 text-[11px] font-semibold text-[#5B21B6] hover:bg-zinc-100 hover:border-[#111113] transition"
+              className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-[11px] font-semibold text-zinc-800 hover:bg-zinc-100 hover:border-zinc-400 transition"
             >
               {ex.label}
             </button>
@@ -188,7 +188,7 @@ export function OnePromptBuilder({
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="Example: Local clinic in Jaipur — reply to leads, send WhatsApp reminders, and book calls."
-            className="w-full min-h-[104px] sm:min-h-[88px] rounded-2xl bg-white border border-zinc-300 px-4 py-3 text-sm text-[#111113] placeholder:text-[#64748B] focus:outline-none focus:border-[#111113] focus:ring-2 focus:ring-amber-200"
+            className="w-full min-h-[104px] sm:min-h-[88px] rounded-2xl bg-white border border-zinc-300 px-4 py-3 text-sm text-[#111113] placeholder:text-[#64748B] focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
           />
           <div className="flex flex-col sm:flex-row gap-2.5">
             <div className="relative flex-1">
@@ -198,13 +198,13 @@ export function OnePromptBuilder({
                 value={websiteUrl}
                 onChange={(e) => setWebsiteUrl(e.target.value)}
                 placeholder="Optional: https://yourwebsite.com"
-                className="w-full rounded-xl bg-white border border-zinc-300 pl-10 pr-3.5 py-2.5 text-sm text-[#111113] placeholder:text-[#64748B] focus:outline-none focus:border-[#111113] focus:ring-2 focus:ring-amber-200"
+                className="w-full rounded-xl bg-white border border-zinc-300 pl-10 pr-3.5 py-2.5 text-sm text-[#111113] placeholder:text-[#64748B] focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
               />
             </div>
             <button
               type="submit"
               disabled={busy}
-              className="btn-sheen shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6D28D9] via-[#7C3AED] to-[#C026D3] px-6 py-2.5 text-sm font-bold text-white shadow-md hover:brightness-105 transition disabled:opacity-65"
+              className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-zinc-950 px-6 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-indigo-600 transition disabled:opacity-65"
             >
               <Sparkles className="w-4 h-4" />
               <span>{busy ? "Building AI Team..." : "Build My AI Team"}</span>
@@ -219,7 +219,7 @@ export function OnePromptBuilder({
         )}
 
         {result && planMeta && (
-          <div className="mt-5 rounded-2xl border border-purple-200 bg-white p-5 space-y-4 shadow-sm">
+          <div className="mt-5 rounded-2xl border border-zinc-200 bg-white p-5 space-y-4 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-zinc-200">
               <div>
                 <div className="text-[11px] font-bold uppercase tracking-wider text-[#111113]">

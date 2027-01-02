@@ -721,10 +721,10 @@ a, button {
 }
 
 .banner-shimmer {
-  background: linear-gradient(120deg, #1E0A5E, #6D28D9, #9333EA, #4C1D95, #1E0A5E);
-  border: 1px solid rgba(196, 181, 253, 0.38);
+  background: linear-gradient(120deg, #09090B, #18181B, #1E1B4B, #18181B, #09090B);
+  border: 1px solid rgba(99, 102, 241, 0.25);
   background-size: 260% 260%;
-  animation: bannerFlow 3.4s ease infinite;
+  animation: bannerFlow 4.2s ease infinite;
 }
 
 .crown-float {

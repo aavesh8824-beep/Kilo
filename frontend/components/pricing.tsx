@@ -184,51 +184,29 @@ function PlanCard({
 
   const cardTheme = isSmall
     ? plan.popular
-      ? "bg-gradient-to-br from-[#064E3B] via-[#047857] to-[#0F766E] text-white border-emerald-300/70 shadow-[0_20px_48px_rgba(5,150,105,0.32)]"
-      : "bg-gradient-to-br from-[#FFFFFF] via-[#F5F3EE] to-[#F0FDFA] text-[#111113] border-emerald-200 shadow-[0_12px_30px_rgba(16,185,129,0.12)]"
-    : plan.id === "standard"
-    ? "bg-gradient-to-br from-[#FFFFFF] via-[#F3E8FF] to-[#E0E7FF] text-[#120726] border-purple-300/60 shadow-[0_14px_36px_rgba(124,58,237,0.16)]"
+      ? "bg-zinc-950 text-white border-zinc-800 shadow-[0_24px_56px_rgba(9,9,11,0.18)]"
+      : "bg-white text-zinc-950 border-zinc-200 shadow-[0_1px_2px_rgba(9,9,11,0.03),0_12px_30px_rgba(15,23,42,0.04)]"
     : plan.id === "premium"
-    ? "bg-gradient-to-br from-[#2E1065] via-[#6D28D9] to-[#9333EA] text-white border-amber-300/75 shadow-[0_24px_60px_rgba(109,40,217,0.48)] ring-2 ring-amber-300/35"
-    : plan.id === "enterprise"
-    ? "bg-gradient-to-br from-[#EEF2FF] via-[#F8E8FF] to-[#FFFFFF] text-[#120726] shadow-[0_14px_36px_rgba(99,102,241,0.18)]"
-    : "bg-gradient-to-br from-[#0B0617] via-[#1B0B3B] to-[#0F0720] text-white border-purple-300/45 shadow-[0_22px_58px_rgba(15,3,40,0.55)]"
-
-  const priceClass = isSmall
-    ? plan.popular
-      ? "bg-gradient-to-r from-[#FFFFFF] via-[#A7F3D0] to-[#FEF08A] bg-clip-text text-transparent"
-      : "bg-gradient-to-r from-[#065F46] to-[#0D9488] bg-clip-text text-transparent"
-    : plan.id === "premium"
-    ? "bg-gradient-to-r from-[#FFFFFF] via-[#FEF08A] to-[#FDE68A] bg-clip-text text-transparent"
+    ? "bg-zinc-950 text-white border-indigo-500/40 shadow-[0_24px_60px_rgba(79,70,229,0.18)] ring-1 ring-indigo-500/30"
     : plan.id === "autonomous"
-    ? "bg-gradient-to-r from-[#FDE68A] via-[#E9D5FF] to-[#FFFFFF] bg-clip-text text-transparent"
-    : plan.id === "enterprise"
-    ? "bg-gradient-to-r from-[#4338CA] to-[#7C3AED] bg-clip-text text-transparent"
-    : "bg-gradient-to-r from-[#4C1D95] to-[#9333EA] bg-clip-text text-transparent"
+    ? "bg-gradient-to-br from-zinc-950 via-[#0F172A] to-zinc-950 text-white border-zinc-800 shadow-[0_24px_60px_rgba(9,9,11,0.20)]"
+    : "bg-white text-zinc-950 border-zinc-200 shadow-[0_1px_2px_rgba(9,9,11,0.03),0_12px_30px_rgba(15,23,42,0.04)]"
 
-  const btnTheme = isSmall
-    ? plan.popular
-      ? "bg-gradient-to-r from-amber-300 via-yellow-200 to-emerald-200 text-[#111113] hover:brightness-105 shadow-md"
-      : "bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:brightness-105 shadow-md"
-    : plan.id === "premium"
-    ? "bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 text-[#111113] hover:brightness-105 shadow-[0_10px_28px_rgba(251,191,36,0.38)]"
-    : plan.id === "autonomous"
-    ? "bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#EC4899] text-white hover:opacity-95 shadow-[0_10px_28px_rgba(168,85,247,0.38)]"
-    : plan.id === "enterprise"
-    ? "bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white hover:opacity-95 shadow-md"
-    : "bg-gradient-to-r from-[#5B21B6] to-[#9333EA] text-white hover:opacity-95 shadow-md"
+  const priceClass = isDark
+    ? "text-white tabular-nums"
+    : "text-zinc-950 tabular-nums"
 
-  const frameClass = isSmall
-    ? plan.popular
-      ? "cine-laser-emerald"
-      : "rounded-[26px] p-[2px] bg-gradient-to-br from-emerald-300 via-teal-200 to-emerald-300"
-    : isDark
-    ? "cine-laser-gold"
-    : "cine-laser-violet"
+  const btnTheme = isDark
+    ? "bg-white text-zinc-950 hover:bg-emerald-300 shadow-sm"
+    : isSmall
+    ? "bg-zinc-950 text-white hover:bg-emerald-600 shadow-sm"
+    : "bg-zinc-950 text-white hover:bg-indigo-600 shadow-sm"
+
+  const frameClass = "rounded-[24px]"
 
   return (
     <div className={`transition-transform duration-300 ease-out hover:-translate-y-1.5 ${frameClass}`}>
-      <div className={`h-full rounded-[24px] p-6 flex flex-col border border-transparent ${cardTheme}`}>
+      <div className={`h-full rounded-[24px] p-6 flex flex-col border ${cardTheme}`}>
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 mb-1.5">
           <h3 className="text-[17px] font-extrabold tracking-tight">{plan.name}</h3>
           {plan.popular ? (
@@ -255,7 +233,7 @@ function PlanCard({
           )}
         </div>
 
-        <p className={`text-[10px] font-semibold uppercase tracking-wider mb-3 ${isDark ? "text-amber-200/85" : isSmall ? "text-emerald-700" : "text-[#6D28D9]"}`}>
+        <p className={`text-[10px] font-semibold uppercase tracking-wider mb-3 ${isDark ? "text-emerald-300" : isSmall ? "text-emerald-700" : "text-indigo-700"}`}>
           {plan.scopeNote}
         </p>
 
@@ -265,9 +243,9 @@ function PlanCard({
               <span className={priceClass}>${plan.promoMonthly.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
               <span className={`text-sm font-medium ${isDark ? "text-white/80" : "text-gray-600"}`}>/mo</span>
             </div>
-            <p className={`text-xs mt-1 ${isDark ? "text-amber-100/90" : isSmall ? "text-emerald-900" : "text-[#18181B]"}`}>
+            <p className={`text-xs mt-1 ${isDark ? "text-zinc-300" : "text-zinc-600"}`}>
               <span className="line-through opacity-70">${plan.monthly.toLocaleString("en-US")}</span>{" "}
-              · Save <strong className={isDark ? "text-amber-300" : "text-emerald-600"}>${savingsTwoMo.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> (2 mo)
+              · Save <strong className={isDark ? "text-emerald-300" : "text-emerald-700"}>${savingsTwoMo.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> (2 mo)
             </p>
           </>
         )}
@@ -278,7 +256,7 @@ function PlanCard({
               <span className={priceClass}>${plan.monthly.toLocaleString("en-US")}</span>
               <span className={`text-sm font-medium ${isDark ? "text-white/80" : "text-gray-600"}`}>/mo</span>
             </div>
-            <p className={`text-xs mt-1 ${isDark ? "text-amber-100/90" : isSmall ? "text-emerald-900" : "text-[#18181B]"}`}>
+            <p className={`text-xs mt-1 ${isDark ? "text-zinc-300" : "text-zinc-600"}`}>
               Promo: ${plan.promoMonthly.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/mo for first 2 months
             </p>
           </>
@@ -290,7 +268,7 @@ function PlanCard({
               <span className={priceClass}>${plan.annual.toLocaleString("en-US")}</span>
               <span className={`text-sm font-medium ${isDark ? "text-white/80" : "text-gray-600"}`}>/yr</span>
             </div>
-            <p className={`text-xs mt-1 ${isDark ? "text-amber-100/90" : isSmall ? "text-emerald-900" : "text-[#18181B]"}`}>
+            <p className={`text-xs mt-1 ${isDark ? "text-zinc-300" : "text-zinc-600"}`}>
               Billed annually in USD · Priority lock-in
             </p>
           </>
@@ -299,20 +277,18 @@ function PlanCard({
         <div
           className={`mt-3 inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold whitespace-nowrap ${
             isDark
-              ? "bg-white/15 text-amber-100 border border-white/15"
-              : isSmall
-              ? "bg-white border border-emerald-200 text-emerald-800"
-              : "bg-white/90 border border-zinc-300 text-[#18181B]"
+              ? "bg-white/10 text-zinc-100 border border-white/15"
+              : "bg-zinc-100 border border-zinc-200 text-zinc-800"
           }`}
         >
-          <Zap className={`w-2.5 h-2.5 shrink-0 ${isDark ? "text-amber-300" : isSmall ? "text-emerald-600" : "text-[#D4AF37]"}`} />
+          <Zap className={`w-2.5 h-2.5 shrink-0 ${isDark ? "text-emerald-300" : "text-indigo-600"}`} />
           ~${perAgent}/agent · {plan.agents} {plan.agents === 1 ? "Agent" : "Agents"}
         </div>
 
         <ul className={`space-y-2.5 my-5 text-xs flex-1 ${isDark ? "text-zinc-100" : "text-[#1F2937]"}`}>
           {plan.features.map((f) => (
             <li key={f} className="flex items-center gap-2">
-              <Check className={`w-3.5 h-3.5 shrink-0 ${isDark ? "text-amber-300" : "text-emerald-600"}`} />
+              <Check className={`w-3.5 h-3.5 shrink-0 ${isDark ? "text-emerald-400" : "text-emerald-600"}`} />
               <span>{f}</span>
             </li>
           ))}
@@ -382,7 +358,7 @@ export function Pricing() {
   }, [])
 
   return (
-    <section id="pricing" className="below-fold-perf relative z-10 px-5 py-20 scroll-mt-20 bg-[#FAF5FF] text-[#1E0A5E] border-t border-white/10">
+    <section id="pricing" className="below-fold-perf relative z-10 px-5 py-20 scroll-mt-20 bg-white text-zinc-950 border-t border-zinc-200/80">
       <div className="max-w-5xl mx-auto">
         {/* Limited-Time Sale Banner */}
         <motion.div
@@ -390,7 +366,7 @@ export function Pricing() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-8 rounded-2xl banner-shimmer p-4 sm:px-6 text-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-[0_14px_38px_rgba(14,165,233,0.28)]"
+          className="mb-8 rounded-2xl banner-shimmer p-4 sm:px-6 text-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-[0_14px_38px_rgba(9,9,11,0.12)]"
         >
           <div className="flex items-center gap-2.5 text-sm font-semibold">
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/15 shrink-0 agent-orb-icon">
@@ -430,7 +406,7 @@ export function Pricing() {
                   type="button"
                   onClick={() => setSegment(tab.id as "all" | "small" | "big")}
                   className={`px-3 py-1.5 rounded-full text-xs font-bold transition ${
-                    segment === tab.id ? "bg-[#6D28D9] text-white shadow-sm" : "text-zinc-700 hover:bg-zinc-200"
+                    segment === tab.id ? "bg-zinc-950 text-white shadow-sm" : "text-zinc-700 hover:bg-zinc-200"
                   }`}
                 >
                   {tab.label}
