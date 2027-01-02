@@ -36,6 +36,7 @@ import {
   Zap,
 } from "lucide-react"
 import { EagleIntroCut } from "@/components/eagle-intro-cut"
+import { EagleFlightStage } from "@/components/eagle-flight-stage"
 import { VoiceCommandAgent } from "@/components/voice-command-agent"
 import {
   ApiError,
@@ -384,39 +385,16 @@ export function EagleHuntHome() {
           </motion.span>
         </div>
 
-        {/* Centerpiece Fierce Hunting Eagle + Coiled Snake */}
+        {/* Centerpiece Live Wing-Flapping Eagle + Cobalt Laser Targeting */}
         <div className="relative z-[4] flex-1 flex items-center justify-center min-h-[265px] sm:min-h-[370px] lg:min-h-[420px] my-1">
           <motion.div
             initial={{ opacity: 0, x: 70, y: -28, scale: 0.9 }}
             animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-            transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             style={{ x: eagleX, y: eagleY, rotate: eagleRot }}
-            className="relative w-full max-w-[350px] sm:max-w-[590px] lg:max-w-[730px] flex items-center justify-center"
+            className="relative w-full flex items-center justify-center"
           >
-            <img
-              src="/eagle/eagle-hunt-hero.webp"
-              alt="Fierce cobalt-blue RevPilot eagle swooping mid-hunt catching a snake representing captured leads"
-              className="eagle-hover w-full h-auto object-contain select-none pointer-events-none drop-shadow-[0_32px_50px_rgba(10,28,54,0.30)]"
-            />
-
-            {/* Crisp Label: YOUR REVPILOT */}
-            <div className="absolute top-[10%] left-[4%] sm:left-[8%] rounded-full bg-white/85 backdrop-blur-md border border-white px-2.5 sm:px-3.5 py-1 shadow-[0_8px_24px_rgba(16,32,48,0.14)] inline-flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB] animate-pulse" />
-              <span className="font-mono-tech text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#102030]">
-                Your RevPilot
-              </span>
-            </div>
-
-            {/* Crisp Smoked Bronze Label: YOUR CUSTOMERS */}
-            <div
-              style={{ backgroundColor: "rgba(16, 28, 44, 0.90)" }}
-              className="absolute bottom-[4%] right-[4%] sm:right-[16%] rounded-full backdrop-blur-md border border-[#C8A27A]/60 px-2.5 sm:px-3.5 py-1 shadow-[0_10px_28px_rgba(8,20,38,0.34)] inline-flex items-center gap-1.5"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#C8A27A] animate-pulse" />
-              <span className="font-mono-tech text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#F5E1C8]">
-                Your Customers
-              </span>
-            </div>
+            <EagleFlightStage />
           </motion.div>
         </div>
 
@@ -586,16 +564,30 @@ export function EagleHuntHome() {
             </div>
           </div>
 
-          {/* Sleek Compact 3D Arc Stage */}
-          <div className="relative h-[250px] sm:h-[275px] flex items-center justify-center" style={{ perspective: "1100px" }}>
-            {/* Dual Subtle Champagne-Slate Pedestals */}
+          {/* Sleek Compact 3D Arc Stage with Orbital Halo & Kinetic Light */}
+          <div className="relative h-[265px] sm:h-[290px] flex items-center justify-center" style={{ perspective: "1200px" }}>
+            {/* Counter-rotating subtle orbital cobalt ring */}
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+              className="pointer-events-none absolute w-[240px] sm:w-[320px] h-[240px] sm:h-[320px] rounded-full border border-dashed border-[#60BCFF]/25"
+              aria-hidden="true"
+            />
+            <motion.div
+              animate={{ scale: [1, 1.08, 1], opacity: [0.35, 0.65, 0.35] }}
+              transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+              style={{ background: `radial-gradient(circle, ${activeAgent.glow} 0%, transparent 70%)` }}
+              className="pointer-events-none absolute w-[320px] h-[220px] blur-2xl"
+              aria-hidden="true"
+            />
+            {/* Dual Subtle Pedestals */}
             <div
-              className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 w-28 h-3.5 rounded-full bg-gradient-to-b from-slate-300/35 to-slate-900 border border-white/20"
+              className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 w-28 h-3.5 rounded-full bg-gradient-to-b from-slate-300/40 to-slate-900 border border-white/25"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 w-36 h-4 rounded-full bg-gradient-to-b from-slate-400/35 to-[#0B1420] border border-[#C8A27A]/35 transition-shadow duration-500"
-              style={{ boxShadow: `0 0 32px ${activeAgent.glow}` }}
+              className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 w-40 h-4 rounded-full bg-gradient-to-b from-slate-300/40 to-[#0B1420] border border-[#60BCFF]/45 transition-shadow duration-500"
+              style={{ boxShadow: `0 0 38px ${activeAgent.glow}` }}
               aria-hidden="true"
             />
 
@@ -613,14 +605,21 @@ export function EagleHuntHome() {
                   key={agent.id}
                   type="button"
                   onClick={() => setArcIndex(i)}
+                  whileHover={{ y: -6, scale: isCenter ? 1.03 : 0.88 }}
                   animate={{
-                    x: offset * (abs === 1 ? 148 : abs === 2 ? 268 : 368),
-                    z: -abs * 110,
-                    rotateY: -offset * 20,
-                    scale: isCenter ? 1 : abs === 1 ? 0.84 : abs === 2 ? 0.72 : 0.6,
-                    opacity: isCenter ? 1 : abs === 1 ? 0.82 : abs === 2 ? 0.52 : 0.25,
+                    x: offset * (abs === 1 ? 154 : abs === 2 ? 276 : 378),
+                    y: isCenter ? [0, -5, 0] : abs * 4,
+                    z: -abs * 115,
+                    rotateY: -offset * 22,
+                    scale: isCenter ? 1.02 : abs === 1 ? 0.84 : abs === 2 ? 0.72 : 0.6,
+                    opacity: isCenter ? 1 : abs === 1 ? 0.86 : abs === 2 ? 0.56 : 0.28,
                   }}
-                  transition={{ type: "spring", stiffness: 150, damping: 24 }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 120,
+                    damping: 22,
+                    y: isCenter ? { duration: 3.2, repeat: Infinity, ease: "easeInOut" } : { duration: 0.4 },
+                  }}
                   style={{
                     transformStyle: "preserve-3d",
                     zIndex: 20 - abs,
@@ -889,44 +888,106 @@ export function EagleHuntHome() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-                {/* Cobalt + Champagne Radar Sweep */}
-                <div className="sm:col-span-4 flex items-center justify-center">
-                  <div className="relative h-32 w-32 rounded-full border border-[#60A5FA]/40 bg-[#0A1320] flex items-center justify-center overflow-hidden">
-                    <div className="absolute inset-4 rounded-full border border-white/15" />
-                    <div className="absolute inset-9 rounded-full border border-white/15" />
+                {/* High-Powered Tactical Cobalt Radar Sweep */}
+                <div className="sm:col-span-5 flex items-center justify-center">
+                  <div className="relative h-40 w-40 rounded-full border-2 border-[#60BCFF]/55 bg-[#08101C] flex items-center justify-center overflow-hidden shadow-[0_0_40px_rgba(0,112,243,0.35),inset_0_0_24px_rgba(0,112,243,0.22)]">
+                    {/* Concentric Range Rings */}
+                    <div className="absolute inset-3 rounded-full border border-[#60BCFF]/25" />
+                    <div className="absolute inset-8 rounded-full border border-[#60BCFF]/30" />
+                    <div className="absolute inset-14 rounded-full border border-white/25" />
+                    {/* Crosshairs */}
+                    <div className="absolute inset-y-0 left-1/2 w-[1px] -translate-x-1/2 bg-[#60BCFF]/25" />
+                    <div className="absolute inset-x-0 top-1/2 h-[1px] -translate-y-1/2 bg-[#60BCFF]/25" />
+                    {/* Dual-Speed Sweeping Beam */}
                     <div
                       className="radar-spin absolute inset-0"
                       style={{
                         background:
-                          "conic-gradient(from 0deg, transparent 0deg, transparent 285deg, rgba(56,189,248,0.42) 352deg, rgba(200,162,122,0.85) 360deg)",
+                          "conic-gradient(from 0deg, transparent 0deg, transparent 255deg, rgba(0,112,243,0.35) 325deg, rgba(96,188,255,0.88) 356deg, rgba(255,255,255,0.95) 360deg)",
                       }}
                     />
-                    <span className="relative z-10 h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_12px_#fff]" />
-                    <span className="absolute top-6 right-8 h-2 w-2 rounded-full bg-[#DFC097] animate-ping" />
-                    <span className="absolute bottom-8 left-7 h-1.5 w-1.5 rounded-full bg-[#38BDF8] animate-pulse" />
+                    {/* Pulsing Outer Sonar Ring */}
+                    <motion.div
+                      animate={{ scale: [0.25, 1.05], opacity: [0.85, 0] }}
+                      transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }}
+                      className="absolute inset-2 rounded-full border-2 border-[#60BCFF]"
+                    />
+                    {/* Center Lock Reticle */}
+                    <span className="relative z-10 h-3 w-3 rounded-full bg-white shadow-[0_0_16px_#60BCFF]" />
+                    {/* Live Locked Target Diamonds */}
+                    {[
+                      { cls: "top-6 right-8", tag: "92%" },
+                      { cls: "bottom-9 left-7", tag: "HOT" },
+                      { cls: "top-11 left-8", tag: "WA" },
+                    ].map((blip) => (
+                      <div key={blip.tag} className={`absolute ${blip.cls} flex items-center gap-0.5`}>
+                        <span className="h-2.5 w-2.5 rotate-45 bg-[#60BCFF] border border-white shadow-[0_0_10px_#60BCFF] animate-pulse" />
+                        <span className="font-mono-tech text-[7.5px] font-bold text-white bg-[#0070F3]/85 px-1 rounded">
+                          {blip.tag}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
-                {/* Exact-Height Animated Cobalt + Bronze Bar Graph */}
-                <div className="sm:col-span-8 h-32 rounded-2xl bg-[#0A1320]/80 border border-white/10 p-3 flex items-end gap-1.5">
-                  {DEMO_BARS.map((val, idx) => (
-                    <motion.div
-                      key={idx}
-                      initial={{ scaleY: 0.18 }}
-                      whileInView={{ scaleY: 1 }}
+                {/* High-Powered Bar + Glowing SVG Area Spline Telemetry Graph */}
+                <div className="sm:col-span-7 relative h-40 rounded-2xl bg-[#08101C]/90 border border-[#60BCFF]/25 p-3 pt-5 flex flex-col justify-end overflow-hidden shadow-[inset_0_0_28px_rgba(0,112,243,0.12)]">
+                  {/* Horizontal Grid Lines */}
+                  <div className="pointer-events-none absolute inset-x-3 top-6 bottom-3 flex flex-col justify-between">
+                    {[0, 1, 2, 3].map((row) => (
+                      <div key={row} className="w-full h-[1px] bg-white/[0.06]" />
+                    ))}
+                  </div>
+                  <div className="relative z-10 flex items-end gap-1.5 h-full">
+                    {DEMO_BARS.map((val, idx) => (
+                      <motion.div
+                        key={idx}
+                        initial={{ scaleY: 0.12 }}
+                        whileInView={{ scaleY: 1 }}
+                        viewport={{ once: true, amount: 0.1 }}
+                        transition={{ duration: 0.55, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                        style={{
+                          height: `${val}%`,
+                          transformOrigin: "50% 100%",
+                          background:
+                            idx >= 7
+                              ? "linear-gradient(180deg, #FFFFFF 0%, #60BCFF 25%, #0070F3 100%)"
+                              : "linear-gradient(180deg, #60BCFF 0%, rgba(0,112,243,0.35) 100%)",
+                          boxShadow: idx >= 7 ? "0 0 14px rgba(0,112,243,0.55)" : "none",
+                        }}
+                        className="flex-1 rounded-t-md"
+                      />
+                    ))}
+                  </div>
+                  {/* Glowing Trend Curve Overlay */}
+                  <svg
+                    className="pointer-events-none absolute inset-x-3 top-5 bottom-3 z-20 w-[calc(100%-24px)] h-[calc(100%-32px)] overflow-visible"
+                    viewBox="0 0 100 100"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <motion.path
+                      d="M 5 57 L 15 41 L 25 47 L 35 24 L 45 29 L 55 12 L 65 4 L 75 15 L 85 7 L 95 2"
+                      fill="none"
+                      stroke="#60BCFF"
+                      strokeWidth="2.4"
+                      initial={{ pathLength: 0 }}
+                      whileInView={{ pathLength: 1 }}
                       viewport={{ once: true, amount: 0.1 }}
-                      transition={{ duration: 0.55, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
-                      style={{
-                        height: `${val}%`,
-                        transformOrigin: "50% 100%",
-                        background:
-                          idx >= 7
-                            ? "linear-gradient(180deg, #E5C59A 0%, #2563EB 100%)"
-                            : "linear-gradient(180deg, #60A5FA 0%, rgba(37,99,235,0.38) 100%)",
-                      }}
-                      className="flex-1 rounded-t-md"
+                      transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
                     />
-                  ))}
+                    <motion.circle
+                      cx="95"
+                      cy="2"
+                      r="3.2"
+                      fill="#FFFFFF"
+                      animate={{ r: [2.8, 4.8, 2.8] }}
+                      transition={{ duration: 1.8, repeat: Infinity }}
+                    />
+                  </svg>
+                  <span className="absolute top-2 right-3 z-30 font-mono-tech text-[9px] font-bold uppercase tracking-wider text-[#60BCFF]">
+                    Peak Velocity ↑ 100%
+                  </span>
                 </div>
               </div>
 
@@ -949,21 +1010,21 @@ export function EagleHuntHome() {
       </section>
 
       {/* ================================================================= */}
-      {/*  SECTION 4 — 24s DEMO VIDEO (Requested Below Intro/Scanner!)       */}
+      {/*  SECTION 4 — NEW 24s HD EAGLE FEATURE DEMO VIDEO                   */}
       {/* ================================================================= */}
-      <section id="demo" className="bg-[#111D2E] px-4 sm:px-8 py-16 border-t border-white/10 scroll-mt-12">
-        <div className="max-w-5xl mx-auto rounded-3xl border border-[#C8A27A]/30 bg-gradient-to-br from-[#182942] to-[#0E1826] p-5 sm:p-7 shadow-[0_24px_60px_rgba(6,12,24,0.45)]">
+      <section id="demo" className="bg-[#0C1420] px-4 sm:px-8 py-16 border-t border-white/10 scroll-mt-12">
+        <div className="max-w-5xl mx-auto rounded-3xl border border-[#60BCFF]/35 bg-gradient-to-br from-[#142236] to-[#0B121D] p-5 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
-              <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.2em] text-[#DFC097]">
-                Full Walkthrough Demo
+              <span className="font-mono-tech text-[10px] font-bold uppercase tracking-[0.2em] text-[#60BCFF]">
+                New Eagle Walkthrough · 720p HD
               </span>
               <h2 className="font-condensed-italic text-2xl sm:text-4xl font-black text-white mt-0.5">
-                Watch RevPilot Work in 24 Seconds
+                Watch the Eagle Hunt in 24 Seconds
               </h2>
             </div>
             <span className="font-mono-tech text-[10.5px] text-slate-300 uppercase tracking-wider">
-              HD MP4 · Narrated
+              HD MP4 · Narrated + Laser SFX
             </span>
           </div>
           <div className="overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl">
@@ -971,10 +1032,10 @@ export function EagleHuntHome() {
               controls
               playsInline
               preload="metadata"
-              poster="/demo/revpilot-demo-poster.jpg?v=13"
+              poster="/demo/revpilot-eagle-demo-poster.jpg?v=14"
               className="w-full h-auto aspect-video block bg-black"
             >
-              <source src="/demo/revpilot-demo.mp4?v=13" type="video/mp4" />
+              <source src="/demo/revpilot-eagle-demo.mp4?v=14" type="video/mp4" />
               Your browser does not support HTML5 video.
             </video>
           </div>
@@ -982,46 +1043,50 @@ export function EagleHuntHome() {
       </section>
 
       {/* ================================================================= */}
-      {/*  SECTION 5 — CLASSY SLATE + COBALT + CHAMPAGNE PRICING             */}
+      {/*  SECTION 5 — EXACT REEL COLORS (BLUEBIRD SKY + WHITE + COBALT)     */}
       {/* ================================================================= */}
       <section
         id="pricing"
-        className="relative bg-[#0E1826] px-4 sm:px-8 py-20 border-t border-white/10 scroll-mt-12"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 20%, #DCEAF2 0%, #A9C4D8 58%, #8CA9BE 100%)",
+        }}
+        className="relative px-4 sm:px-8 py-20 border-t border-white/60 scroll-mt-12 text-[#18181B]"
       >
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="font-mono-tech text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#DFC097]">
+              <span className="font-mono-tech text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#0070F3]">
                 Launch Sale · 20% Off First 2 Months (USD)
               </span>
-              <h2 className="font-condensed-italic text-4xl sm:text-5xl font-black text-white mt-1">
+              <h2 className="font-condensed-italic text-4xl sm:text-5xl font-black text-[#18181B] mt-1">
                 Pick Your AI Fleet
               </h2>
             </div>
 
             <div className="flex flex-wrap gap-2">
-              <div className="inline-flex rounded-full bg-white/10 border border-white/15 p-1 text-xs font-bold">
+              <div className="inline-flex rounded-full bg-white/75 border border-white p-1 text-xs font-bold shadow-sm backdrop-blur-md">
                 {(["small", "big"] as const).map((s) => (
                   <button
                     key={s}
                     type="button"
                     onClick={() => setSegment(s)}
                     className={`px-3.5 py-1.5 rounded-full transition ${
-                      segment === s ? "bg-[#2563EB] text-white" : "text-white/70 hover:text-white"
+                      segment === s ? "bg-[#0070F3] text-white shadow-sm" : "text-[#3B4A5A] hover:text-[#18181B]"
                     }`}
                   >
                     {s === "small" ? "Small Biz" : "Big Biz"}
                   </button>
                 ))}
               </div>
-              <div className="inline-flex rounded-full bg-white/10 border border-white/15 p-1 text-xs font-bold">
+              <div className="inline-flex rounded-full bg-white/75 border border-white p-1 text-xs font-bold shadow-sm backdrop-blur-md">
                 {(["promo", "monthly", "annual"] as const).map((c) => (
                   <button
                     key={c}
                     type="button"
                     onClick={() => setCycle(c)}
                     className={`px-3.5 py-1.5 rounded-full transition ${
-                      cycle === c ? "bg-[#DFC097] text-[#0F1A2A]" : "text-white/70 hover:text-white"
+                      cycle === c ? "bg-[#18181B] text-white shadow-sm" : "text-[#3B4A5A] hover:text-[#18181B]"
                     }`}
                   >
                     {c === "promo" ? "20% Off" : c === "monthly" ? "Monthly" : "Annual"}
@@ -1044,38 +1109,41 @@ export function EagleHuntHome() {
               return (
                 <div
                   key={p.id}
-                  className={`rounded-3xl border p-6 flex flex-col gap-4 transition ${
+                  style={{
+                    backgroundColor: p.popular ? "#0070F3" : "rgba(255, 255, 255, 0.88)",
+                  }}
+                  className={`rounded-3xl border p-6 flex flex-col gap-4 transition backdrop-blur-xl ${
                     p.popular
-                      ? "bg-gradient-to-b from-[#1E3557] to-[#111E31] border-[#DFC097]/75 shadow-[0_18px_48px_rgba(37,99,235,0.22)]"
-                      : "bg-white/[0.05] border-white/15 hover:border-[#60A5FA]/50"
+                      ? "border-white text-white shadow-[0_22px_54px_rgba(0,112,243,0.34)]"
+                      : "border-white text-[#18181B] shadow-[0_14px_34px_rgba(59,74,90,0.14)] hover:-translate-y-1"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-bold text-white">{p.name}</h3>
+                    <h3 className={`text-lg font-bold ${p.popular ? "text-white" : "text-[#18181B]"}`}>{p.name}</h3>
                     {p.popular && (
-                      <span className="rounded-full bg-[#DFC097] text-[#0F1A2A] text-[10px] font-bold uppercase px-2.5 py-0.5">
+                      <span className="rounded-full bg-white text-[#0070F3] text-[10px] font-bold uppercase px-2.5 py-0.5">
                         Popular
                       </span>
                     )}
                   </div>
                   <div className="flex items-baseline gap-1">
-                    <span className="font-condensed-italic text-4xl font-black text-white tabular-nums">
+                    <span className={`font-condensed-italic text-4xl font-black tabular-nums ${p.popular ? "text-white" : "text-[#18181B]"}`}>
                       {displayPrice}
                     </span>
-                    <span className="text-xs text-slate-300">{suffix}</span>
+                    <span className={`text-xs ${p.popular ? "text-white/80" : "text-[#3B4A5A]"}`}>{suffix}</span>
                   </div>
-                  <p className="text-xs text-slate-200">
+                  <p className={`text-xs ${p.popular ? "text-white/90" : "text-[#3B4A5A]"}`}>
                     {p.agents} AI {p.agents === 1 ? "Agent" : "Agents"} · {p.note}
                   </p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className={`text-[11px] ${p.popular ? "text-white/75" : "text-[#3B4A5A]/80"}`}>
                     {cycle === "promo" ? `Reg. $${p.monthly.toLocaleString("en-US")}/mo · 7-day refund` : "USD via PayPal · 7-day refund"}
                   </p>
                   <Link
                     href={user ? `/billing?plan=${p.id}` : `/signup?plan=${p.id}&cycle=${cycle === "annual" ? "annual" : "monthly"}`}
                     className={`mt-auto rounded-full py-2.5 text-center text-xs font-bold transition ${
                       p.popular
-                        ? "bg-[#DFC097] text-[#0F1A2A] hover:bg-white"
-                        : "bg-[#2563EB] text-white hover:bg-[#38BDF8] hover:text-[#0F1A2A]"
+                        ? "bg-white text-[#0070F3] hover:bg-[#18181B] hover:text-white"
+                        : "bg-[#18181B] text-white hover:bg-[#0070F3]"
                     }`}
                   >
                     Get {p.name} →
