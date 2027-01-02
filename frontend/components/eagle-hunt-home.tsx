@@ -222,7 +222,7 @@ export function EagleHuntHome() {
       if (y < 900) setActiveRail(1)
       else if (y < 2000) setActiveRail(2)
       else setActiveRail(3)
-      if (y + window.innerHeight > h - 680) setEmblemReady(true)
+      if (y + window.innerHeight > h - 520) setEmblemReady((prev) => prev || true)
     }
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
@@ -357,11 +357,11 @@ export function EagleHuntHome() {
           aria-hidden="true"
         >
           <motion.span
-            style={{ x: wordX, fontSize: "clamp(3.8rem, 15.8vw, 14.5rem)" }}
+            style={{ x: wordX, fontSize: "clamp(2.85rem, 15.2vw, 14.5rem)" }}
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="font-serif-editorial font-medium uppercase leading-none tracking-[0.02em] text-white/80 whitespace-nowrap drop-shadow-[0_4px_24px_rgba(255,255,255,0.28)]"
+            className="font-serif-editorial font-medium uppercase leading-none tracking-[0.02em] text-white/85 whitespace-nowrap drop-shadow-[0_4px_24px_rgba(255,255,255,0.28)]"
           >
             REVPILOT
           </motion.span>
@@ -400,7 +400,8 @@ export function EagleHuntHome() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.85, duration: 0.45 }}
-              className="absolute bottom-[4%] right-[4%] sm:right-[16%] rounded-full bg-[#0C1826]/82 backdrop-blur-md border border-white/25 px-2.5 sm:px-3.5 py-1 shadow-[0_10px_28px_rgba(8,20,38,0.34)] inline-flex items-center gap-1.5"
+              style={{ backgroundColor: "rgba(12, 24, 38, 0.88)" }}
+              className="absolute bottom-[4%] right-[4%] sm:right-[16%] rounded-full backdrop-blur-md border border-white/25 px-2.5 sm:px-3.5 py-1 shadow-[0_10px_28px_rgba(8,20,38,0.34)] inline-flex items-center gap-1.5"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#FF0066] animate-pulse" />
               <span className="font-mono-tech text-[9.5px] sm:text-[10.5px] font-bold uppercase tracking-[0.14em] text-white">
@@ -411,11 +412,11 @@ export function EagleHuntHome() {
         </div>
 
         {/* BOTTOM BLUEBIRD-STYLE LAYER: Left Headline/CTAs + Right 3 Glassmorphic Bento Cards */}
-        <div className="relative z-20 max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-end pt-2">
+        <div className="relative z-20 max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-end pt-2 pb-12 lg:pb-14">
           {/* Bottom-Left Editorial Copy & Dual Pill CTAs */}
           <div className="lg:col-span-4 space-y-3 text-center lg:text-left">
-            <h1 className="text-2xl sm:text-3xl font-light tracking-tight text-white drop-shadow-[0_2px_10px_rgba(16,32,48,0.22)]">
-              Precision &amp; <strong className="font-bold">AI hunting</strong>
+            <h1 className="text-2xl sm:text-3xl font-light tracking-tight text-[#0E2235]">
+              Precision &amp; <strong className="font-bold text-[#0059C9]">AI hunting</strong>
             </h1>
             <p className="text-xs sm:text-[13px] text-[#22374B] leading-relaxed max-w-xs mx-auto lg:mx-0">
               Autonomous AI agents built to scan sites, capture high-intent customers, and close revenue worldwide.
@@ -440,7 +441,10 @@ export function EagleHuntHome() {
           {/* Bottom-Right 3 Frosted Glassmorphic Bento Cards (Exact BLUEBIRD layout) */}
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             {/* Card 1: Dark Smoked Frosted Glass */}
-            <div className="rounded-3xl bg-[#111E2D]/78 backdrop-blur-xl border border-white/20 p-5 text-white flex flex-col justify-between min-h-[146px] shadow-[0_16px_38px_rgba(10,24,42,0.28)]">
+            <div
+              style={{ backgroundColor: "rgba(15, 27, 42, 0.84)" }}
+              className="rounded-3xl backdrop-blur-xl border border-white/25 p-5 text-white flex flex-col justify-between min-h-[146px] shadow-[0_16px_38px_rgba(10,24,42,0.30)]"
+            >
               <div className="flex items-center justify-between">
                 <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-semibold">
                   Gmail OAuth
@@ -479,7 +483,8 @@ export function EagleHuntHome() {
             {/* Card 3: Translucent Glass Stat Card */}
             <a
               href="#agents"
-              className="group rounded-3xl bg-white/28 backdrop-blur-xl border border-white/50 p-5 text-[#102030] flex flex-col justify-between min-h-[146px] shadow-[0_12px_32px_rgba(16,32,48,0.10)] hover:bg-white/40 transition"
+              style={{ backgroundColor: "rgba(255, 255, 255, 0.36)" }}
+              className="group rounded-3xl backdrop-blur-xl border border-white/60 p-5 text-[#102030] flex flex-col justify-between min-h-[146px] shadow-[0_12px_32px_rgba(16,32,48,0.12)] hover:bg-white/50 transition"
             >
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-semibold text-[#1E3347]">Active Fleet</span>
@@ -488,7 +493,7 @@ export function EagleHuntHome() {
                 </span>
               </div>
               <div className="flex items-end justify-between gap-2 pt-3">
-                <span className="font-serif-editorial text-5xl font-semibold leading-none tracking-tight text-white drop-shadow-[0_2px_10px_rgba(16,32,48,0.22)]">
+                <span className="font-serif-editorial text-5xl font-semibold leading-none tracking-tight text-[#0E2235]">
                   20
                 </span>
                 <span className="text-[10.5px] font-medium text-[#1E3347] text-right leading-tight max-w-[115px]">
@@ -870,18 +875,19 @@ export function EagleHuntHome() {
                   {DEMO_BARS.map((val, idx) => (
                     <motion.div
                       key={idx}
-                      initial={{ scaleY: 0.15 }}
-                      whileInView={{ scaleY: val / 100 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.7, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                      initial={{ scaleY: 0.2 }}
+                      whileInView={{ scaleY: 1 }}
+                      viewport={{ once: true, amount: 0.1 }}
+                      transition={{ duration: 0.55, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
                       style={{
+                        height: `${val}%`,
                         transformOrigin: "50% 100%",
                         background:
                           idx >= 7
                             ? "linear-gradient(180deg, #FF0066 0%, #0070F3 100%)"
-                            : "linear-gradient(180deg, #38BDF8 0%, rgba(0,112,243,0.35) 100%)",
+                            : "linear-gradient(180deg, #38BDF8 0%, rgba(0,112,243,0.45) 100%)",
                       }}
-                      className="flex-1 h-full rounded-t-md"
+                      className="flex-1 rounded-t-md"
                     />
                   ))}
                 </div>
