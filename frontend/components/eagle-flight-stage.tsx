@@ -18,9 +18,9 @@ const EYE_POS: Record<Pose, { x: number; y: number }> = {
 }
 
 const TARGETS = [
-  { id: "lead", label: "HOT LEAD", x: 88, y: 74 },
-  { id: "email", label: "EMAIL DRAFT", x: 84, y: 28 },
-  { id: "wa", label: "WHATSAPP", x: 76, y: 84 },
+  { id: "lead", label: "HOT LEAD", x: 92, y: 66 },
+  { id: "email", label: "EMAIL DRAFT", x: 88, y: 24 },
+  { id: "wa", label: "WHATSAPP", x: 86, y: 84 },
 ]
 
 /**

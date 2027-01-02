@@ -304,11 +304,15 @@ export function EagleHuntHome() {
       >
         {/* Minimal Classy Top Navbar */}
         <header className="relative z-40 max-w-7xl w-full mx-auto h-16 sm:h-20 flex items-center justify-between gap-4">
-          <Link href="/" className="inline-flex items-center gap-2 shrink-0" aria-label="RevPilot Home">
-            <span className="h-8 w-8 rounded-full bg-[#102030] text-[#E5C59A] flex items-center justify-center shadow-[0_6px_18px_rgba(16,32,48,0.22)]">
-              <Zap className="w-4 h-4 fill-current" />
-            </span>
-            <span className="text-sm font-bold tracking-tight text-[#102030]">RevPilot</span>
+          <Link href="/" className="inline-flex items-center gap-2.5 shrink-0" aria-label="RevPilot Home">
+            <img
+              src="/revpilot-mark.jpg?v=11"
+              alt="RevPilot Logo"
+              width={32}
+              height={32}
+              className="h-8 w-8 rounded-[24%] object-cover ring-1 ring-white/80 shadow-[0_6px_18px_rgba(16,32,48,0.22)]"
+            />
+            <span className="text-sm font-bold tracking-tight text-[#18181B]">RevPilot</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-7 text-[13px] font-medium lowercase text-[#283D52]">
@@ -1023,9 +1027,9 @@ export function EagleHuntHome() {
                 Watch the Eagle Hunt in 24 Seconds
               </h2>
             </div>
-            <span className="font-mono-tech text-[10.5px] text-slate-300 uppercase tracking-wider">
-              HD MP4 · Narrated + Laser SFX
-            </span>
+              <span className="font-mono-tech text-[10.5px] text-slate-300 uppercase tracking-wider">
+                HD MP4 · Turn Sound On 🔊
+              </span>
           </div>
           <div className="overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl">
             <video
@@ -1239,10 +1243,14 @@ export function EagleHuntHome() {
       {/* Clean Minimal Footer */}
       <footer className="bg-[#0B1420] border-t border-white/10 px-5 pt-10 pb-24 text-[11px] text-slate-400">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-white font-semibold">
-            <span className="h-5 w-5 rounded-full bg-[#2563EB] flex items-center justify-center">
-              <Zap className="w-3 h-3 text-white fill-current" />
-            </span>
+          <div className="flex items-center gap-2.5 text-white font-semibold">
+            <img
+              src="/revpilot-mark.jpg?v=11"
+              alt="RevPilot Logo"
+              width={22}
+              height={22}
+              className="h-5 w-5 rounded-[24%] object-cover ring-1 ring-white/40"
+            />
             <span>© 2026 RevPilot · Built by Aavesh Khan (Jodhpur, India)</span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
