@@ -24,6 +24,7 @@ export function CinematicHero() {
       const { EffectComposer } = await import("three/examples/jsm/postprocessing/EffectComposer.js")
       const { RenderPass } = await import("three/examples/jsm/postprocessing/RenderPass.js")
       const { UnrealBloomPass } = await import("three/examples/jsm/postprocessing/UnrealBloomPass.js")
+      const { RoundedBoxGeometry } = await import("three/examples/jsm/geometries/RoundedBoxGeometry.js")
       const { OutputPass } = await import("three/examples/jsm/postprocessing/OutputPass.js")
       if (disposed) return
 
@@ -59,37 +60,96 @@ export function CinematicHero() {
       let seed = 7
       const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
 
-      // The flight: a folded dart in brushed gold
-      const P = {
-        nose: [2.1, 0, 0], tail: [-1.2, 0.04, 0], keel: [-1.1, -0.5, 0],
-        left: [-1.5, 0.34, -1.35], right: [-1.5, 0.34, 1.35],
-        inL: [-1.25, 0.03, -0.17], inR: [-1.25, 0.03, 0.17],
-      }
-      const faces = [
-        [P.nose, P.left, P.inL], [P.nose, P.inR, P.right],
-        [P.nose, P.inL, P.tail], [P.nose, P.tail, P.inR],
-        [P.nose, P.keel, P.inL], [P.nose, P.inR, P.keel],
-      ]
-      const dartGeo = new THREE.BufferGeometry()
-      dartGeo.setAttribute("position", new THREE.Float32BufferAttribute(faces.flat(2), 3))
-      dartGeo.computeVertexNormals()
-      const dart = new THREE.Mesh(
-        dartGeo,
-        new THREE.MeshPhysicalMaterial({
-          color: "#c99a34", metalness: 0.95, roughness: 0.38, clearcoat: 0.6, envMapIntensity: 1.0,
-          emissive: "#2a1d05", emissiveIntensity: 0.6,
-          clearcoatRoughness: 0.18, side: THREE.DoubleSide, flatShading: true,
-        })
-      )
-      dart.add(
-        new THREE.LineSegments(
-          new THREE.EdgesGeometry(dartGeo, 1),
-          new THREE.LineBasicMaterial({ color: "#fff0bd", transparent: true, opacity: 0.75 })
-        )
-      )
+      // The flight: a sculpted gold jet (nose points along +x)
+      const gold = new THREE.MeshPhysicalMaterial({
+        color: "#c99a34", metalness: 0.95, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.15,
+        emissive: "#241803", emissiveIntensity: 0.6,
+      })
+      const graphite = new THREE.MeshPhysicalMaterial({ color: "#20242f", metalness: 0.9, roughness: 0.25, clearcoat: 1 })
+      const glass = new THREE.MeshPhysicalMaterial({ color: "#0b1830", metalness: 0.4, roughness: 0.05, clearcoat: 1, envMapIntensity: 2.2 })
       const flight = new THREE.Group()
-      flight.add(dart)
+      const add = (geo: any, mat: any) => {
+        const m = new THREE.Mesh(geo, mat)
+        flight.add(m)
+        return m
+      }
+      const profile = [[0, -2], [0.13, -1.9], [0.22, -1.4], [0.3, -0.6], [0.32, 0.4], [0.27, 1.2], [0.16, 1.8], [0.06, 2.15], [0, 2.25]]
+      add(new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), 48), gold).rotation.z = -Math.PI / 2
+      const canopy = add(new THREE.SphereGeometry(0.2, 32, 24), glass)
+      canopy.scale.set(2.5, 0.8, 0.85)
+      canopy.position.set(0.9, 0.2, 0)
+      const blade = (pts: number[][], depth: number) => {
+        const shape = new THREE.Shape()
+        pts.forEach(([x, y], i) => (i ? shape.lineTo(x, y) : shape.moveTo(x, y)))
+        return new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.025, bevelSegments: 3 })
+      }
+      for (const side of [1, -1]) {
+        const wing = add(blade([[0.75, 0], [-0.75, 2.05], [-1.15, 2.05], [-0.7, 0]], 0.04), gold)
+        wing.rotation.x = side * (Math.PI / 2 - 0.09)
+        wing.position.y = -0.04
+        const tail = add(blade([[-1.15, 0], [-1.85, 0.85], [-2.1, 0.85], [-1.85, 0]], 0.03), graphite)
+        tail.rotation.x = side * (Math.PI / 2 - 0.2)
+        const fin = add(blade([[-1.05, 0], [-1.8, 0.8], [-2.08, 0.8], [-1.85, 0]], 0.03), gold)
+        fin.rotation.x = side * 0.28
+        fin.position.set(0, 0.15, side * 0.1)
+        const pod = add(new THREE.CylinderGeometry(0.15, 0.12, 0.85, 32), graphite)
+        pod.rotation.z = -Math.PI / 2
+        pod.position.set(-1.3, 0.06, side * 0.38)
+        const burn = add(new THREE.CircleGeometry(0.1, 32), new THREE.MeshBasicMaterial({ color: new THREE.Color("#7db4ff").multiplyScalar(3) }))
+        burn.rotation.y = -Math.PI / 2
+        burn.position.set(-1.731, 0.06, side * 0.38)
+        const trail = add(
+          new THREE.ConeGeometry(0.09, 2.2, 24, 1, true),
+          new THREE.MeshBasicMaterial({ color: "#3f7fe0", transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false })
+        )
+        trail.rotation.z = Math.PI / 2
+        trail.position.set(-2.85, 0.06, side * 0.38)
+      }
       scene.add(flight)
+
+      // Weightless cards: the jobs RevPilot does, drifting in zero gravity
+      const card = (title: string, line: string) => {
+        const cv = document.createElement("canvas")
+        cv.width = 512
+        cv.height = 224
+        const x = cv.getContext("2d")!
+        x.fillStyle = "#f6e3a1"
+        x.fillRect(40, 44, 56, 8)
+        x.fillStyle = "#ffffff"
+        x.font = "700 50px system-ui, sans-serif"
+        x.fillText(title, 40, 122)
+        x.fillStyle = "#b8c4dc"
+        x.font = "400 34px system-ui, sans-serif"
+        x.fillText(line, 40, 178)
+        const tex = new THREE.CanvasTexture(cv)
+        tex.colorSpace = THREE.SRGBColorSpace
+        tex.anisotropy = 8
+        const g3 = new THREE.Group()
+        g3.add(
+          new THREE.Mesh(
+            new RoundedBoxGeometry(1.9, 0.83, 0.1, 5, 0.05),
+            new THREE.MeshPhysicalMaterial({ color: "#1a2440", metalness: 0.5, roughness: 0.15, clearcoat: 1, transparent: true, opacity: 0.82 })
+          )
+        )
+        const face = new THREE.Mesh(new THREE.PlaneGeometry(1.85, 0.81), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }))
+        face.position.z = 0.056
+        g3.add(face)
+        scene.add(g3)
+        return { mesh: g3, tex, push: new THREE.Vector2() }
+      }
+      const cards = [
+        card("Site scan", "Finds missing CTAs"),
+        card("Email draft", "From your own Gmail"),
+        card("Lead saved", "Into your CRM"),
+        card("WhatsApp", "1-click follow-up"),
+      ]
+      // x, y, z for wide screens, then for phones
+      const spots = [
+        [[-0.1, 2.3, -0.8], [-1.1, 3.0, -1.5]],
+        [[3.05, 2.05, -0.8], [1.15, 2.4, -1.5]],
+        [[0.2, -1.2, 1.0], [-1.1, -0.5, -0.5]],
+        [[3.0, -1.05, 0.4], [1.1, -0.8, -0.5]],
+      ]
 
       // Night planet
       const R = 14
@@ -195,10 +255,12 @@ export function CinematicHero() {
       let pointerX = 0
       let pointerY = 0
       const onPointer = (e: PointerEvent) => {
-        pointerX = e.clientX / window.innerWidth - 0.5
-        pointerY = e.clientY / window.innerHeight - 0.5
+        const r = host.getBoundingClientRect()
+        pointerX = (e.clientX - r.left) / r.width - 0.5
+        pointerY = (e.clientY - r.top) / r.height - 0.5
       }
       window.addEventListener("pointermove", onPointer, { passive: true })
+      window.addEventListener("pointerdown", onPointer, { passive: true })
 
       const look = new THREE.Vector3()
       const tmp = new THREE.Vector3()
@@ -213,9 +275,23 @@ export function CinematicHero() {
         look.set(0, 0.2, 0).lerp(tmp.set(wide ? -1.5 : 0, wide ? 0 : -1.7, 0), e)
         camera.lookAt(look)
 
-        flight.position.set(wide ? 1.6 : 0, (wide ? 0.25 : 0.55) + Math.sin(t * 0.9) * 0.12, 0)
-        flight.rotation.set(0.62 + Math.sin(t * 0.7) * 0.07, -0.42 + Math.sin(t * 0.33) * 0.12, 0.22)
-        flight.scale.setScalar(wide ? 1.05 : 0.9)
+        flight.position.set(wide ? 1.9 : 0, (wide ? 0.35 : 0.9) + Math.sin(t * 0.9) * 0.12, 0)
+        flight.rotation.set(0.42 + Math.sin(t * 0.7) * 0.09, -0.72 + Math.sin(t * 0.33) * 0.14, 0.16)
+        flight.scale.setScalar(wide ? 0.92 : 0.66)
+
+        cards.forEach((c3, i) => {
+          const [x, y, z] = spots[i][wide ? 0 : 1]
+          tmp.set(x, y + Math.sin(t * 0.8 + i * 1.7) * 0.16, z).project(camera)
+          // Cards float away from the pointer, then drift back
+          const dx = tmp.x - pointerX * 2
+          const dy = tmp.y + pointerY * 2
+          const near = reduced ? 0 : Math.max(0, 1 - Math.hypot(dx, dy) / 0.4)
+          c3.push.x += (dx * near * 2.4 - c3.push.x) * 0.06
+          c3.push.y += (dy * near * 2.4 - c3.push.y) * 0.06
+          c3.mesh.position.set(x + c3.push.x, y + c3.push.y + Math.sin(t * 0.8 + i * 1.7) * 0.16, z)
+          c3.mesh.rotation.set(Math.sin(t * 0.5 + i) * 0.12 - c3.push.y * 0.4, (i % 2 ? -0.28 : 0.28) + c3.push.x * 0.5, Math.sin(t * 0.4 + i * 2) * 0.05)
+          c3.mesh.scale.setScalar((wide ? 0.9 : 0.8) * (reduced ? 1 : Math.min(Math.max((t - 1.4 - i * 0.25) * 1.4, 0), 1)))
+        })
 
         target.copy(flight.position)
         arcs.forEach((a) => {
@@ -255,6 +331,8 @@ export function CinematicHero() {
         io.disconnect()
         ro.disconnect()
         window.removeEventListener("pointermove", onPointer)
+        window.removeEventListener("pointerdown", onPointer)
+        cards.forEach((c3) => c3.tex.dispose())
         scene.traverse((o: any) => {
           o.geometry?.dispose()
           o.material?.dispose()
