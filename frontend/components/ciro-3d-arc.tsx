@@ -157,11 +157,11 @@ function AgentCylinder({
     g.scale.setScalar(THREE.MathUtils.lerp(g.scale.x, targetScale, dt * 6.5))
     g.rotation.z = THREE.MathUtils.lerp(g.rotation.z, targetTiltZ, dt * 6.5)
 
-    // Smooth continuous showcase rotation on the centered cylinder; face forward on side cans
+    // Smooth continuous showcase rotation — +Math.PI aligns canvas x=512 (front face) straight toward +Z camera!
     if (isCenter) {
-      m.rotation.y = Math.sin(t * 0.9) * 0.42
+      m.rotation.y = Math.PI + Math.sin(t * 0.9) * 0.28
     } else {
-      m.rotation.y = THREE.MathUtils.lerp(m.rotation.y, -offset * 0.28, dt * 5.0)
+      m.rotation.y = THREE.MathUtils.lerp(m.rotation.y, Math.PI - offset * 0.26, dt * 5.0)
     }
   })
 
@@ -181,17 +181,18 @@ function AgentCylinder({
         document.body.style.cursor = "auto"
       }}
     >
-      {/* Main Glossy Metallic Capsule Body */}
-      <mesh ref={spinRef} castShadow receiveShadow>
+      {/* Main Glossy Metallic Capsule Body (Bright crisp emissiveMap label + clearcoat sheen!) */}
+      <mesh ref={spinRef} castShadow receiveShadow rotation={[0, Math.PI, 0]}>
         <cylinderGeometry args={[0.84, 0.84, 2.58, 64, 1, false]} />
         <meshPhysicalMaterial
           map={tex}
-          metalness={0.72}
+          emissiveMap={tex}
+          emissive="#FFFFFF"
+          emissiveIntensity={isCenter ? 0.82 : 0.48}
+          metalness={0.32}
           roughness={0.22}
-          clearcoat={0.95}
-          clearcoatRoughness={0.14}
-          emissive={new THREE.Color(agent.accent)}
-          emissiveIntensity={isCenter ? 0.14 : 0.03}
+          clearcoat={1.0}
+          clearcoatRoughness={0.12}
         />
       </mesh>
 
