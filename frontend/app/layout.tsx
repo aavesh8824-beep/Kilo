@@ -36,6 +36,7 @@ const JSON_LD = {
     url: SITE_URL,
     email: "supportrevpilot@gmail.com",
     logo: `${SITE_URL}/icon-512.png?v=11`,
+    sameAs: ["https://x.com/RevPilot20"],
   },
 }
 
@@ -103,7 +104,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#111113",
+  themeColor: "#8CA9BE",
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

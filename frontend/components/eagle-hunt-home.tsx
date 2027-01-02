@@ -55,8 +55,8 @@ const ARC_AGENTS = [
     code: "SL",
     name: "AI Sales",
     label: "CLOSER EDITION",
-    metric: "3.4×",
-    metricLabel: "Reply Lift",
+    metric: "24/7",
+    metricLabel: "Lead Capture",
     accent: "#FF6A3D", // CIRO Pêche Blanche peach
     glow: "rgba(255, 106, 61, 0.52)",
     icon: TrendingUp,
@@ -431,7 +431,7 @@ export function EagleHuntHome() {
         <div className="relative z-20 max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-end pt-2">
           <div className="lg:col-span-4 space-y-3 text-center lg:text-left">
             <h1 className="text-2xl sm:text-3xl font-light tracking-tight text-[#18181B]">
-              Precision &amp; <strong className="font-bold text-[#0070F3]">security</strong>
+              Precision &amp; <strong className="font-bold text-[#0070F3]">AI sales</strong>
             </h1>
             <p className="text-xs sm:text-[13px] text-[#3B4A5A] leading-relaxed max-w-xs mx-auto lg:mx-0">
               Catch high-intent customers before another brand does — real website scanning, 20 synced AI agents, and live workspace graphs.
@@ -462,13 +462,13 @@ export function EagleHuntHome() {
             >
               <div className="flex items-center justify-between">
                 <span className="rounded-full bg-white/15 border border-white/25 px-2.5 py-0.5 text-[10px] font-semibold text-white">
-                  Perfect Security
+                  Gmail OAuth
                 </span>
                 <Lock className="w-4 h-4 text-[#DCEAF2]" />
               </div>
               <div className="pt-4">
-                <p className="text-sm font-semibold leading-snug">AI ensures total protection</p>
-                <p className="text-[11px] text-white/70 mt-1">Gmail OAuth · multi-tenant safe</p>
+                <p className="text-sm font-semibold leading-snug">Your inbox stays private</p>
+                <p className="text-[11px] text-white/70 mt-1">Read-only scan · multi-tenant safe</p>
               </div>
             </div>
 
@@ -549,6 +549,27 @@ export function EagleHuntHome() {
                 <source src="/demo/revpilot-eagle-demo.mp4?v=14" type="video/mp4" />
                 Your browser does not support HTML5 video.
               </video>
+            </div>
+          </div>
+
+          {/* Minimal Trust & Vertical Routing Strip (SEO + US/UAE Buyer Trust) */}
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-semibold text-[#3B4A5A]">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1.5">
+              <span>✓ 7-Day Refund Guarantee</span>
+              <span>✓ PayPal USD Billing</span>
+              <span>✓ Multi-Tenant Isolated</span>
+              <span>✓ Built by Aavesh Khan</span>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <Link href="/solutions/dental-clinics" className="rounded-full bg-white/85 border border-white px-3 py-1 hover:bg-[#0070F3] hover:text-white transition shadow-sm">
+                Dental Clinics
+              </Link>
+              <Link href="/solutions/ecommerce" className="rounded-full bg-white/85 border border-white px-3 py-1 hover:bg-[#0070F3] hover:text-white transition shadow-sm">
+                E-Commerce
+              </Link>
+              <Link href="/solutions/real-estate" className="rounded-full bg-white/85 border border-white px-3 py-1 hover:bg-[#0070F3] hover:text-white transition shadow-sm">
+                Real Estate
+              </Link>
             </div>
           </div>
         </div>
@@ -873,6 +894,21 @@ export function EagleHuntHome() {
                           </p>
                         </div>
                       )}
+
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        <Link
+                          href={`/analyze?url=${encodeURIComponent(scanResult.url || scanUrl.trim())}`}
+                          className="rounded-full bg-white/10 border border-white/20 px-3.5 py-1.5 text-[11px] font-bold text-white hover:bg-white/20 transition"
+                        >
+                          Full Deep Report →
+                        </Link>
+                        <Link
+                          href={user ? "/dashboard" : "/signup"}
+                          className="rounded-full bg-[#0070F3] px-3.5 py-1.5 text-[11px] font-bold text-white hover:bg-[#1E6BFF] transition"
+                        >
+                          {user ? "Open Dashboard →" : "Launch My AI Team →"}
+                        </Link>
+                      </div>
                     </div>
                   )}
                 </div>
@@ -1124,7 +1160,11 @@ export function EagleHuntHome() {
                     {p.agents} AI {p.agents === 1 ? "Agent" : "Agents"} · {p.note}
                   </p>
                   <p className={`text-[11px] ${p.popular ? "text-white/75" : "text-[#3B4A5A]/80"}`}>
-                    {cycle === "promo" ? `Reg. $${p.monthly.toLocaleString("en-US")}/mo · 7-day refund` : "USD via PayPal · 7-day refund"}
+                    {cycle === "promo"
+                      ? `Reg. $${p.monthly.toLocaleString("en-US")}/mo · 7-day refund`
+                      : cycle === "annual"
+                        ? `Save 20% vs monthly · 7-day refund`
+                        : "USD via PayPal · Cancel anytime · 7-day refund"}
                   </p>
                   <Link
                     href={user ? `/billing?plan=${p.id}` : `/signup?plan=${p.id}&cycle=${cycle === "annual" ? "annual" : "monthly"}`}
