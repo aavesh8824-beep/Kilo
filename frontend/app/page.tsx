@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { EagleHuntHome } from "@/components/eagle-hunt-home"
+import { RevPilotFlagship } from "@/components/revpilot-flagship"
 
 export const metadata: Metadata = {
   alternates: {
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 }
 
 export default function HomePage() {
-  return <EagleHuntHome />
+  return <RevPilotFlagship />
 }
