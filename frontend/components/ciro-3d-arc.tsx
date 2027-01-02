@@ -57,52 +57,50 @@ function makeCanTexture(agent: ArcAgent3D): THREE.CanvasTexture {
     ctx.stroke()
   }
 
-  // Render crisp centered label on BOTH front (x=512) and back (x=0/1024) for 360° spins
+  // Render crisp centered label on front face (cx=512) sized tightly inside front curve!
   const drawFace = (cx: number) => {
     // Accent pill ring
     ctx.fillStyle = agent.accent
     ctx.beginPath()
-    ctx.roundRect(cx - 110, 190, 220, 62, 31)
+    ctx.roundRect(cx - 102, 186, 204, 56, 28)
     ctx.fill()
 
     ctx.fillStyle = "#FFFFFF"
-    ctx.font = "800 32px Arial, sans-serif"
+    ctx.font = "800 26px Arial, sans-serif"
     ctx.textAlign = "center"
     ctx.textBaseline = "middle"
-    ctx.fillText(`REVPILOT · ${agent.code}`, cx, 221)
+    ctx.fillText(`REVPILOT · ${agent.code}`, cx, 214)
 
-    // Giant metric
+    // Giant metric (tight fit inside front curve)
     ctx.fillStyle = "#FFFFFF"
-    ctx.font = "italic 900 168px Arial, sans-serif"
-    ctx.fillText(agent.metric, cx, 445)
+    ctx.font = "italic 900 132px Arial, sans-serif"
+    ctx.fillText(agent.metric, cx, 430, 310)
 
-    // Metric label
-    ctx.fillStyle = agent.accent
-    ctx.font = "700 34px Arial, sans-serif"
-    ctx.fillText(agent.metricLabel.toUpperCase(), cx, 560)
+    // Metric label on crisp dark capsule so it pops 10:1 against EVERY accent color!
+    ctx.fillStyle = "rgba(0,0,0,0.52)"
+    ctx.beginPath()
+    ctx.roundRect(cx - 122, 520, 244, 46, 23)
+    ctx.fill()
+    ctx.fillStyle = "#FFFFFF"
+    ctx.font = "700 24px Arial, sans-serif"
+    ctx.fillText(agent.metricLabel.toUpperCase(), cx, 543, 220)
 
     // Divider line
-    ctx.fillStyle = "rgba(255,255,255,0.35)"
-    ctx.fillRect(cx - 150, 615, 300, 3)
+    ctx.fillStyle = "rgba(255,255,255,0.45)"
+    ctx.fillRect(cx - 115, 608, 230, 3)
 
-    // Bold italic agent name
+    // Bold italic agent name with maxWidth clamp so AI LINKEDIN / AI WHATSAPP never clip!
     ctx.fillStyle = "#FFFFFF"
-    ctx.font = "italic 900 72px Arial, sans-serif"
-    ctx.fillText(agent.name.toUpperCase(), cx, 710)
+    ctx.font = "italic 900 54px Arial, sans-serif"
+    ctx.fillText(agent.name.toUpperCase(), cx, 692, 290)
 
     // Edition subtitle
-    ctx.fillStyle = "rgba(255,255,255,0.72)"
-    ctx.font = "700 26px Arial, sans-serif"
-    ctx.fillText(agent.label, cx, 785)
+    ctx.fillStyle = "rgba(255,255,255,0.88)"
+    ctx.font = "700 22px Arial, sans-serif"
+    ctx.fillText(agent.label, cx, 764, 280)
   }
 
   drawFace(512)
-  // Secondary emblem strip on reverse side
-  ctx.fillStyle = "rgba(255,255,255,0.16)"
-  ctx.font = "italic 900 84px Arial, sans-serif"
-  ctx.textAlign = "center"
-  ctx.fillText("REVPILOT", 160, 520)
-  ctx.fillText("REVPILOT", 864, 520)
 
   const tex = new THREE.CanvasTexture(c)
   tex.colorSpace = THREE.SRGBColorSpace
