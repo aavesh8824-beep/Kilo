@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion"
-import { ArrowRight, Check, Mic, Play, Sparkles, Volume2, VolumeX } from "lucide-react"
+import { ArrowRight, Check, Globe, Mic, Play, Sparkles, Volume2, VolumeX } from "lucide-react"
 import { FLAGSHIP_THEMES, FlagshipTheme, FlagshipThemeId } from "@/lib/flagshipThemes"
 import { VoiceCommandAgent } from "@/components/voice-command-agent"
 import { playStudioVoice, stopStudioVoice } from "@/lib/studioVoice"
@@ -129,7 +130,9 @@ export function FlagshipStage({
   const theme = FLAGSHIP_THEMES.find((t) => t.id === activeId) || FLAGSHIP_THEMES[0]
   const isLight = theme.mode === "light"
 
+  const router = useRouter()
   const [panelTab, setPanelTab] = useState<PanelTab>("scan")
+  const [scanUrl, setScanUrl] = useState("")
   const [speaking, setSpeaking] = useState(false)
   const stageRef = useRef<HTMLDivElement>(null)
 
@@ -461,8 +464,8 @@ export function FlagshipStage({
             </div>
 
             {panelTab === "scan" && (
-              <div className="space-y-3.5">
-                <ul className="space-y-2 text-xs">
+              <div className="space-y-3">
+                <ul className="space-y-1.5 text-xs">
                   {theme.highlights.map((item) => (
                     <li
                       key={item}
@@ -478,22 +481,58 @@ export function FlagshipStage({
                   ))}
                 </ul>
 
-                <Link
-                  href={theme.ctaHref}
-                  className="btn-sheen w-full inline-flex items-center justify-center gap-2 rounded-2xl py-3 px-4 text-xs sm:text-sm font-bold transition hover:brightness-110 shadow-lg"
-                  style={{
-                    background:
-                      theme.id === "royal"
-                        ? "linear-gradient(90deg, #6D28D9 0%, #9333EA 52%, #C026D3 100%)"
-                        : theme.accent,
-                    color:
-                      theme.id === "royal" || isLight
-                        ? "#FFFFFF"
-                        : "#09090B",
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    const raw = scanUrl.trim()
+                    if (!raw) {
+                      router.push(theme.ctaHref)
+                      return
+                    }
+                    const normalized = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`
+                    router.push(`/analyze?url=${encodeURIComponent(normalized)}`)
                   }}
+                  className="space-y-2 pt-0.5"
                 >
-                  <span>{theme.ctaLabel}</span>
-                </Link>
+                  <div
+                    className="flex items-center gap-2 rounded-xl px-3 py-2 border transition"
+                    style={{
+                      backgroundColor: isLight ? "rgba(255,255,255,0.85)" : "rgba(0,0,0,0.34)",
+                      borderColor: isLight ? "rgba(30,10,94,0.16)" : `${theme.accent}45`,
+                    }}
+                  >
+                    <Globe
+                      className="w-3.5 h-3.5 shrink-0"
+                      style={{ color: isLight ? "#475569" : theme.accentText }}
+                    />
+                    <input
+                      type="text"
+                      inputMode="url"
+                      value={scanUrl}
+                      onChange={(e) => setScanUrl(e.target.value)}
+                      placeholder="yourwebsite.com (optional)"
+                      aria-label="Website URL to scan free"
+                      className="w-full bg-transparent text-xs outline-none placeholder:opacity-60"
+                      style={{ color: isLight ? "#0F172A" : "#FFFFFF" }}
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="btn-sheen w-full inline-flex items-center justify-center gap-2 rounded-2xl py-2.5 px-4 text-xs sm:text-sm font-bold transition hover:brightness-110 shadow-lg"
+                    style={{
+                      background:
+                        theme.id === "royal"
+                          ? "linear-gradient(90deg, #6D28D9 0%, #9333EA 52%, #C026D3 100%)"
+                          : theme.accent,
+                      color:
+                        theme.id === "royal" || isLight
+                          ? "#FFFFFF"
+                          : "#09090B",
+                    }}
+                  >
+                    <span>{scanUrl.trim() ? "Run Live Site Scan →" : theme.ctaLabel}</span>
+                  </button>
+                </form>
 
                 <div className="flex items-center justify-between text-[11px] pt-0.5">
                   <Link

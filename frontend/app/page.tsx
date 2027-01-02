@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     canonical: "https://revpilothq.pages.dev/",
   },
 }
-import { FlagshipHeroShell } from "@/components/flagship-home-client"
+import { CinemaMotionShell } from "@/components/cinema-motion-shell"
 import { CinematicStory } from "@/components/cinematic-story"
 import { AgentsGrid } from "@/components/agents-grid"
 import { Pricing } from "@/components/pricing"
@@ -17,22 +17,17 @@ export default function HomePage() {
   return (
     <main className="min-h-screen bg-[#080412] text-white">
       <LogoIntroSplash />
-      {/* Flagship 3D Multi-Theme Earth Globe Stage (6-theme switcher dock: dark & light modes) */}
-      <FlagshipHeroShell />
+      {/* Whole-Site Synchronized 3D Motion Graphic Shell (6 hyper themes across Hero + Story + Agents + Pricing) */}
+      <CinemaMotionShell>
+        {/* Workflow pipeline, 24s Earth demo video, ROI comparison & security stack */}
+        <CinematicStory />
 
-      {/* Sleek obsidian editorial gallery — zero robotic clip-art */}
-      <div className="relative overflow-hidden bg-gradient-to-b from-[#080412] via-[#13072A] to-[#090414] border-t border-white/10">
-        <div className="relative z-10">
-          {/* Workflow pipeline, 46s demo video, ROI comparison & security stack */}
-          <CinematicStory />
+        {/* Live globe, verified Scan->Score->Draft output, 1-Prompt Builder & 20 AI Agents */}
+        <AgentsGrid />
 
-          {/* Live globe, verified Scan->Score->Draft output, 1-Prompt Builder & 20 AI Agents */}
-          <AgentsGrid />
-
-          {/* Complete USD pricing: 20% promo, regular monthly, annual, 4 FREE bonuses & Membership Club */}
-          <Pricing />
-        </div>
-      </div>
+        {/* Complete USD pricing: 20% promo, regular monthly, annual, 4 FREE bonuses & Membership Club */}
+        <Pricing />
+      </CinemaMotionShell>
 
       <footer className="bg-[#06030C] text-purple-100 px-5 pt-14 pb-24 border-t border-white/10">
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 text-xs">

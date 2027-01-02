@@ -1,6 +1,6 @@
 "use client"
 
-import { FormEvent, useEffect, useState } from "react"
+import { FormEvent, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { ArrowRight, Globe, Mail, MessageCircle, Phone, Sparkles } from "lucide-react"
 import { Navigation } from "@/components/navigation"
@@ -22,11 +22,64 @@ export default function AnalyzePage() {
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [copied, setCopied] = useState(false)
+  const autoRanRef = useRef(false)
+
+  async function runScan(rawTarget: string, currentUser: UserProfile | null) {
+    const cleaned = rawTarget.trim()
+    if (!cleaned) return
+    const targetUrl = /^https?:\/\//i.test(cleaned) ? cleaned : `https://${cleaned}`
+    try {
+      const parsed = new URL(targetUrl)
+      if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+        setError("Please enter a valid http:// or https:// website URL.")
+        return
+      }
+    } catch {
+      setError("Please enter a valid website URL (e.g. https://example.com).")
+      return
+    }
+    setUrl(targetUrl)
+    setError(null)
+    setResult(null)
+    setLoading(true)
+    try {
+      const data = currentUser
+        ? await dashboardApi.analyzeWebsite(targetUrl)
+        : await dashboardApi.analyzeWebsitePublic(targetUrl)
+      setResult(data)
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        try {
+          const teaser = await dashboardApi.analyzeWebsitePublic(targetUrl)
+          setResult(teaser)
+          return
+        } catch (fallbackErr) {
+          setError(
+            fallbackErr instanceof ApiError
+              ? fallbackErr.message
+              : "Website analysis failed"
+          )
+          return
+        }
+      }
+      setError(
+        err instanceof ApiError ? err.message : "Website analysis failed"
+      )
+    } finally {
+      setLoading(false)
+    }
+  }
 
   useEffect(() => {
     let active = true
     const cached = getCachedUser()
     if (cached) setUser(cached)
+    const params = new URLSearchParams(window.location.search)
+    const qUrl = params.get("url")
+    if (qUrl && !autoRanRef.current) {
+      autoRanRef.current = true
+      void runScan(qUrl, cached)
+    }
     const onAuthChange = (event: Event) => {
       if (!active) return
       setUser((event as CustomEvent<UserProfile | null>).detail ?? null)
@@ -51,37 +104,7 @@ export default function AnalyzePage() {
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
-    setError(null)
-    setResult(null)
-    setLoading(true)
-    try {
-      const targetUrl = url.trim()
-      const data = user
-        ? await dashboardApi.analyzeWebsite(targetUrl)
-        : await dashboardApi.analyzeWebsitePublic(targetUrl)
-      setResult(data)
-    } catch (err) {
-      if (err instanceof ApiError && err.status === 401) {
-        // Fallback smoothly to free public teaser if session expired mid-page
-        try {
-          const teaser = await dashboardApi.analyzeWebsitePublic(url.trim())
-          setResult(teaser)
-          return
-        } catch (fallbackErr) {
-          setError(
-            fallbackErr instanceof ApiError
-              ? fallbackErr.message
-              : "Website analysis failed"
-          )
-          return
-        }
-      }
-      setError(
-        err instanceof ApiError ? err.message : "Website analysis failed"
-      )
-    } finally {
-      setLoading(false)
-    }
+    await runScan(url, user)
   }
 
   return (

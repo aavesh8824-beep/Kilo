@@ -972,7 +972,40 @@ a, button {
   transform: translateY(-3px);
 }
 
+@keyframes cinemaMarquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.cinema-marquee-track {
+  animation: cinemaMarquee 28s linear infinite;
+  will-change: transform;
+}
+
+.cinema-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.cinema-grid-bg {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--cinema-accent, #a855f7) 26%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--cinema-accent, #a855f7) 22%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 25%, #000 18%, transparent 78%);
+}
+
+@keyframes beamPulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+.cinema-beam-divider {
+  animation: beamPulse 3.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .cinema-marquee-track,
+  .cinema-beam-divider,
   .aurora-orb-a,
   .aurora-orb-b,
   .cinematic-ray,
