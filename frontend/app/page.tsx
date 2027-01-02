@@ -6,19 +6,19 @@ export const metadata: Metadata = {
     canonical: "https://revpilothq.pages.dev/",
   },
 }
-import { FlagshipHeroShell } from "@/components/flagship-home-client"
+import { Navigation } from "@/components/navigation"
+import { CinematicHero } from "@/components/cinematic-hero"
 import { CinematicStory } from "@/components/cinematic-story"
 import { AgentsGrid } from "@/components/agents-grid"
 import { Pricing } from "@/components/pricing"
 import { GrowthLogo } from "@/components/growth-logo"
-import { LogoIntroSplash } from "@/components/logo-intro-splash"
 
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-[#070709] text-white">
-      <LogoIntroSplash />
-      {/* Flagship 3D Multi-Theme Earth Globe Stage (6-theme switcher dock: dark & light modes) */}
-      <FlagshipHeroShell />
+      {/* Cinematic WebGL hero; the intro fly-in happens inside the same scene */}
+      <Navigation tone="dark" />
+      <CinematicHero />
 
       {/* Sleek obsidian editorial gallery — zero robotic clip-art */}
       <div className="relative overflow-hidden bg-gradient-to-b from-[#070709] via-[#0B0B10] to-[#070709] border-t border-white/10">
