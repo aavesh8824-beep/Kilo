@@ -15,13 +15,13 @@ import { LogoIntroSplash } from "@/components/logo-intro-splash"
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[#070709] text-white">
+    <main className="min-h-screen bg-[#080412] text-white">
       <LogoIntroSplash />
       {/* Flagship 3D Multi-Theme Earth Globe Stage (6-theme switcher dock: dark & light modes) */}
       <FlagshipHeroShell />
 
       {/* Sleek obsidian editorial gallery — zero robotic clip-art */}
-      <div className="relative overflow-hidden bg-gradient-to-b from-[#070709] via-[#0B0B10] to-[#070709] border-t border-white/10">
+      <div className="relative overflow-hidden bg-gradient-to-b from-[#080412] via-[#13072A] to-[#090414] border-t border-white/10">
         <div className="relative z-10">
           {/* Workflow pipeline, 46s demo video, ROI comparison & security stack */}
           <CinematicStory />
@@ -34,7 +34,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      <footer className="bg-[#050507] text-slate-200 px-5 pt-14 pb-24 border-t border-white/10">
+      <footer className="bg-[#06030C] text-purple-100 px-5 pt-14 pb-24 border-t border-white/10">
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 text-xs">
           <div className="md:col-span-2 space-y-3">
             <GrowthLogo size={28} />

@@ -147,7 +147,7 @@ export function OnePromptBuilder({
       <div className="rounded-[24px] bg-gradient-to-br from-[#FFFFFF] via-[#FAF9F6] to-[#F5F3EE] p-5 sm:p-7 text-[#111113]">
         <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
           <div className="space-y-1 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 border border-zinc-300 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#18181B]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 border border-zinc-300 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#5B21B6]">
               <Wand2 className="w-3.5 h-3.5 text-[#D4AF37]" />
               1-Prompt AI Team Builder
             </span>
@@ -175,7 +175,7 @@ export function OnePromptBuilder({
                 setPrompt(ex.prompt)
                 setErr(null)
               }}
-              className="rounded-full border border-zinc-300 bg-white px-3 py-1 text-[11px] font-semibold text-[#18181B] hover:bg-zinc-100 hover:border-[#111113] transition"
+              className="rounded-full border border-purple-200 bg-white px-3 py-1 text-[11px] font-semibold text-[#5B21B6] hover:bg-zinc-100 hover:border-[#111113] transition"
             >
               {ex.label}
             </button>
@@ -204,7 +204,7 @@ export function OnePromptBuilder({
             <button
               type="submit"
               disabled={busy}
-              className="btn-sheen shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#09090B] via-[#1C1917] to-[#292524] px-6 py-2.5 text-sm font-bold text-white shadow-md hover:brightness-105 transition disabled:opacity-65"
+              className="btn-sheen shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6D28D9] via-[#7C3AED] to-[#C026D3] px-6 py-2.5 text-sm font-bold text-white shadow-md hover:brightness-105 transition disabled:opacity-65"
             >
               <Sparkles className="w-4 h-4" />
               <span>{busy ? "Building AI Team..." : "Build My AI Team"}</span>
@@ -219,7 +219,7 @@ export function OnePromptBuilder({
         )}
 
         {result && planMeta && (
-          <div className="mt-5 rounded-2xl border border-zinc-300 bg-white p-5 space-y-4 shadow-sm">
+          <div className="mt-5 rounded-2xl border border-purple-200 bg-white p-5 space-y-4 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-zinc-200">
               <div>
                 <div className="text-[11px] font-bold uppercase tracking-wider text-[#111113]">
@@ -230,7 +230,7 @@ export function OnePromptBuilder({
                   <span className="rounded-full bg-emerald-100 border border-emerald-200 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
                     {planMeta.price}
                   </span>
-                  <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-bold text-[#18181B]">
+                  <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-bold text-[#5B21B6]">
                     {result.recommended_plan === "autonomous"
                       ? `${result.selected_agents.length} Core Shown (20 Included)`
                       : `${result.selected_agents.length} AI ${result.selected_agents.length === 1 ? "Agent" : "Agents"}`}
@@ -240,7 +240,7 @@ export function OnePromptBuilder({
               <button
                 type="button"
                 onClick={speakSummary}
-                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-[#18181B] hover:bg-zinc-100 transition"
+                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-[#5B21B6] hover:bg-zinc-100 transition"
               >
                 <Volume2 className="w-3.5 h-3.5" />
                 Hear Plan
@@ -249,7 +249,7 @@ export function OnePromptBuilder({
 
             {/* Selected agents & exact responsibilities */}
             <div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#18181B] mb-2">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#5B21B6] mb-2">
                 Hired AI Team &amp; Exact Jobs
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -275,7 +275,7 @@ export function OnePromptBuilder({
             {/* Launch Workflow Steps */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="rounded-xl border border-zinc-200 bg-[#FAF9F6]/70 p-3.5">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#18181B] mb-2">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#5B21B6] mb-2">
                   How Your Team Works
                 </h4>
                 <ul className="space-y-1.5 text-xs text-[#374151]">
@@ -323,7 +323,7 @@ export function OnePromptBuilder({
               </p>
               <Link
                 href={launchHref}
-                className="btn-sheen inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#111113] via-[#111113] to-[#D4AF37] hover:brightness-105 px-6 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md transition"
+                className="btn-sheen inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#4C1D95] via-[#6D28D9] to-[#9333EA] hover:brightness-110 px-6 py-2.5 text-xs sm:text-sm font-bold text-white shadow-md transition"
               >
                 <span>
                   {mode === "dashboard"

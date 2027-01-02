@@ -184,27 +184,27 @@ function PlanCard({
 
   const cardTheme = isSmall
     ? plan.popular
-      ? "bg-gradient-to-br from-[#111113] via-[#7A5B10] to-[#0F766E] text-white border-emerald-300/70 shadow-[0_20px_48px_rgba(5,150,105,0.32)]"
+      ? "bg-gradient-to-br from-[#064E3B] via-[#047857] to-[#0F766E] text-white border-emerald-300/70 shadow-[0_20px_48px_rgba(5,150,105,0.32)]"
       : "bg-gradient-to-br from-[#FFFFFF] via-[#F5F3EE] to-[#F0FDFA] text-[#111113] border-emerald-200 shadow-[0_12px_30px_rgba(16,185,129,0.12)]"
     : plan.id === "standard"
-    ? "bg-gradient-to-br from-[#FFFFFF] via-[#F3E8FF] to-[#E0E7FF] text-[#120726] border-[#E5C158]/40 shadow-[0_14px_36px_rgba(124,58,237,0.16)]"
+    ? "bg-gradient-to-br from-[#FFFFFF] via-[#F3E8FF] to-[#E0E7FF] text-[#120726] border-purple-300/60 shadow-[0_14px_36px_rgba(124,58,237,0.16)]"
     : plan.id === "premium"
-    ? "bg-gradient-to-br from-[#3B0764] via-[#9A7418] to-[#A21CAF] text-white border-amber-300/75 shadow-[0_24px_60px_rgba(109,40,217,0.42)] ring-2 ring-amber-300/35"
+    ? "bg-gradient-to-br from-[#2E1065] via-[#6D28D9] to-[#9333EA] text-white border-amber-300/75 shadow-[0_24px_60px_rgba(109,40,217,0.48)] ring-2 ring-amber-300/35"
     : plan.id === "enterprise"
     ? "bg-gradient-to-br from-[#EEF2FF] via-[#F8E8FF] to-[#FFFFFF] text-[#120726] shadow-[0_14px_36px_rgba(99,102,241,0.18)]"
-    : "bg-gradient-to-br from-[#0B0617] via-[#111113] to-[#18181B] text-white border-amber-300/55 shadow-[0_22px_58px_rgba(15,3,40,0.5)]"
+    : "bg-gradient-to-br from-[#0B0617] via-[#1B0B3B] to-[#0F0720] text-white border-purple-300/45 shadow-[0_22px_58px_rgba(15,3,40,0.55)]"
 
   const priceClass = isSmall
     ? plan.popular
       ? "bg-gradient-to-r from-[#FFFFFF] via-[#A7F3D0] to-[#FEF08A] bg-clip-text text-transparent"
-      : "bg-gradient-to-r from-[#7A5B10] to-[#0D9488] bg-clip-text text-transparent"
+      : "bg-gradient-to-r from-[#065F46] to-[#0D9488] bg-clip-text text-transparent"
     : plan.id === "premium"
     ? "bg-gradient-to-r from-[#FFFFFF] via-[#FEF08A] to-[#FDE68A] bg-clip-text text-transparent"
     : plan.id === "autonomous"
-    ? "bg-gradient-to-r from-[#FDE68A] via-[#F5D0FE] to-[#FFFFFF] bg-clip-text text-transparent"
+    ? "bg-gradient-to-r from-[#FDE68A] via-[#E9D5FF] to-[#FFFFFF] bg-clip-text text-transparent"
     : plan.id === "enterprise"
-    ? "bg-gradient-to-r from-[#4338CA] to-[#D4AF37] bg-clip-text text-transparent"
-    : "bg-gradient-to-r from-[#18181B] to-[#B88E24] bg-clip-text text-transparent"
+    ? "bg-gradient-to-r from-[#4338CA] to-[#7C3AED] bg-clip-text text-transparent"
+    : "bg-gradient-to-r from-[#4C1D95] to-[#9333EA] bg-clip-text text-transparent"
 
   const btnTheme = isSmall
     ? plan.popular
@@ -213,10 +213,10 @@ function PlanCard({
     : plan.id === "premium"
     ? "bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 text-[#111113] hover:brightness-105 shadow-[0_10px_28px_rgba(251,191,36,0.38)]"
     : plan.id === "autonomous"
-    ? "bg-gradient-to-r from-[#F59E0B] via-[#E5C158] to-[#EC4899] text-white hover:opacity-95 shadow-[0_10px_28px_rgba(217,70,239,0.35)]"
+    ? "bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#EC4899] text-white hover:opacity-95 shadow-[0_10px_28px_rgba(168,85,247,0.38)]"
     : plan.id === "enterprise"
-    ? "bg-gradient-to-r from-[#4F46E5] to-[#D4AF37] text-white hover:opacity-95 shadow-md"
-    : "bg-gradient-to-r from-[#9A7418] to-[#B88E24] text-white hover:opacity-95 shadow-md"
+    ? "bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white hover:opacity-95 shadow-md"
+    : "bg-gradient-to-r from-[#5B21B6] to-[#9333EA] text-white hover:opacity-95 shadow-md"
 
   const frameClass = isSmall
     ? plan.popular
@@ -247,7 +247,7 @@ function PlanCard({
                   ? "bg-amber-300/20 text-amber-200 border border-amber-300/40"
                   : isSmall
                   ? "bg-emerald-600/10 text-emerald-800 border border-emerald-300"
-                  : "bg-[#D4AF37] text-[#09090B]/10 text-[#9A7418] border border-purple-300/50"
+                  : "bg-purple-100 text-[#5B21B6] border border-purple-300/70"
               }`}
             >
               {plan.trial}
@@ -255,7 +255,7 @@ function PlanCard({
           )}
         </div>
 
-        <p className={`text-[10px] font-semibold uppercase tracking-wider mb-3 ${isDark ? "text-amber-200/85" : isSmall ? "text-emerald-700" : "text-amber-800"}`}>
+        <p className={`text-[10px] font-semibold uppercase tracking-wider mb-3 ${isDark ? "text-amber-200/85" : isSmall ? "text-emerald-700" : "text-[#6D28D9]"}`}>
           {plan.scopeNote}
         </p>
 
@@ -382,7 +382,7 @@ export function Pricing() {
   }, [])
 
   return (
-    <section id="pricing" className="below-fold-perf relative z-10 px-5 py-20 scroll-mt-20 bg-[#F8FAFC] text-[#09090B] border-t border-white/10">
+    <section id="pricing" className="below-fold-perf relative z-10 px-5 py-20 scroll-mt-20 bg-[#FAF5FF] text-[#1E0A5E] border-t border-white/10">
       <div className="max-w-5xl mx-auto">
         {/* Limited-Time Sale Banner */}
         <motion.div
@@ -430,7 +430,7 @@ export function Pricing() {
                   type="button"
                   onClick={() => setSegment(tab.id as "all" | "small" | "big")}
                   className={`px-3 py-1.5 rounded-full text-xs font-bold transition ${
-                    segment === tab.id ? "bg-[#09090B] text-white shadow-sm" : "text-zinc-700 hover:bg-zinc-200"
+                    segment === tab.id ? "bg-[#6D28D9] text-white shadow-sm" : "text-zinc-700 hover:bg-zinc-200"
                   }`}
                 >
                   {tab.label}
@@ -465,11 +465,11 @@ export function Pricing() {
           <div className="mb-12">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div className="inline-flex items-center gap-2">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-zinc-900 text-amber-300">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-purple-100 text-[#6D28D9]">
                   <Store className="w-4 h-4" />
                 </span>
                 <div>
-                  <h3 className="text-lg font-extrabold text-[#09090B]">Small Business Pricing</h3>
+                  <h3 className="text-lg font-extrabold text-[#1E0A5E]">Small Business Pricing</h3>
                   <p className="text-xs text-zinc-600">Affordable short pricing &amp; focused AI access (1–3 agents) for solo shops, clinics &amp; local businesses.</p>
                 </div>
               </div>

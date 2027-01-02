@@ -41,10 +41,10 @@ interface AgentItem {
 }
 
 const CATEGORY_STYLE: Record<Exclude<Category, "All">, string> = {
-  Strategy: "from-[#18181B] via-[#27272A] to-[#D4AF37]",
-  Sales: "from-[#27272A] via-[#3F3F46] to-[#E5C158]",
-  Channels: "from-[#09090B] via-[#1C1917] to-[#D4AF37]",
-  Automation: "from-[#B88E24] via-[#D4AF37] to-[#F3DF9B]",
+  Strategy: "from-[#5B21B6] via-[#7C3AED] to-[#C084FC]",
+  Sales: "from-[#6D28D9] via-[#9333EA] to-[#E879F9]",
+  Channels: "from-[#4C1D95] via-[#7E22CE] to-[#FACC15]",
+  Automation: "from-[#9333EA] via-[#C026D3] to-[#FDE047]",
 }
 
 const AGENTS: AgentItem[] = [
@@ -175,8 +175,8 @@ export function AgentsGrid() {
     <section id="workforce" className="below-fold-perf relative z-10 px-5 py-20 scroll-mt-20">
       <div className="max-w-5xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-6">
-          <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-amber-300 mb-2">
-            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+          <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-purple-300 mb-2">
+            <Sparkles className="w-3.5 h-3.5 text-purple-300" />
             20 Connected AI Agents
           </p>
           <h2 className="font-display text-2xl sm:text-4xl font-bold text-white leading-tight">
@@ -205,19 +205,19 @@ export function AgentsGrid() {
             </div>
             <Link
               href="/analyze"
-              className="text-xs font-bold text-amber-300 hover:text-white underline underline-offset-4 transition"
+              className="text-xs font-bold text-purple-300 hover:text-white underline underline-offset-4 transition"
             >
               Run On Your Own Site →
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
             <div className="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-1.5">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300">1. Live Scan Output</div>
+              <div className="text-[10px] font-bold uppercase tracking-wider text-purple-300">1. Live Scan Output</div>
               <p className="font-semibold text-white">revpilothq.pages.dev (Next.js)</p>
               <p className="text-slate-300 leading-relaxed">
-                Found <strong>8 CTAs</strong>, <strong>12 items</strong>, email contact (<code className="text-amber-200">supportrevpilot@gmail.com</code>), and JSON-LD schema.
+                Found <strong>8 CTAs</strong>, <strong>12 items</strong>, email contact (<code className="text-purple-200">supportrevpilot@gmail.com</code>), and JSON-LD schema.
               </p>
-              <p className="text-amber-300 text-[11px]">Gap: No 1-click WhatsApp link detected.</p>
+              <p className="text-purple-300 text-[11px]">Gap: No 1-click WhatsApp link detected.</p>
             </div>
             <div className="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-1.5">
               <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">2. Deterministic Score</div>
@@ -229,7 +229,7 @@ export function AgentsGrid() {
               <p className="text-slate-400 text-[11px]">Calculated from live public HTML only.</p>
             </div>
             <div className="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-1.5">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300">3. Draft Follow-Up Email</div>
+              <div className="text-[10px] font-bold uppercase tracking-wider text-purple-300">3. Draft Follow-Up Email</div>
               <p className="text-slate-200 leading-relaxed italic">
                 &ldquo;Hi team, ran a quick read-only scan on your Next.js site — 8 clear CTAs, great start! Adding a 1-click WhatsApp chat button could capture mobile buyers faster. Happy to share the full fix list.&rdquo;
               </p>
@@ -258,7 +258,7 @@ export function AgentsGrid() {
                 }}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
                   selected === cat
-                    ? "bg-amber-300 text-[#09090B] shadow-md"
+                    ? "bg-gradient-to-r from-[#7C3AED] to-[#C026D3] text-white shadow-md"
                     : "bg-white/[0.06] text-slate-200 border border-white/15 hover:border-amber-300/60"
                 }`}
               >
@@ -305,7 +305,7 @@ export function AgentsGrid() {
                 <AgentActivityMeter category={agent.category} idx={idx} />
 
                 <div className="flex items-center justify-between pt-2.5 mt-auto border-t border-white/10">
-                  <span className="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full bg-amber-400/12 border border-white/15 text-amber-200">
+                  <span className="text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full bg-amber-400/12 border border-white/15 text-purple-200">
                     {agent.tool}
                   </span>
                   <Link
@@ -326,7 +326,7 @@ export function AgentsGrid() {
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="px-6 py-2.5 rounded-full bg-white text-[#09090B] text-xs font-bold shadow-md hover:bg-amber-200 transition"
+              className="px-6 py-2.5 rounded-full bg-white text-[#09090B] text-xs font-bold shadow-md hover:bg-purple-200 transition"
             >
               {showAll ? "Show Top 4 Spotlight Agents ↑" : "Browse All 20 AI Agents ↓"}
             </button>
