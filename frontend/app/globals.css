@@ -23,6 +23,52 @@
   font-variant-numeric: tabular-nums;
 }
 
+.font-serif-editorial {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+.font-condensed-italic {
+  font-family: "Barlow Condensed", "Plus Jakarta Sans", sans-serif;
+  font-style: italic;
+  text-transform: uppercase;
+}
+
+.faq-extrude {
+  text-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.22),
+    0 6px 24px rgba(255, 0, 102, 0.28);
+}
+
+@keyframes eagleHover {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(-4px, -12px, 0) rotate(-0.8deg); }
+}
+
+@keyframes laserScanY {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.9; }
+  50% { transform: translate3d(0, 168px, 0); opacity: 1; }
+}
+
+@keyframes radarSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.eagle-hover {
+  animation: eagleHover 6.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.laser-scan-beam {
+  animation: laserScanY 2.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.radar-spin {
+  animation: radarSpin 4.5s linear infinite;
+  will-change: transform;
+}
+
 @keyframes globeLevitate {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
   50% { transform: translate3d(0, -11px, 0) rotate(1.1deg); }
