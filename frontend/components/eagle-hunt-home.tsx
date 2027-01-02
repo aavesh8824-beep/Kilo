@@ -2,6 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
+import dynamic from "next/dynamic"
 import {
   AnimatePresence,
   motion,
@@ -36,6 +37,16 @@ import {
 } from "lucide-react"
 import { EagleIntroCut } from "@/components/eagle-intro-cut"
 import { VoiceCommandAgent } from "@/components/voice-command-agent"
+
+const Ciro3DArc = dynamic(
+  () => import("@/components/ciro-3d-arc").then((m) => m.Ciro3DArc),
+  { ssr: false, loading: () => <div className="h-[360px] sm:h-[430px] flex items-center justify-center text-xs text-zinc-400">Loading 3D studio...</div> }
+)
+
+const Hero3DGlass = dynamic(
+  () => import("@/components/hero-3d-glass").then((m) => m.Hero3DGlass),
+  { ssr: false }
+)
 import {
   ApiError,
   AUTH_CHANGE_EVENT,
@@ -536,19 +547,24 @@ export function EagleHuntHome() {
             </div>
           </div>
 
-          {/* Sleek Tablet-Framed HD Demo Video (Exact BLUEBIRD Slide-3 Feel!) */}
-          <div className="rounded-[32px] bg-[#18181B] p-2.5 sm:p-4 shadow-[0_32px_70px_rgba(16,32,48,0.22)] border border-white/60">
-            <div className="overflow-hidden rounded-[22px] bg-black">
-              <video
-                controls
-                playsInline
-                preload="metadata"
-                poster="/demo/revpilot-eagle-demo-poster.jpg?v=14"
-                className="w-full h-auto aspect-video block bg-black"
-              >
-                <source src="/demo/revpilot-eagle-demo.mp4?v=14" type="video/mp4" />
-                Your browser does not support HTML5 video.
-              </video>
+          {/* Sleek Tablet-Framed HD Demo Video with Real WebGL 3D Cobalt Glass Ribbon */}
+          <div className="relative">
+            <div className="hidden sm:block pointer-events-none absolute -top-24 -right-20 w-64 h-64 z-0 opacity-90" aria-hidden="true">
+              <Hero3DGlass />
+            </div>
+            <div className="relative z-10 rounded-[32px] bg-[#18181B] p-2.5 sm:p-4 shadow-[0_32px_70px_rgba(16,32,48,0.22)] border border-white/60">
+              <div className="overflow-hidden rounded-[22px] bg-black">
+                <video
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster="/demo/revpilot-eagle-demo-poster.jpg?v=14"
+                  className="w-full h-auto aspect-video block bg-black"
+                >
+                  <source src="/demo/revpilot-eagle-demo.mp4?v=14" type="video/mp4" />
+                  Your browser does not support HTML5 video.
+                </video>
+              </div>
             </div>
           </div>
 
@@ -627,102 +643,12 @@ export function EagleHuntHome() {
             </div>
           </div>
 
-          {/* Exact CIRO Tall Sculpted 3D Arc Stage + Dual Brushed-Metal Pedestals */}
-          <div className="relative h-[340px] sm:h-[395px] flex items-center justify-center" style={{ perspective: "1300px" }}>
-            {/* Upper & Lower Glowing Metallic Pedestal Pucks */}
-            <div
-              className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 w-32 sm:w-40 h-4 rounded-full bg-gradient-to-b from-zinc-200/45 to-zinc-950 border border-white/25"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 w-40 sm:w-52 h-5 rounded-full bg-gradient-to-b from-zinc-300/45 to-black border border-white/30 transition-shadow duration-500"
-              style={{ boxShadow: `0 0 48px ${activeAgent.glow}` }}
-              aria-hidden="true"
-            />
-
-            {ARC_AGENTS.map((agent, i) => {
-              let offset = i - arcIndex
-              if (offset > ARC_AGENTS.length / 2) offset -= ARC_AGENTS.length
-              if (offset < -ARC_AGENTS.length / 2) offset += ARC_AGENTS.length
-              const abs = Math.abs(offset)
-              if (abs > 3) return null
-              const isCenter = offset === 0
-              const Icon = agent.icon
-
-              return (
-                <motion.button
-                  key={agent.id}
-                  type="button"
-                  onClick={() => setArcIndex(i)}
-                  animate={{
-                    x: offset * (abs === 1 ? 158 : abs === 2 ? 286 : 390),
-                    z: -abs * 125,
-                    rotateY: -offset * 24,
-                    scale: isCenter ? 1.02 : abs === 1 ? 0.84 : abs === 2 ? 0.70 : 0.56,
-                    opacity: isCenter ? 1 : abs === 1 ? 0.82 : abs === 2 ? 0.48 : 0.22,
-                  }}
-                  transition={{ type: "spring", stiffness: 125, damping: 22 }}
-                  style={{
-                    transformStyle: "preserve-3d",
-                    zIndex: 20 - abs,
-                    borderColor: isCenter ? `${agent.accent}E0` : "rgba(255,255,255,0.14)",
-                    boxShadow: isCenter ? `0 28px 64px ${agent.glow}` : "0 16px 32px rgba(0,0,0,0.65)",
-                    background: isCenter
-                      ? `linear-gradient(175deg, #27272A 0%, #141418 55%, ${agent.accent}35 100%)`
-                      : "linear-gradient(180deg, #1E1E22 0%, #0E0E11 100%)",
-                  }}
-                  className={`absolute w-[178px] sm:w-[206px] h-[276px] sm:h-[316px] rounded-[28px] border p-5 flex flex-col justify-between text-left overflow-hidden ${
-                    abs >= 2 ? "hidden sm:flex" : "flex"
-                  }`}
-                >
-                  {/* Vertical Metallic Highlight Stripe (Exact CIRO Can Sheen!) */}
-                  <div
-                    className="pointer-events-none absolute inset-y-0 left-6 w-8 bg-gradient-to-r from-transparent via-white/10 to-transparent"
-                    aria-hidden="true"
-                  />
-
-                  <div className="relative z-10 flex items-center justify-between">
-                    <div
-                      className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 border"
-                      style={{
-                        backgroundColor: `${agent.accent}24`,
-                        borderColor: `${agent.accent}90`,
-                      }}
-                    >
-                      <Icon className="w-3.5 h-3.5" style={{ color: agent.accent }} />
-                      <span className="font-mono-tech text-[9.5px] font-bold tracking-wider text-white">
-                        {agent.code}
-                      </span>
-                    </div>
-                    <span className="font-mono-tech text-[8.5px] uppercase tracking-wider text-white/50">
-                      0{i + 1}
-                    </span>
-                  </div>
-
-                  <div className="relative z-10 my-auto pt-4">
-                    <div
-                      className="font-condensed-italic text-5xl font-black leading-none"
-                      style={{ color: isCenter ? agent.accent : "#FFFFFF" }}
-                    >
-                      {agent.metric}
-                    </div>
-                    <div className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-white/60 mt-1">
-                      {agent.metricLabel}
-                    </div>
-                  </div>
-
-                  <div className="relative z-10 border-t border-white/10 pt-3">
-                    <div className="font-condensed-italic text-xl font-black uppercase tracking-tight text-white">
-                      {agent.name}
-                    </div>
-                    <div className="text-[10px] text-white/65 line-clamp-2 mt-0.5 leading-snug">
-                      {agent.desc}
-                    </div>
-                  </div>
-                </motion.button>
-              )
-            })}
-          </div>
+          {/* REAL 60fps Three.js WebGL 3D Brushed-Metal 7-Cylinder Carousel */}
+          <Ciro3DArc
+            agents={ARC_AGENTS}
+            activeIndex={arcIndex}
+            onSelect={(idx) => setArcIndex(idx)}
+          />
 
           {/* Exact CIRO Color-Shifting Bottom Progress Slider */}
           <div className="max-w-md mx-auto text-center mt-8 space-y-4">
